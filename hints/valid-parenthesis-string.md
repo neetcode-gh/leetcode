@@ -18,7 +18,7 @@
 <details class="hint-accordion">  
     <summary>Hint 2</summary>
     <p>
-    We can solve the problem using a stack-based approach. We maintain two stacks: one for tracking the indices of left parentheses and another for star indices. As we iterate through the string from left to right, we push indices onto their respective stacks when encountering a left parenthesis <code>'('</code> or a star <code>'*'</code>. Can you determine the logic for the right parentesis case?
+    We can solve the problem using a stack-based approach. We maintain two stacks: one for tracking the indices of left parentheses and another for star indices. As we iterate through the string from left to right, we push indices onto their respective stacks when encountering a left parenthesis <code>'('</code> or a star <code>'*'</code>. Can you determine the logic for the right parenthesis case?
     </p>
 </details>
 
