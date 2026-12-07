@@ -770,7 +770,7 @@ We can avoid the hash map entirely by using a limit-based approach. Instead of e
 3. If `preIdx >= n`, return `null` (no more nodes).
 4. If `inorder[inIdx] == limit`, increment `inIdx` and return `null` (subtree complete).
 5. Create a root node with `preorder[preIdx]`, increment `preIdx`.
-6. Build the left subtree with `dfs(root.val)` since nodes less than root appear before it in `inorder`.
+6. Build the left subtree with `dfs(root.val)` since all nodes in the left subtree appear before `root.val` in `inorder`.
 7. Build the right subtree with `dfs(limit)` using the original limit.
 8. Return the root node. Start with `dfs(infinity)` or a value larger than any node.
 
