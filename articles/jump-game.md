@@ -1115,6 +1115,6 @@ The value `nums[i]` represents the maximum jump length, not the destination inde
 
 A zero at position `i` means you cannot move forward from that position. If all paths lead to a position with `nums[i] == 0` before reaching the end, the answer is `false`. Ensure your algorithm properly detects when you are stuck.
 
-### Iterating in the Wrong Direction for Greedy
+### Maintaining Greedy State Incorrectly
 
-The greedy approach works backward, updating the goal position. A common mistake is iterating forward and incorrectly maintaining state. When going backward, the condition `i + nums[i] >= goal` correctly checks reachability.
+The backward greedy approach updates the `goal` position whenever `i + nums[i] >= goal`. Iterating forward also works if you track the farthest reachable index `maxReach` and fail whenever `i > maxReach`; a common mistake when iterating forward is tracking only a single jump position instead of the maximum reachable index.
