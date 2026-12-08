@@ -1651,6 +1651,8 @@ class LRUCache {
 - Time complexity: $O(1)$ for each $put()$ and $get()$ operation.
 - Space complexity: $O(n)$
 
+> Note: Rust's standard library does not provide an $O(1)$ ordered hash map, so the Rust `Vec`-based implementation above runs in $O(n)$ time per operation. Use the Doubly Linked List approach above for $O(1)$ time in Rust.
+
 ---
 
 ## Common Pitfalls
