@@ -69,7 +69,7 @@
         "dart": true
     },
     {
-        "problem": "Replace Elements With Greatest Element On Right Side",
+        "problem": "Replace Elements with Greatest Element on Right Side",
         "pattern": "Arrays & Hashing",
         "link": "replace-elements-with-greatest-element-on-right-side/",
         "video": "ZHjKhUjcsaU",
@@ -365,7 +365,7 @@
         "rust": true
     },
     {
-        "problem": "Find All Numbers Disappeared in An Array",
+        "problem": "Find All Numbers Disappeared in an Array",
         "pattern": "Arrays & Hashing",
         "link": "find-all-numbers-disappeared-in-an-array/",
         "video": "8i-f24YFWC4",
@@ -630,7 +630,7 @@
         "kotlin": true
     },
     {
-        "problem": "Best Time to Buy And Sell Stock II",
+        "problem": "Best Time to Buy and Sell Stock II",
         "pattern": "Arrays & Hashing",
         "link": "best-time-to-buy-and-sell-stock-ii/",
         "video": "3SJ3pUkPQMc",
@@ -680,7 +680,7 @@
         "rust": true
     },
     {
-        "problem": "Minimum Number of Swaps to Make The String Balanced",
+        "problem": "Minimum Number of Swaps to Make the String Balanced",
         "pattern": "Arrays & Hashing",
         "link": "minimum-number-of-swaps-to-make-the-string-balanced/",
         "video": "3YDBT9ZrfaU",
@@ -710,7 +710,7 @@
         "kotlin": true
     },
     {
-        "problem": "Maximum Product of The Length of Two Palindromic Subsequences",
+        "problem": "Maximum Product of the Length of Two Palindromic Subsequences",
         "pattern": "Arrays & Hashing",
         "link": "maximum-product-of-the-length-of-two-palindromic-subsequences/",
         "video": "aoHbYlO8vDg",
@@ -758,7 +758,7 @@
         "c": true
     },
     {
-        "problem": "Find The Index of The First Occurrence in a String",
+        "problem": "Find the Index of the First Occurrence in a String",
         "pattern": "Arrays & Hashing",
         "link": "find-the-index-of-the-first-occurrence-in-a-string/",
         "video": "JoF0Z7nVSrA",
@@ -923,7 +923,7 @@
         "javascript": true
     },
     {
-        "problem": "Sign of An Array",
+        "problem": "Sign of an Array",
         "pattern": "Arrays & Hashing",
         "link": "sign-of-the-product-of-an-array/",
         "video": "ILDLM86jNow",
@@ -1072,7 +1072,7 @@
         "kotlin": true
     },
     {
-        "problem": "Minimum Difference Between Highest And Lowest of K Scores",
+        "problem": "Minimum Difference Between Highest and Lowest of K Scores",
         "pattern": "Two Pointers",
         "link": "minimum-difference-between-highest-and-lowest-of-k-scores/",
         "video": "JU5XdBZZtlk",
@@ -1157,7 +1157,7 @@
         "kotlin": true
     },
     {
-        "problem": "Remove Duplicates From Sorted Array",
+        "problem": "Remove Duplicates from Sorted Array",
         "pattern": "Two Pointers",
         "link": "remove-duplicates-from-sorted-array/",
         "video": "DEJAZBq0FDA",
@@ -1175,7 +1175,7 @@
         "c": true
     },
     {
-        "problem": "Remove Duplicates From Sorted Array II",
+        "problem": "Remove Duplicates from Sorted Array II",
         "pattern": "Two Pointers",
         "link": "remove-duplicates-from-sorted-array-ii/",
         "video": "ycAq8iqh0TI",
@@ -1273,7 +1273,7 @@
         "dart": true
     },
     {
-        "problem": "Number of Subsequences That Satisfy The Given Sum Condition",
+        "problem": "Number of Subsequences That Satisfy the Given Sum Condition",
         "pattern": "Two Pointers",
         "link": "number-of-subsequences-that-satisfy-the-given-sum-condition/",
         "video": "xCsIkPLS4Ls",
@@ -1299,7 +1299,7 @@
         "javascript": true
     },
     {
-        "problem": "Array With Elements Not Equal to Average of Neighbors",
+        "problem": "Array with Elements Not Equal to Average of Neighbors",
         "pattern": "Two Pointers",
         "link": "array-with-elements-not-equal-to-average-of-neighbors/",
         "video": "Wmb3YdVYfqM",
@@ -1351,7 +1351,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Best Time to Buy And Sell Stock",
+        "problem": "Best Time to Buy and Sell Stock",
         "pattern": "Sliding Window",
         "link": "best-time-to-buy-and-sell-stock/",
         "video": "1pkOgXD63yU",
@@ -1445,7 +1445,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Permutation In String",
+        "problem": "Permutation in String",
         "pattern": "Sliding Window",
         "link": "permutation-in-string/",
         "video": "UbyhOgBN834",
@@ -1463,7 +1463,7 @@
         "rust": true
     },
     {
-        "problem": "Frequency of The Most Frequent Element",
+        "problem": "Frequency of the Most Frequent Element",
         "pattern": "Sliding Window",
         "link": "frequency-of-the-most-frequent-element/",
         "video": "vgBrQ0NM5vE",
@@ -1507,7 +1507,7 @@
         "python": true
     },
     {
-        "problem": "Minimum Number of Flips to Make The Binary String Alternating",
+        "problem": "Minimum Number of Flips to Make the Binary String Alternating",
         "pattern": "Sliding Window",
         "link": "minimum-number-of-flips-to-make-the-binary-string-alternating/",
         "video": "MOeuK6gaC2A",
@@ -1699,7 +1699,7 @@
         "rust": true
     },
     {
-        "problem": "Removing Stars From a String",
+        "problem": "Removing Stars from a String",
         "pattern": "Stack",
         "link": "removing-stars-from-a-string/",
         "video": "pRyFZIaKegA",
@@ -1856,7 +1856,7 @@
         "python": true
     },
     {
-        "problem": "Remove All Adjacent Duplicates In String II",
+        "problem": "Remove All Adjacent Duplicates in String II",
         "pattern": "Stack",
         "link": "remove-all-adjacent-duplicates-in-string-ii/",
         "video": "w6LcypDgC4w",
@@ -1898,7 +1898,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Largest Rectangle In Histogram",
+        "problem": "Largest Rectangle in Histogram",
         "pattern": "Stack",
         "link": "largest-rectangle-in-histogram/",
         "video": "zx5Sw9130L0",
@@ -1957,7 +1957,7 @@
         "rust": true
     },
     {
-        "problem": "Guess Number Higher Or Lower",
+        "problem": "Guess Number Higher or Lower",
         "pattern": "Binary Search",
         "link": "guess-number-higher-or-lower/",
         "video": "xW4QsTtaCa4",
@@ -2134,7 +2134,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Find Minimum In Rotated Sorted Array",
+        "problem": "Find Minimum in Rotated Sorted Array",
         "pattern": "Binary Search",
         "link": "find-minimum-in-rotated-sorted-array/",
         "video": "nIVW4P8b1VA",
@@ -2157,7 +2157,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Search In Rotated Sorted Array",
+        "problem": "Search in Rotated Sorted Array",
         "pattern": "Binary Search",
         "link": "search-in-rotated-sorted-array/",
         "video": "U8XENwh8Oy8",
@@ -2177,7 +2177,7 @@
         "scala": true
     },
     {
-        "problem": "Search In Rotated Sorted Array II",
+        "problem": "Search in Rotated Sorted Array II",
         "pattern": "Binary Search",
         "link": "search-in-rotated-sorted-array-ii/",
         "video": "oUnF7o88_Xc",
@@ -2207,7 +2207,7 @@
         "c": true
     },
     {
-        "problem": "Find First And Last Position of Element In Sorted Array",
+        "problem": "Find First and Last Position of Element in Sorted Array",
         "pattern": "Binary Search",
         "link": "find-first-and-last-position-of-element-in-sorted-array/",
         "video": "4sQL7R5ySUU",
@@ -2232,7 +2232,7 @@
         "kotlin": true
     },
     {
-        "problem": "Populating Next Right Pointers In Each Node",
+        "problem": "Populating Next Right Pointers in Each Node",
         "pattern": "Binary Search",
         "link": "populating-next-right-pointers-in-each-node/",
         "video": "U4hFQCa1Cq0",
@@ -2363,7 +2363,7 @@
         "kotlin": true
     },
     {
-        "problem": "Remove Duplicates From Sorted List",
+        "problem": "Remove Duplicates from Sorted List",
         "pattern": "Linked List",
         "link": "remove-duplicates-from-sorted-list/",
         "video": "p10f-VpO4nE",
@@ -2431,7 +2431,7 @@
         "kotlin": true
     },
     {
-        "problem": "Maximum Twin Sum Of A Linked List",
+        "problem": "Maximum Twin Sum of a Linked List",
         "pattern": "Linked List",
         "link": "maximum-twin-sum-of-a-linked-list/",
         "video": "doj95MelfSA",
@@ -2447,7 +2447,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Remove Nth Node From End of List",
+        "problem": "Remove Nth Node from End of List",
         "pattern": "Linked List",
         "link": "remove-nth-node-from-end-of-list/",
         "video": "XVuQxVej6y8",
@@ -2490,7 +2490,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Copy List With Random Pointer",
+        "problem": "Copy List with Random Pointer",
         "pattern": "Linked List",
         "link": "copy-list-with-random-pointer/",
         "video": "5Y2EiZST97Y",
@@ -2582,7 +2582,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Find The Duplicate Number",
+        "problem": "Find the Duplicate Number",
         "pattern": "Linked List",
         "link": "find-the-duplicate-number/",
         "video": "wjYnzkAhcNk",
@@ -2602,7 +2602,7 @@
         "rust": true
     },
     {
-        "problem": "Swap Nodes In Pairs",
+        "problem": "Swap Nodes in Pairs",
         "pattern": "Linked List",
         "link": "swap-nodes-in-pairs/",
         "video": "o811TZLAWOo",
@@ -2740,7 +2740,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Reverse Nodes In K Group",
+        "problem": "Reverse Nodes in K Group",
         "pattern": "Linked List",
         "link": "reverse-nodes-in-k-group/",
         "video": "1UOPsfP85V4",
@@ -2981,7 +2981,7 @@
         "kotlin": true
     },
     {
-        "problem": "Construct String From Binary Tree",
+        "problem": "Construct String from Binary Tree",
         "pattern": "Trees",
         "link": "construct-string-from-binary-tree/",
         "video": "b1WpYxnuebQ",
@@ -3184,7 +3184,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Count Good Nodes In Binary Tree",
+        "problem": "Count Good Nodes in Binary Tree",
         "pattern": "Trees",
         "link": "count-good-nodes-in-binary-tree/",
         "video": "7cp5imvDzl4",
@@ -3226,7 +3226,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Kth Smallest Element In a Bst",
+        "problem": "Kth Smallest Element in a BST",
         "pattern": "Trees",
         "link": "kth-smallest-element-in-a-bst/",
         "video": "5LUXSvjmGCw",
@@ -3248,7 +3248,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Construct Binary Tree From Preorder And Inorder Traversal",
+        "problem": "Construct Binary Tree from Preorder and Inorder Traversal",
         "pattern": "Trees",
         "link": "construct-binary-tree-from-preorder-and-inorder-traversal/",
         "video": "ihj4IQGZ2zc",
@@ -3317,7 +3317,7 @@
         "kotlin": true
     },
     {
-        "problem": "Operations On Tree",
+        "problem": "Operations on Tree",
         "pattern": "Trees",
         "link": "operations-on-tree/",
         "video": "qK4PtjrVD0U",
@@ -3372,7 +3372,7 @@
         "kotlin": true
     },
     {
-        "problem": "Convert Bst to Greater Tree",
+        "problem": "Convert BST to Greater Tree",
         "pattern": "Trees",
         "link": "convert-bst-to-greater-tree/",
         "video": "7vVEJwVvAlI",
@@ -3405,7 +3405,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Serialize And Deserialize Binary Tree",
+        "problem": "Serialize and Deserialize Binary Tree",
         "pattern": "Trees",
         "link": "serialize-and-deserialize-binary-tree/",
         "video": "u4JAi2JJhI8",
@@ -3448,7 +3448,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Design Add And Search Words Data Structure",
+        "problem": "Design Add and Search Words Data Structure",
         "pattern": "Tries",
         "link": "design-add-and-search-words-data-structure/",
         "video": "BTf05gs_8iU",
@@ -3498,7 +3498,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Kth Largest Element In a Stream",
+        "problem": "Kth Largest Element in a Stream",
         "pattern": "Heap / Priority Queue",
         "link": "kth-largest-element-in-a-stream/",
         "video": "hOjcdrqMoQ8",
@@ -3556,7 +3556,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Kth Largest Element In An Array",
+        "problem": "Kth Largest Element in an Array",
         "pattern": "Heap / Priority Queue",
         "link": "kth-largest-element-in-an-array/",
         "video": "XEmy13g1Qxc",
@@ -3629,7 +3629,7 @@
         "cpp": true
     },
     {
-        "problem": "Single Threaded Cpu",
+        "problem": "Single Threaded CPU",
         "pattern": "Heap / Priority Queue",
         "link": "single-threaded-cpu/",
         "video": "RR1n-d4oYqE",
@@ -3662,7 +3662,7 @@
         "kotlin": true
     },
     {
-        "problem": "Find The Kth Largest Integer In The Array",
+        "problem": "Find the Kth Largest Integer in the Array",
         "pattern": "Heap / Priority Queue",
         "link": "find-the-kth-largest-integer-in-the-array/",
         "video": "lRCaNiqO3xI",
@@ -3710,7 +3710,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Find Median From Data Stream",
+        "problem": "Find Median from Data Stream",
         "pattern": "Heap / Priority Queue",
         "link": "find-median-from-data-stream/",
         "video": "itmhHWaHupI",
@@ -3961,7 +3961,7 @@
         "kotlin": true
     },
     {
-        "problem": "Splitting a String Into Descending Consecutive Values",
+        "problem": "Splitting a String into Descending Consecutive Values",
         "pattern": "Backtracking",
         "link": "splitting-a-string-into-descending-consecutive-values/",
         "video": "eDtMmysldaw",
@@ -3983,7 +3983,7 @@
         "java": true
     },
     {
-        "problem": "Maximum Length of a Concatenated String With Unique Characters",
+        "problem": "Maximum Length of a Concatenated String with Unique Characters",
         "pattern": "Backtracking",
         "link": "maximum-length-of-a-concatenated-string-with-unique-characters/",
         "video": "d4SPuvkaeoo",
@@ -4052,7 +4052,7 @@
         "kotlin": true
     },
     {
-        "problem": "Verifying An Alien Dictionary",
+        "problem": "Verifying an Alien Dictionary",
         "pattern": "Graphs",
         "link": "verifying-an-alien-dictionary/",
         "video": "OVgPAJIyX6o",
@@ -4185,7 +4185,7 @@
         "kotlin": true
     },
     {
-        "problem": "Reorder Routes to Make All Paths Lead to The City Zero",
+        "problem": "Reorder Routes to Make All Paths Lead to the City Zero",
         "pattern": "Graphs",
         "link": "reorder-routes-to-make-all-paths-lead-to-the-city-zero/",
         "video": "m17yOR5_PpI",
@@ -4216,7 +4216,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Walls And Gates",
+        "problem": "Walls and Gates",
         "premium": true,
         "freeLink": "https://www.lintcode.com/problem/663/",
         "pattern": "Graphs",
@@ -4231,7 +4231,7 @@
         "csharp": true
     },
     {
-        "problem": "Snakes And Ladders",
+        "problem": "Snakes and Ladders",
         "pattern": "Graphs",
         "link": "snakes-and-ladders/",
         "video": "6lH4nO3JfLk",
@@ -4243,7 +4243,7 @@
         "kotlin": true
     },
     {
-        "problem": "Open The Lock",
+        "problem": "Open the Lock",
         "pattern": "Graphs",
         "link": "open-the-lock/",
         "video": "Pzg3bCDY87w",
@@ -4368,7 +4368,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Number of Connected Components In An Undirected Graph",
+        "problem": "Number of Connected Components in an Undirected Graph",
         "premium": true,
         "freeLink": "https://www.lintcode.com/problem/3651/",
         "pattern": "Graphs",
@@ -4631,7 +4631,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Swim In Rising Water",
+        "problem": "Swim in Rising Water",
         "pattern": "Advanced Graphs",
         "link": "swim-in-rising-water/",
         "video": "amvrKlMLuGY",
@@ -4975,7 +4975,7 @@
         "c": true
     },
     {
-        "problem": "Delete And Earn",
+        "problem": "Delete and Earn",
         "pattern": "1-D Dynamic Programming",
         "link": "delete-and-earn/",
         "video": "7FCemBxvGw0",
@@ -5023,7 +5023,7 @@
         "c": true
     },
     {
-        "problem": "Check if There is a Valid Partition For The Array",
+        "problem": "Check if There is a Valid Partition for the Array",
         "pattern": "1-D Dynamic Programming",
         "link": "check-if-there-is-a-valid-partition-for-the-array/",
         "video": "OxXPiwWFdTI",
@@ -5043,7 +5043,7 @@
         "java": true
     },
     {
-        "problem": "Minimum Cost For Tickets",
+        "problem": "Minimum Cost for Tickets",
         "pattern": "1-D Dynamic Programming",
         "link": "minimum-cost-for-tickets/",
         "video": "4pY1bsBpIY4",
@@ -5283,7 +5283,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Best Time to Buy And Sell Stock With Cooldown",
+        "problem": "Best Time to Buy and Sell Stock with Cooldown",
         "pattern": "2-D Dynamic Programming",
         "link": "best-time-to-buy-and-sell-stock-with-cooldown/",
         "video": "I7j0F7AHpb8",
@@ -5381,7 +5381,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Longest Increasing Path In a Matrix",
+        "problem": "Longest Increasing Path in a Matrix",
         "pattern": "2-D Dynamic Programming",
         "link": "longest-increasing-path-in-a-matrix/",
         "video": "wCc_nd-GiEc",
@@ -5493,7 +5493,7 @@
         "c": true
     },
     {
-        "problem": "Number of Ways to Rearrange Sticks With K Sticks Visible",
+        "problem": "Number of Ways to Rearrange Sticks with K Sticks Visible",
         "pattern": "2-D Dynamic Programming",
         "link": "number-of-ways-to-rearrange-sticks-with-k-sticks-visible/",
         "video": "O761YBjGxGA",
@@ -5742,7 +5742,7 @@
         "kotlin": true
     },
     {
-        "problem": "Maximum Points You Can Obtain From Cards",
+        "problem": "Maximum Points You Can Obtain from Cards",
         "pattern": "Greedy",
         "link": "maximum-points-you-can-obtain-from-cards/",
         "video": "TsA4vbtfCvo",
@@ -6305,7 +6305,7 @@
         "rust": true
     },
     {
-        "problem": "Robot Bounded In Circle",
+        "problem": "Robot Bounded in Circle",
         "pattern": "Math & Geometry",
         "link": "robot-bounded-in-circle/",
         "video": "nKv2LnC_g6E",
@@ -6640,7 +6640,7 @@
         "code": "2636-promise-pool"
     },
     {
-        "problem": "Cache With Time Limit",
+        "problem": "Cache with Time Limit",
         "pattern": "JavaScript",
         "link": "cache-with-time-limit/",
         "video": "w772gtNK0Gw",
