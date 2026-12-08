@@ -515,7 +515,6 @@ public:
 
         while (!q.empty()) {
             vector<int> level;
-            int size = q.size();
 
             for (int i = q.size(); i > 0; i--) {
                 TreeNode* node = q.front();
