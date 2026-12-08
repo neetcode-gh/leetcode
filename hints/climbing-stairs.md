@@ -10,7 +10,7 @@
 <details class="hint-accordion">  
     <summary>Hint 1</summary>
     <p>
-    At each step, we have two choices: climb one step or climb two steps. We can solve this by considering both options and picking the minimum using recursion. However, this results in <code>O(2^n)</code> time complexity. Can you think of a better approach? Perhaps, try to avoid the repeated work of calling recursion more than once with same parameters.
+    At each step, we have two choices: climb one step or climb two steps. We can solve this by considering both options and summing their results using recursion. However, this results in <code>O(2^n)</code> time complexity. Can you think of a better approach? Perhaps, try to avoid the repeated work of calling recursion more than once with same parameters.
     </p>
 </details>
 
