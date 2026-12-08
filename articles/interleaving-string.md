@@ -1087,12 +1087,12 @@ But notice something important: to compute row `i`, we only need information fro
 
 So we do not need the full 2D table. We can compress it and keep only **one row at a time**, which reduces memory usage.
 
-To make this even more efficient, we ensure that `s2` is the longer string so the 1D array stays as small as possible.
+To make this even more efficient, we ensure that `s2` is the shorter string so the 1D array stays as small as possible.
 
 ### Algorithm
 
 1. Let `m = len(s1)` and `n = len(s2)`. If `m + n != len(s3)`, return `false`.
-2. If `s2` is shorter than `s1`, swap them so that `s2` is always the longer string.
+2. If `s1` is shorter than `s2`, swap them so that `s2` is always the shorter string.
 3. Create a 1D boolean array `dp` of size `n + 1`:
     - `dp[j]` will represent the DP values from the "next row" (i.e., for `i + 1`)
 4. Initialize the base case where both strings are fully used:
@@ -1114,7 +1114,7 @@ class Solution:
         m, n = len(s1), len(s2)
         if m + n != len(s3):
             return False
-        if n < m:
+        if m < n:
             s1, s2 = s2, s1
             m, n = n, m
 
@@ -1138,7 +1138,7 @@ public class Solution {
     public boolean isInterleave(String s1, String s2, String s3) {
         int m = s1.length(), n = s2.length();
         if (m + n != s3.length()) return false;
-        if (n < m) {
+        if (m < n) {
             String temp = s1;
             s1 = s2;
             s2 = temp;
@@ -1173,7 +1173,7 @@ public:
     bool isInterleave(string s1, string s2, string s3) {
         int m = s1.size(), n = s2.size();
         if (m + n != s3.size()) return false;
-        if (n < m) {
+        if (m < n) {
             swap(s1, s2);
             swap(m, n);
         }
@@ -1210,7 +1210,7 @@ class Solution {
         let m = s1.length,
             n = s2.length;
         if (m + n !== s3.length) return false;
-        if (n < m) {
+        if (m < n) {
             [s1, s2] = [s2, s1];
             [m, n] = [n, m];
         }
@@ -1240,7 +1240,7 @@ public class Solution {
     public bool IsInterleave(string s1, string s2, string s3) {
         int m = s1.Length, n = s2.Length;
         if (m + n != s3.Length) return false;
-        if (n < m) {
+        if (m < n) {
             var temp = s1;
             s1 = s2;
             s2 = temp;
@@ -1275,7 +1275,7 @@ func isInterleave(s1 string, s2 string, s3 string) bool {
     if m + n != len(s3) {
         return false
     }
-    if n < m {
+    if m < n {
         s1, s2 = s2, s1
         m, n = n, m
     }
@@ -1311,7 +1311,7 @@ class Solution {
         if (m + n != s3.length) {
             return false
         }
-        if (n < m) {
+        if (m < n) {
             val temp = s1
             s1 = s2
             s2 = temp
@@ -1347,7 +1347,7 @@ class Solution {
         var s1 = Array(s1), s2 = Array(s2), s3 = Array(s3)
         var m = s1.count, n = s2.count
         if m + n != s3.count { return false }
-        if n < m {
+        if m < n {
             swap(&s1, &s2)
             swap(&m, &n)
         }
@@ -1385,7 +1385,7 @@ impl Solution {
         if m + n != s3.len() {
             return false;
         }
-        if n < m {
+        if m < n {
             std::mem::swap(&mut s1, &mut s2);
             std::mem::swap(&mut m, &mut n);
         }
@@ -1423,7 +1423,7 @@ class Solution {
         let m = s1.length,
             n = s2.length;
         if (m + n !== s3.length) return false;
-        if (n < m) {
+        if (m < n) {
             [s1, s2] = [s2, s1];
             [m, n] = [n, m];
         }
@@ -1481,13 +1481,13 @@ The 2D DP solution stores this for every `(i, j)`, but we can do better:
 - so we can reuse a single 1D array
 - and instead of building a separate `next` array, we can update the 1D array in-place using one extra variable that tracks the “right neighbor” value
 
-We also swap strings so that `s2` is the longer one, keeping the DP array as small as possible.
+We also swap strings so that `s2` is the shorter one, keeping the DP array as small as possible.
 
 ### Algorithm
 
 1. Let `m = len(s1)` and `n = len(s2)`.
 2. If `m + n != len(s3)`, return `false` immediately.
-3. If `s2` is shorter than `s1`, swap them so the DP array size becomes `O(min(m, n))`.
+3. If `s1` is shorter than `s2`, swap them so the DP array size becomes `O(min(m, n))`.
 4. Create a boolean array `dp` of size `n + 1`:
     - `dp[j]` represents whether `s3[i + j:]` can be formed using `s1[i:]` and `s2[j:]` for the current `i`
 5. Initialize the base case:
@@ -1512,7 +1512,7 @@ class Solution:
         m, n = len(s1), len(s2)
         if m + n != len(s3):
             return False
-        if n < m:
+        if m < n:
             s1, s2 = s2, s1
             m, n = n, m
 
@@ -1536,7 +1536,7 @@ public class Solution {
     public boolean isInterleave(String s1, String s2, String s3) {
         int m = s1.length(), n = s2.length();
         if (m + n != s3.length()) return false;
-        if (n < m) {
+        if (m < n) {
             String temp = s1;
             s1 = s2;
             s2 = temp;
@@ -1572,7 +1572,7 @@ public:
     bool isInterleave(string s1, string s2, string s3) {
         int m = s1.size(), n = s2.size();
         if (m + n != s3.size()) return false;
-        if (n < m) {
+        if (m < n) {
             swap(s1, s2);
             swap(m, n);
         }
@@ -1610,7 +1610,7 @@ class Solution {
         let m = s1.length,
             n = s2.length;
         if (m + n !== s3.length) return false;
-        if (n < m) {
+        if (m < n) {
             [s1, s2] = [s2, s1];
             [m, n] = [n, m];
         }
@@ -1641,7 +1641,7 @@ public class Solution {
     public bool IsInterleave(string s1, string s2, string s3) {
         int m = s1.Length, n = s2.Length;
         if (m + n != s3.Length) return false;
-        if (n < m) {
+        if (m < n) {
             var temp = s1;
             s1 = s2;
             s2 = temp;
@@ -1677,7 +1677,7 @@ func isInterleave(s1, s2, s3 string) bool {
     if m+n != len(s3) {
         return false
     }
-    if n < m {
+    if m < n {
         s1, s2 = s2, s1
         m, n = n, m
     }
@@ -1715,7 +1715,7 @@ class Solution {
         if (m + n != s3.length) {
             return false
         }
-        if (n < m) {
+        if (m < n) {
             val temp = s1
             s1 = s2
             s2 = temp
@@ -1753,7 +1753,7 @@ class Solution {
         var s1 = Array(s1), s2 = Array(s2), s3 = Array(s3)
         var m = s1.count, n = s2.count
         if m + n != s3.count { return false }
-        if n < m {
+        if m < n {
             swap(&s1, &s2)
             swap(&m, &n)
         }
@@ -1793,7 +1793,7 @@ impl Solution {
         if m + n != s3.len() {
             return false;
         }
-        if n < m {
+        if m < n {
             std::mem::swap(&mut s1, &mut s2);
             std::mem::swap(&mut m, &mut n);
         }
@@ -1830,7 +1830,7 @@ class Solution {
         let m = s1.length,
             n = s2.length;
         if (m + n !== s3.length) return false;
-        if (n < m) {
+        if (m < n) {
             [s1, s2] = [s2, s1];
             [m, n] = [n, m];
         }
