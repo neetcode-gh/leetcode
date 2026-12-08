@@ -30,18 +30,19 @@ A Unix-style path can contain special directory references: `.` means the curren
 class Solution:
     def simplifyPath(self, path: str) -> str:
         stack = []
-        cur = ""
+        cur = []
 
         for c in path + "/":
             if c == "/":
-                if cur == "..":
+                name = "".join(cur)
+                if name == "..":
                     if stack:
                         stack.pop()
-                elif cur != "" and cur != ".":
-                    stack.append(cur)
-                cur = ""
+                elif name != "" and name != ".":
+                    stack.append(name)
+                cur.clear()
             else:
-                cur += c
+                cur.append(c)
 
         return "/" + "/".join(stack)
 ```
@@ -133,18 +134,19 @@ class Solution {
 public class Solution {
     public string SimplifyPath(string path) {
         Stack<string> stack = new Stack<string>();
-        string cur = "";
+        StringBuilder cur = new StringBuilder();
 
         foreach (char c in path + "/") {
             if (c == '/') {
-                if (cur == "..") {
+                string name = cur.ToString();
+                if (name == "..") {
                     if (stack.Count > 0) stack.Pop();
-                } else if (cur != "" && cur != ".") {
-                    stack.Push(cur);
+                } else if (name != "" && name != ".") {
+                    stack.Push(name);
                 }
-                cur = "";
+                cur.Clear();
             } else {
-                cur += c;
+                cur.Append(c);
             }
         }
 
@@ -158,20 +160,21 @@ public class Solution {
 ```go
 func simplifyPath(path string) string {
     stack := []string{}
-    cur := ""
+    var cur strings.Builder
 
     for _, c := range path + "/" {
         if c == '/' {
-            if cur == ".." {
+            name := cur.String()
+            if name == ".." {
                 if len(stack) > 0 {
                     stack = stack[:len(stack)-1]
                 }
-            } else if cur != "" && cur != "." {
-                stack = append(stack, cur)
+            } else if name != "" && name != "." {
+                stack = append(stack, name)
             }
-            cur = ""
+            cur.Reset()
         } else {
-            cur += string(c)
+            cur.WriteRune(c)
         }
     }
 
