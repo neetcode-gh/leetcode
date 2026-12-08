@@ -32,7 +32,7 @@ class Solution:
         def dfs(l, r):
             if l > r:
                 return 0
-            even = (r - l) % 2 == 0
+            even = (r - l + 1) % 2 == 0
             left = piles[l] if even else 0
             right = piles[r] if even else 0
             return max(dfs(l + 1, r) + left, dfs(l, r - 1) + right)
@@ -58,7 +58,7 @@ public class Solution {
         if (l > r) {
             return 0;
         }
-        boolean even = (r - l) % 2 == 0;
+        boolean even = (r - l + 1) % 2 == 0;
         int left = even ? piles[l] : 0;
         int right = even ? piles[r] : 0;
         return Math.max(dfs(l + 1, r, piles) + left, dfs(l, r - 1, piles) + right);
@@ -80,7 +80,7 @@ private:
         if (l > r) {
             return 0;
         }
-        bool even = (r - l) % 2 == 0;
+        bool even = (r - l + 1) % 2 == 0;
         int left = even ? piles[l] : 0;
         int right = even ? piles[r] : 0;
         return max(dfs(l + 1, r, piles) + left, dfs(l, r - 1, piles) + right);
@@ -101,7 +101,7 @@ class Solution {
             if (l > r) {
                 return 0;
             }
-            const even = (r - l) % 2 === 0;
+            const even = (r - l + 1) % 2 === 0;
             const left = even ? piles[l] : 0;
             const right = even ? piles[r] : 0;
             return Math.max(dfs(l + 1, r) + left, dfs(l, r - 1) + right);
@@ -129,7 +129,7 @@ public class Solution {
         if (l > r) {
             return 0;
         }
-        bool even = (r - l) % 2 == 0;
+        bool even = (r - l + 1) % 2 == 0;
         int left = even ? piles[l] : 0;
         int right = even ? piles[r] : 0;
         return Math.Max(Dfs(l + 1, r, piles) + left, Dfs(l, r - 1, piles) + right);
@@ -149,7 +149,7 @@ func stoneGame(piles []int) bool {
         if l > r {
             return 0
         }
-        even := (r-l)%2 == 0
+        even := (r-l+1)%2 == 0
         left, right := 0, 0
         if even {
             left = piles[l]
@@ -170,7 +170,7 @@ class Solution {
 
         fun dfs(l: Int, r: Int): Int {
             if (l > r) return 0
-            val even = (r - l) % 2 == 0
+            val even = (r - l + 1) % 2 == 0
             val left = if (even) piles[l] else 0
             val right = if (even) piles[r] else 0
             return maxOf(dfs(l + 1, r) + left, dfs(l, r - 1) + right)
@@ -189,7 +189,7 @@ class Solution {
 
         func dfs(_ l: Int, _ r: Int) -> Int {
             if l > r { return 0 }
-            let even = (r - l) % 2 == 0
+            let even = (r - l + 1) % 2 == 0
             let left = even ? piles[l] : 0
             let right = even ? piles[r] : 0
             return max(dfs(l + 1, r) + left, dfs(l, r - 1) + right)
@@ -210,7 +210,7 @@ impl Solution {
             if l > r {
                 return 0;
             }
-            let even = (r - l) % 2 == 0;
+            let even = (r - l + 1) % 2 == 0;
             let left = if even { piles[l] } else { 0 };
             let right = if even { piles[r] } else { 0 };
             (dfs(l + 1, r, piles) + left).max(dfs(if l > 0 || r > 0 { l } else { 0 }, r.wrapping_sub(1), piles) + right)
@@ -221,7 +221,7 @@ impl Solution {
             if l > r {
                 return 0;
             }
-            let even = (r - l) % 2 == 0;
+            let even = (r - l + 1) % 2 == 0;
             let left = if even { piles[l as usize] } else { 0 };
             let right = if even { piles[r as usize] } else { 0 };
             (dfs_safe(l + 1, r, piles) + left).max(dfs_safe(l, r - 1, piles) + right)
@@ -247,7 +247,7 @@ class Solution {
             if (l > r) {
                 return 0;
             }
-            const even = (r - l) % 2 === 0;
+            const even = (r - l + 1) % 2 === 0;
             const left = even ? piles[l] : 0;
             const right = even ? piles[r] : 0;
             return Math.max(dfs(l + 1, r) + left, dfs(l, r - 1) + right);
@@ -294,7 +294,7 @@ class Solution:
                 return 0
             if (l, r) in dp:
                 return dp[(l, r)]
-            even = (r - l) % 2 == 0
+            even = (r - l + 1) % 2 == 0
             left = piles[l] if even else 0
             right = piles[r] if even else 0
             dp[(l, r)] = max(dfs(l + 1, r) + left, dfs(l, r - 1) + right)
@@ -334,7 +334,7 @@ public class Solution {
         if (dp[l][r] != -1) {
             return dp[l][r];
         }
-        boolean even = (r - l) % 2 == 0;
+        boolean even = (r - l + 1) % 2 == 0;
         int left = even ? piles[l] : 0;
         int right = even ? piles[r] : 0;
         dp[l][r] = Math.max(dfs(l + 1, r, piles) + left, dfs(l, r - 1, piles) + right);
@@ -365,7 +365,7 @@ private:
         if (dp[l][r] != -1) {
             return dp[l][r];
         }
-        bool even = (r - l) % 2 == 0;
+        bool even = (r - l + 1) % 2 == 0;
         int left = even ? piles[l] : 0;
         int right = even ? piles[r] : 0;
         dp[l][r] = max(dfs(l + 1, r, piles) + left, dfs(l, r - 1, piles) + right);
@@ -391,7 +391,7 @@ class Solution {
             if (dp[l][r] !== -1) {
                 return dp[l][r];
             }
-            const even = (r - l) % 2 === 0;
+            const even = (r - l + 1) % 2 === 0;
             const left = even ? piles[l] : 0;
             const right = even ? piles[r] : 0;
             dp[l][r] = Math.max(dfs(l + 1, r) + left, dfs(l, r - 1) + right);
@@ -434,7 +434,7 @@ public class Solution {
         if (dp[l, r] != -1) {
             return dp[l, r];
         }
-        bool even = (r - l) % 2 == 0;
+        bool even = (r - l + 1) % 2 == 0;
         int left = even ? piles[l] : 0;
         int right = even ? piles[r] : 0;
         dp[l, r] = Math.Max(Dfs(l + 1, r, piles) + left, Dfs(l, r - 1, piles) + right);
@@ -467,7 +467,7 @@ func stoneGame(piles []int) bool {
         if dp[l][r] != -1 {
             return dp[l][r]
         }
-        even := (r-l)%2 == 0
+        even := (r-l+1)%2 == 0
         left, right := 0, 0
         if even {
             left = piles[l]
@@ -492,7 +492,7 @@ class Solution {
         fun dfs(l: Int, r: Int): Int {
             if (l > r) return 0
             if (dp[l][r] != -1) return dp[l][r]
-            val even = (r - l) % 2 == 0
+            val even = (r - l + 1) % 2 == 0
             val left = if (even) piles[l] else 0
             val right = if (even) piles[r] else 0
             dp[l][r] = maxOf(dfs(l + 1, r) + left, dfs(l, r - 1) + right)
@@ -515,7 +515,7 @@ class Solution {
         func dfs(_ l: Int, _ r: Int) -> Int {
             if l > r { return 0 }
             if dp[l][r] != -1 { return dp[l][r] }
-            let even = (r - l) % 2 == 0
+            let even = (r - l + 1) % 2 == 0
             let left = even ? piles[l] : 0
             let right = even ? piles[r] : 0
             dp[l][r] = max(dfs(l + 1, r) + left, dfs(l, r - 1) + right)
@@ -544,7 +544,7 @@ impl Solution {
             if dp[lu][ru] != -1 {
                 return dp[lu][ru];
             }
-            let even = (r - l) % 2 == 0;
+            let even = (r - l + 1) % 2 == 0;
             let left = if even { piles[lu] } else { 0 };
             let right = if even { piles[ru] } else { 0 };
             dp[lu][ru] = (dfs(l + 1, r, piles, dp) + left)
@@ -577,7 +577,7 @@ class Solution {
             if (dp[l][r] !== -1) {
                 return dp[l][r];
             }
-            const even = (r - l) % 2 === 0;
+            const even = (r - l + 1) % 2 === 0;
             const left = even ? piles[l] : 0;
             const right = even ? piles[r] : 0;
             dp[l][r] = Math.max(dfs(l + 1, r) + left, dfs(l, r - 1) + right);
@@ -626,7 +626,7 @@ class Solution:
 
         for l in range(n - 1, -1, -1):
             for r in range(l, n):
-                even = (r - l) % 2 == 0
+                even = (r - l + 1) % 2 == 0
                 left = piles[l] if even else 0
                 right = piles[r] if even else 0
                 if l == r:
@@ -647,7 +647,7 @@ public class Solution {
 
         for (int l = n - 1; l >= 0; l--) {
             for (int r = l; r < n; r++) {
-                boolean even = (r - l) % 2 == 0;
+                boolean even = (r - l + 1) % 2 == 0;
                 int left = even ? piles[l] : 0;
                 int right = even ? piles[r] : 0;
                 if (l == r) {
@@ -678,7 +678,7 @@ public:
 
         for (int l = n - 1; l >= 0; l--) {
             for (int r = l; r < n; r++) {
-                bool even = (r - l) % 2 == 0;
+                bool even = (r - l + 1) % 2 == 0;
                 int left = even ? piles[l] : 0;
                 int right = even ? piles[r] : 0;
                 if (l == r) {
@@ -708,7 +708,7 @@ class Solution {
 
         for (let l = n - 1; l >= 0; l--) {
             for (let r = l; r < n; r++) {
-                const even = (r - l) % 2 === 0;
+                const even = (r - l + 1) % 2 === 0;
                 const left = even ? piles[l] : 0;
                 const right = even ? piles[r] : 0;
                 if (l === r) {
@@ -737,7 +737,7 @@ public class Solution {
 
         for (int l = n - 1; l >= 0; l--) {
             for (int r = l; r < n; r++) {
-                bool even = (r - l) % 2 == 0;
+                bool even = (r - l + 1) % 2 == 0;
                 int left = even ? piles[l] : 0;
                 int right = even ? piles[r] : 0;
                 if (l == r) {
@@ -769,7 +769,7 @@ func stoneGame(piles []int) bool {
 
     for l := n - 1; l >= 0; l-- {
         for r := l; r < n; r++ {
-            even := (r-l)%2 == 0
+            even := (r-l+1)%2 == 0
             left, right := 0, 0
             if even {
                 left = piles[l]
@@ -801,7 +801,7 @@ class Solution {
 
         for (l in n - 1 downTo 0) {
             for (r in l until n) {
-                val even = (r - l) % 2 == 0
+                val even = (r - l + 1) % 2 == 0
                 val left = if (even) piles[l] else 0
                 val right = if (even) piles[r] else 0
                 dp[l][r] = if (l == r) {
@@ -827,7 +827,7 @@ class Solution {
 
         for l in stride(from: n - 1, through: 0, by: -1) {
             for r in l..<n {
-                let even = (r - l) % 2 == 0
+                let even = (r - l + 1) % 2 == 0
                 let left = even ? piles[l] : 0
                 let right = even ? piles[r] : 0
                 if l == r {
@@ -853,7 +853,7 @@ impl Solution {
 
         for l in (0..n).rev() {
             for r in l..n {
-                let even = (r - l) % 2 == 0;
+                let even = (r - l + 1) % 2 == 0;
                 let left = if even { piles[l] } else { 0 };
                 let right = if even { piles[r] } else { 0 };
                 if l == r {
@@ -885,7 +885,7 @@ class Solution {
 
         for (let l = n - 1; l >= 0; l--) {
             for (let r = l; r < n; r++) {
-                const even = (r - l) % 2 === 0;
+                const even = (r - l + 1) % 2 === 0;
                 const left = even ? piles[l] : 0;
                 const right = even ? piles[r] : 0;
                 if (l === r) {
@@ -940,7 +940,7 @@ class Solution:
 
         for l in reversed(range(n)):
             for r in range(l, n):
-                even = ((r - l) % 2 == 0)
+                even = ((r - l + 1) % 2 == 0)
                 left = piles[l] if even else 0
                 right = piles[r] if even else 0
 
@@ -962,7 +962,7 @@ public class Solution {
 
         for (int l = n - 1; l >= 0; l--) {
             for (int r = l; r < n; r++) {
-                boolean even = (r - l) % 2 == 0;
+                boolean even = (r - l + 1) % 2 == 0;
                 int left = even ? piles[l] : 0;
                 int right = even ? piles[r] : 0;
 
@@ -994,7 +994,7 @@ public:
 
         for (int l = n - 1; l >= 0; l--) {
             for (int r = l; r < n; r++) {
-                bool even = (r - l) % 2 == 0;
+                bool even = (r - l + 1) % 2 == 0;
                 int left = even ? piles[l] : 0;
                 int right = even ? piles[r] : 0;
 
@@ -1025,7 +1025,7 @@ class Solution {
 
         for (let l = n - 1; l >= 0; l--) {
             for (let r = l; r < n; r++) {
-                const even = (r - l) % 2 === 0;
+                const even = (r - l + 1) % 2 === 0;
                 const left = even ? piles[l] : 0;
                 const right = even ? piles[r] : 0;
 
@@ -1052,7 +1052,7 @@ public class Solution {
 
         for (int l = n - 1; l >= 0; l--) {
             for (int r = l; r < n; r++) {
-                bool even = (r - l) % 2 == 0;
+                bool even = (r - l + 1) % 2 == 0;
                 int left = even ? piles[l] : 0;
                 int right = even ? piles[r] : 0;
 
@@ -1082,7 +1082,7 @@ func stoneGame(piles []int) bool {
 
     for l := n - 1; l >= 0; l-- {
         for r := l; r < n; r++ {
-            even := (r-l)%2 == 0
+            even := (r-l+1)%2 == 0
             left, right := 0, 0
             if even {
                 left = piles[l]
@@ -1114,7 +1114,7 @@ class Solution {
 
         for (l in n - 1 downTo 0) {
             for (r in l until n) {
-                val even = (r - l) % 2 == 0
+                val even = (r - l + 1) % 2 == 0
                 val left = if (even) piles[l] else 0
                 val right = if (even) piles[r] else 0
                 dp[r] = if (l == r) {
@@ -1140,7 +1140,7 @@ class Solution {
 
         for l in stride(from: n - 1, through: 0, by: -1) {
             for r in l..<n {
-                let even = (r - l) % 2 == 0
+                let even = (r - l + 1) % 2 == 0
                 let left = even ? piles[l] : 0
                 let right = even ? piles[r] : 0
                 if l == r {
@@ -1166,7 +1166,7 @@ impl Solution {
 
         for l in (0..n).rev() {
             for r in l..n {
-                let even = (r - l) % 2 == 0;
+                let even = (r - l + 1) % 2 == 0;
                 let left = if even { piles[l] } else { 0 };
                 let right = if even { piles[r] } else { 0 };
                 if l == r {
@@ -1196,7 +1196,7 @@ class Solution {
 
         for (let l = n - 1; l >= 0; l--) {
             for (let r = l; r < n; r++) {
-                const even = (r - l) % 2 === 0;
+                const even = (r - l + 1) % 2 === 0;
                 const left = even ? piles[l] : 0;
                 const right = even ? piles[r] : 0;
 
