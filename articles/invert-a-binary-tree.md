@@ -875,10 +875,16 @@ class Solution {
     fun invertTree(root: TreeNode?): TreeNode? {
         if (root == null) return null
 
-        root.left = root.right.also { root.right = root.left }
-
-        invertTree(root.left)
-        invertTree(root.right)
+        val stack = ArrayDeque<TreeNode>()
+        stack.addLast(root)
+        while (stack.isNotEmpty()) {
+            val node = stack.removeLast()
+            val temp = node.left
+            node.left = node.right
+            node.right = temp
+            node.left?.let { stack.addLast(it) }
+            node.right?.let { stack.addLast(it) }
+        }
 
         return root
     }

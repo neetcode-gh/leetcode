@@ -1040,15 +1040,18 @@ class Solution {
 
 ### Intuition
 
-Every number from **1 to n−1** should appear exactly **once**, but in the array, one number appears **twice**.  
-So for each **bit position**, we compare:
+Compared to the complete set of numbers **1 to n−1** (where each number appears once), the array of length `n` contains one repeated value that appears **two or more times** (replacing any omitted numbers from `1..n−1`).
 
-- How many times this bit is set among all numbers in the array.
-- How many times this bit *should* be set among the numbers `1` to `n-1`.
+For each **bit position**, compare:
 
-If a bit appears **more times in the array** than expected, that bit must belong to the **duplicate number**.
+- `x`: how many numbers in the array have this bit set.
+- `y`: how many numbers from `1` to `n-1` have this bit set.
 
-By combining all such bits, we reconstruct the duplicate.
+Suppose `m` numbers from `1..n−1` are omitted (`m >= 0`), so the duplicate appears `m + 2` times total (`m + 1` extra copies compared to its single occurrence in `1..n−1`):
+- If a bit is `1` in the duplicate, the `m + 1` extra copies add `m + 1` to `x`, while the `m` omitted numbers can reduce `x` by at most `m`, so `x - y >= 1` (`x > y` always holds).
+- If a bit is `0` in the duplicate, the extra copies add `0` to `x`, while the omitted numbers can only reduce `x`, so `x <= y` always holds.
+
+Therefore, a bit belongs to the **duplicate number** if and only if `x > y`. By combining all such bits, we reconstruct the duplicate.
 
 ### Algorithm
 
