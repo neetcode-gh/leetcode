@@ -166,7 +166,7 @@ Because integers are stored in **fixed-width (32-bit) two's complement form**, w
         ```
     - Update the `carry`:
         ```
-        carry = (a_bit + b_bit + carry) ≥ 2
+        carry = (a_bit AND b_bit) OR (carry AND (a_bit XOR b_bit))
         ```
     - Set the `i`-th bit in the `result` if `sum_bit` is `1`
 3. After processing all bits:
@@ -187,7 +187,7 @@ class Solution:
             a_bit = (a >> i) & 1
             b_bit = (b >> i) & 1
             cur_bit = a_bit ^ b_bit ^ carry
-            carry = (a_bit + b_bit + carry) >= 2
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit))
             if cur_bit:
                 res |= (1 << i)
 
@@ -206,7 +206,7 @@ public class Solution {
             int a_bit = (a >> i) & 1;
             int b_bit = (b >> i) & 1;
             int cur_bit = a_bit ^ b_bit ^ carry;
-            carry = (a_bit + b_bit + carry) >= 2 ? 1 : 0;
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit));
             if (cur_bit != 0) {
                 res |= (1 << i);
             }
@@ -231,7 +231,7 @@ public:
             int a_bit = (a >> i) & 1;
             int b_bit = (b >> i) & 1;
             int cur_bit = a_bit ^ b_bit ^ carry;
-            carry = (a_bit + b_bit + carry) >= 2 ? 1 : 0;
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit));
             if (cur_bit) {
                 res |= (1 << i);
             }
@@ -262,7 +262,7 @@ class Solution {
             let a_bit = (a >> i) & 1;
             let b_bit = (b >> i) & 1;
             let cur_bit = a_bit ^ b_bit ^ carry;
-            carry = a_bit + b_bit + carry >= 2 ? 1 : 0;
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit));
             if (cur_bit) {
                 res |= 1 << i;
             }
@@ -286,7 +286,7 @@ public class Solution {
             int a_bit = (a >> i) & 1;
             int b_bit = (b >> i) & 1;
             int cur_bit = a_bit ^ b_bit ^ carry;
-            carry = (a_bit + b_bit + carry) >= 2 ? 1 : 0;
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit));
             if (cur_bit != 0) {
                 res |= (1 << i);
             }
@@ -311,11 +311,7 @@ func getSum(a int, b int) int {
         aBit := (a >> i) & 1
         bBit := (b >> i) & 1
         curBit := aBit ^ bBit ^ carry
-        if (aBit + bBit + carry) >= 2 {
-            carry = 1
-        } else {
-            carry = 0
-        }
+        carry = (aBit & bBit) | (carry & (aBit ^ bBit))
         if curBit == 1 {
             res |= (1 << i)
         }
@@ -340,7 +336,7 @@ class Solution {
             val aBit = (a shr i) and 1
             val bBit = (b shr i) and 1
             val curBit = aBit xor bBit xor carry
-            carry = if (aBit + bBit + carry >= 2) 1 else 0
+            carry = (aBit and bBit) or (carry and (aBit xor bBit))
             if (curBit == 1) {
                 res = res or (1 shl i)
             }
@@ -366,7 +362,7 @@ class Solution {
             let aBit = (a >> i) & 1
             let bBit = (b >> i) & 1
             let curBit = aBit ^ bBit ^ carry
-            carry = (aBit + bBit + carry) >= 2 ? 1 : 0
+            carry = (aBit & bBit) | (carry & (aBit ^ bBit))
             if curBit == 1 {
                 res |= (1 << i)
             }
@@ -391,7 +387,7 @@ impl Solution {
             let a_bit = (a >> i) & 1;
             let b_bit = (b >> i) & 1;
             let cur_bit = a_bit ^ b_bit ^ carry;
-            carry = if a_bit + b_bit + carry >= 2 { 1 } else { 0 };
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit));
             if cur_bit == 1 {
                 res |= 1 << i;
             }
@@ -418,7 +414,7 @@ class Solution {
             let a_bit = (a >> i) & 1;
             let b_bit = (b >> i) & 1;
             let cur_bit = a_bit ^ b_bit ^ carry;
-            carry = a_bit + b_bit + carry >= 2 ? 1 : 0;
+            carry = (a_bit & b_bit) | (carry & (a_bit ^ b_bit));
             if (cur_bit) {
                 res |= 1 << i;
             }
@@ -585,7 +581,7 @@ class Solution {
             val aBit = (a shr i) and 1
             val bBit = (b shr i) and 1
             val curBit = aBit xor bBit xor carry
-            carry = if (aBit + bBit + carry >= 2) 1 else 0
+            carry = (aBit and bBit) or (carry and (aBit xor bBit))
             if (curBit == 1) {
                 res = res or (1 shl i)
             }

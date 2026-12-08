@@ -1337,7 +1337,7 @@ class Solution {
 
 - Time complexity:
     - $O(m \log m + m \log n)$ time in average case.
-    - $O(m \log m + m * n)$ time in worst case.
+    - $O(m \log m + m * n \log n)$ time in worst case.
 - Space complexity: $O(n)$
 
 > Where $n$ is the number of rooms and $m$ is the number of meetings.
