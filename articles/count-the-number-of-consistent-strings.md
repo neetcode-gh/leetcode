@@ -531,15 +531,15 @@ class Solution:
 ```java
 public class Solution {
     public int countConsistentStrings(String allowed, String[] words) {
-        Set<Character> allowedSet = new HashSet<>();
+        boolean[] allowedArr = new boolean[26];
         for (char c : allowed.toCharArray()) {
-            allowedSet.add(c);
+            allowedArr[c - 'a'] = true;
         }
 
         int res = words.length;
         for (String w : words) {
             for (char c : w.toCharArray()) {
-                if (!allowedSet.contains(c)) {
+                if (!allowedArr[c - 'a']) {
                     res--;
                     break;
                 }
