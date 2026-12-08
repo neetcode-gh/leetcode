@@ -1,6 +1,6 @@
 /**
  * https://leetcode.com/problems/remove-nth-node-from-end-of-list/
- * Time O(N) | Space O(N)
+ * Time O(N) | Space O(1)
  * @param {ListNode} head
  * @param {number} n
  * @return {ListNode}
