@@ -843,10 +843,18 @@ func invertTree(root *TreeNode) *TreeNode {
         return nil
     }
 
-    root.Left, root.Right = root.Right, root.Left
-
-    invertTree(root.Left)
-    invertTree(root.Right)
+    stack := []*TreeNode{root}
+    for len(stack) > 0 {
+        node := stack[len(stack)-1]
+        stack = stack[:len(stack)-1]
+        node.Left, node.Right = node.Right, node.Left
+        if node.Left != nil {
+            stack = append(stack, node.Left)
+        }
+        if node.Right != nil {
+            stack = append(stack, node.Right)
+        }
+    }
 
     return root
 }
