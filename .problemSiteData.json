@@ -69,7 +69,7 @@
         "dart": true
     },
     {
-        "problem": "Replace Elements with Greatest Element on Right Side",
+        "problem": "Replace Elements With Greatest Element On Right Side",
         "pattern": "Arrays & Hashing",
         "link": "replace-elements-with-greatest-element-on-right-side/",
         "video": "ZHjKhUjcsaU",
@@ -923,7 +923,7 @@
         "javascript": true
     },
     {
-        "problem": "Sign of an Array",
+        "problem": "Sign of the Product of an Array",
         "pattern": "Arrays & Hashing",
         "link": "sign-of-the-product-of-an-array/",
         "video": "ILDLM86jNow",
@@ -1157,7 +1157,7 @@
         "kotlin": true
     },
     {
-        "problem": "Remove Duplicates from Sorted Array",
+        "problem": "Remove Duplicates From Sorted Array",
         "pattern": "Two Pointers",
         "link": "remove-duplicates-from-sorted-array/",
         "video": "DEJAZBq0FDA",
@@ -1175,7 +1175,7 @@
         "c": true
     },
     {
-        "problem": "Remove Duplicates from Sorted Array II",
+        "problem": "Remove Duplicates From Sorted Array II",
         "pattern": "Two Pointers",
         "link": "remove-duplicates-from-sorted-array-ii/",
         "video": "ycAq8iqh0TI",
@@ -1299,7 +1299,7 @@
         "javascript": true
     },
     {
-        "problem": "Array with Elements Not Equal to Average of Neighbors",
+        "problem": "Array With Elements Not Equal to Average of Neighbors",
         "pattern": "Two Pointers",
         "link": "array-with-elements-not-equal-to-average-of-neighbors/",
         "video": "Wmb3YdVYfqM",
@@ -1481,7 +1481,7 @@
         "python": true
     },
     {
-        "problem": "Fruits into Basket",
+        "problem": "Fruit into Basket",
         "pattern": "Sliding Window",
         "link": "fruit-into-baskets/",
         "video": "yYtaV0G3mWQ",
@@ -1699,7 +1699,7 @@
         "rust": true
     },
     {
-        "problem": "Removing Stars from a String",
+        "problem": "Removing Stars From a String",
         "pattern": "Stack",
         "link": "removing-stars-from-a-string/",
         "video": "pRyFZIaKegA",
@@ -2017,7 +2017,7 @@
         "kotlin": true
     },
     {
-        "problem": "Sqrt(x) ",
+        "problem": "Sqrt(x)",
         "pattern": "Binary Search",
         "link": "sqrtx/",
         "video": "zdMhGxRWutQ",
@@ -2045,7 +2045,7 @@
         "typescript": true
     },
     {
-        "problem": "Capacity to Ship Packages",
+        "problem": "Capacity to Ship Packages Within D Days",
         "pattern": "Binary Search",
         "link": "capacity-to-ship-packages-within-d-days/",
         "video": "ER_oLmdc-nw",
@@ -2363,7 +2363,7 @@
         "kotlin": true
     },
     {
-        "problem": "Remove Duplicates from Sorted List",
+        "problem": "Remove Duplicates From Sorted List",
         "pattern": "Linked List",
         "link": "remove-duplicates-from-sorted-list/",
         "video": "p10f-VpO4nE",
@@ -2447,7 +2447,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Remove Nth Node from End of List",
+        "problem": "Remove Nth Node From End of List",
         "pattern": "Linked List",
         "link": "remove-nth-node-from-end-of-list/",
         "video": "XVuQxVej6y8",
@@ -2490,7 +2490,7 @@
     },
     {
         "neetcode150": true,
-        "problem": "Copy List with Random Pointer",
+        "problem": "Copy List With Random Pointer",
         "pattern": "Linked List",
         "link": "copy-list-with-random-pointer/",
         "video": "5Y2EiZST97Y",
@@ -2981,7 +2981,7 @@
         "kotlin": true
     },
     {
-        "problem": "Construct String from Binary Tree",
+        "problem": "Construct String From Binary Tree",
         "pattern": "Trees",
         "link": "construct-string-from-binary-tree/",
         "video": "b1WpYxnuebQ",
@@ -3095,7 +3095,7 @@
         "python": true
     },
     {
-        "problem": "Symmetric Tree ",
+        "problem": "Symmetric Tree",
         "pattern": "Trees",
         "link": "symmetric-tree/",
         "video": "Mao9uzxwvmc",
@@ -3164,7 +3164,7 @@
         "kotlin": true
     },
     {
-        "problem": "Maximum Width of Binary Tree ",
+        "problem": "Maximum Width of Binary Tree",
         "pattern": "Trees",
         "link": "maximum-width-of-binary-tree/",
         "video": "FPzLE2L7uHs",
@@ -3174,7 +3174,7 @@
         "kotlin": true
     },
     {
-        "problem": "Time Needed to Inform All Employees ",
+        "problem": "Time Needed to Inform All Employees",
         "pattern": "Trees",
         "link": "time-needed-to-inform-all-employees/",
         "video": "zdBYi0p4L5Q",
@@ -3317,7 +3317,7 @@
         "kotlin": true
     },
     {
-        "problem": "Operations on Tree",
+        "problem": "Operations On Tree",
         "pattern": "Trees",
         "link": "operations-on-tree/",
         "video": "qK4PtjrVD0U",
@@ -3710,7 +3710,7 @@
     {
         "neetcode150": true,
         "blind75": true,
-        "problem": "Find Median from Data Stream",
+        "problem": "Find Median From Data Stream",
         "pattern": "Heap / Priority Queue",
         "link": "find-median-from-data-stream/",
         "video": "itmhHWaHupI",
@@ -3961,7 +3961,7 @@
         "kotlin": true
     },
     {
-        "problem": "Splitting a String into Descending Consecutive Values",
+        "problem": "Splitting a String Into Descending Consecutive Values",
         "pattern": "Backtracking",
         "link": "splitting-a-string-into-descending-consecutive-values/",
         "video": "eDtMmysldaw",
@@ -3983,7 +3983,7 @@
         "java": true
     },
     {
-        "problem": "Maximum Length of a Concatenated String with Unique Characters",
+        "problem": "Maximum Length of a Concatenated String With Unique Characters",
         "pattern": "Backtracking",
         "link": "maximum-length-of-a-concatenated-string-with-unique-characters/",
         "video": "d4SPuvkaeoo",
@@ -5023,7 +5023,7 @@
         "c": true
     },
     {
-        "problem": "Check if There is a Valid Partition for the Array",
+        "problem": "Check if There is a Valid Partition For the Array",
         "pattern": "1-D Dynamic Programming",
         "link": "check-if-there-is-a-valid-partition-for-the-array/",
         "video": "OxXPiwWFdTI",
@@ -5043,7 +5043,7 @@
         "java": true
     },
     {
-        "problem": "Minimum Cost for Tickets",
+        "problem": "Minimum Cost For Tickets",
         "pattern": "1-D Dynamic Programming",
         "link": "minimum-cost-for-tickets/",
         "video": "4pY1bsBpIY4",
@@ -5493,7 +5493,7 @@
         "c": true
     },
     {
-        "problem": "Number of Ways to Rearrange Sticks with K Sticks Visible",
+        "problem": "Number of Ways to Rearrange Sticks With K Sticks Visible",
         "pattern": "2-D Dynamic Programming",
         "link": "number-of-ways-to-rearrange-sticks-with-k-sticks-visible/",
         "video": "O761YBjGxGA",
@@ -5625,7 +5625,7 @@
         "java": true
     },
     {
-        "problem": "Longest Turbulent Array",
+        "problem": "Longest Turbulent Subarray",
         "pattern": "Greedy",
         "link": "longest-turbulent-subarray/",
         "video": "V_iHUhR8Dek",
@@ -5742,7 +5742,7 @@
         "kotlin": true
     },
     {
-        "problem": "Maximum Points You Can Obtain from Cards",
+        "problem": "Maximum Points You Can Obtain From Cards",
         "pattern": "Greedy",
         "link": "maximum-points-you-can-obtain-from-cards/",
         "video": "TsA4vbtfCvo",
@@ -6097,7 +6097,7 @@
         "c": true
     },
     {
-        "problem": "Spiral Matrix II ",
+        "problem": "Spiral Matrix II",
         "pattern": "Math & Geometry",
         "link": "spiral-matrix-ii/",
         "video": "RvLrWFBJ9fM",
@@ -6640,7 +6640,7 @@
         "code": "2636-promise-pool"
     },
     {
-        "problem": "Cache with Time Limit",
+        "problem": "Cache With Time Limit",
         "pattern": "JavaScript",
         "link": "cache-with-time-limit/",
         "video": "w772gtNK0Gw",
