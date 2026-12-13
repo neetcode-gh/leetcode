@@ -1014,7 +1014,7 @@
         "link": "text-justification/",
         "video": "TzMl4Z7pVh8",
         "difficulty": "Hard",
-        "code": "0068-naming-a-company",
+        "code": "0068-text-justification",
         "python": true,
         "kotlin": true
     },
@@ -5936,7 +5936,6 @@
         "javascript": true,
         "code": "0252-meeting-rooms",
         "csharp": true,
-        "rust": true,
         "kotlin": true
     },
     {
