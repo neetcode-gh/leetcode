@@ -63,6 +63,8 @@ class Solution {
 
 public:
     string splitLoopedString(vector<string>& strs) {
+        res = "";
+        res = "";
         backtrack(strs, 0, "");
         return res;
     }
@@ -104,6 +106,7 @@ public class Solution {
     private string res = "";
 
     public string SplitLoopedString(string[] strs) {
+        res = "";
         Backtrack(strs, 0, "");
         return res;
     }
@@ -168,6 +171,7 @@ class Solution {
     private var res = ""
 
     fun splitLoopedString(strs: Array<String>): String {
+        res = ""
         backtrack(strs, 0, "")
         return res
     }
@@ -193,6 +197,7 @@ class Solution {
     private var res = ""
 
     func splitLoopedString(_ strs: [String]) -> String {
+        res = ""
         backtrack(strs.map { Array($0) }, 0, [])
         return res
     }

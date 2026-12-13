@@ -400,8 +400,11 @@ impl Solution {
                 res.push_str(&Self::expand(&mp[&bytes[i + 1]], mp));
                 i += 3;
             } else {
-                res.push(bytes[i] as char);
-                i += 1;
+                let start = i;
+                while i < bytes.len() && bytes[i] != b'%' {
+                    i += 1;
+                }
+                res.push_str(&s[start..i]);
             }
         }
         res
@@ -779,8 +782,11 @@ impl Solution {
                 res.push_str(&Self::dfs(bytes[i + 1], mp, memo));
                 i += 3;
             } else {
-                res.push(bytes[i] as char);
-                i += 1;
+                let start = i;
+                while i < bytes.len() && bytes[i] != b'%' {
+                    i += 1;
+                }
+                res.push_str(&s[start..i]);
             }
         }
         res
@@ -1403,8 +1409,11 @@ impl Solution {
                 res.push_str(&resolved[&bytes[i + 1]]);
                 i += 3;
             } else {
-                res.push(bytes[i] as char);
-                i += 1;
+                let start = i;
+                while i < bytes.len() && bytes[i] != b'%' {
+                    i += 1;
+                }
+                res.push_str(&s[start..i]);
             }
         }
         res

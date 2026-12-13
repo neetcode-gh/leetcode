@@ -245,8 +245,9 @@ class Solution {
 
         val visit = hashSetOf(text)
         val q = mutableListOf(text)
-        while (q.isNotEmpty()) {
-            val cur = q.removeAt(0)
+        var head = 0
+        while (head < q.size) {
+            val cur = q[head++]
             val words = cur.split(" ").toMutableList()
             for (i in words.indices) {
                 val word = words[i]
@@ -277,8 +278,10 @@ class Solution {
 
         var visit: Set<String> = [text]
         var q = [text]
-        while !q.isEmpty {
-            let cur = q.removeFirst()
+        var head = 0
+        while head < q.count {
+            let cur = q[head]
+            head += 1
             var words = cur.split(separator: " ").map(String.init)
             for i in 0..<words.count {
                 let word = words[i]
