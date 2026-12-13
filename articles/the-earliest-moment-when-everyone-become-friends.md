@@ -1,4 +1,30 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Sorting** - Ordering friendship logs chronologically by timestamp before processing events
+- **Graph Representation (Adjacency List)** - Modeling friendships as undirected edges between people
+- **Depth-First Search (DFS)** - Checking whether all nodes belong to a single connected component
+- **Binary Search** - Narrowing down the earliest timestamp using the monotonicity of graph connectivity
+- **Disjoint Set Union (Union-Find)** - Efficiently merging connected components and tracking component count as edges arrive
+
+---
+
 ## 1. Brute Force (DFS)
+
+### Intuition
+
+Since acquaintance is transitive, everyone becomes mutually acquainted at the earliest timestamp when the friendship graph forms a single connected component. We can sort the logs chronologically and add edges one by one. After adding each edge, running a DFS from node `0` tells us whether all $n$ people are now reachable; the first timestamp where all $n$ nodes are reached is the answer.
+
+### Algorithm
+
+1. Sort `logs` in ascending order by timestamp.
+2. Initialize an empty adjacency list `adj` for $n$ people.
+3. Iterate through each log `[t, x, y]`:
+    - Add `y` to `adj[x]` and `x` to `adj[y]`.
+    - Run a DFS starting from node `0` with a fresh `visit` array to count how many nodes are reachable.
+    - If the count equals `n`, return `t`.
+4. If the loop finishes without connecting all $n$ people, return `-1`.
 
 ::tabs-start
 
@@ -322,6 +348,20 @@ class Solution {
 ---
 
 ## 2. Binary Search + DFS
+
+### Intuition
+
+Once the graph becomes fully connected after processing the first $k$ chronological logs, adding any later logs keeps it connected. This monotonic property lets us binary search on the number of logs $k \in [1, m]$ instead of checking connectivity after every single log. For each midpoint `mid`, we build the graph from the first `mid` logs and run a single DFS from node `0` to test connectivity.
+
+### Algorithm
+
+1. Sort `logs` in ascending order by timestamp and let `m` be the number of logs.
+2. Define a helper `connected(k)` that constructs an adjacency list from the first `k` logs and returns whether a DFS from node `0` visits all `n` nodes.
+3. Initialize `res = -1` and binary search bounds `l = 1`, `r = m`.
+4. While `l <= r`, compute `mid = (l + r) // 2`:
+    - If `connected(mid)` is true, record `res = logs[mid - 1][0]` and search left with `r = mid - 1`.
+    - Otherwise, search right with `l = mid + 1`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -777,6 +817,20 @@ class Solution {
 ---
 
 ## 3. Disjoint Set Union
+
+### Intuition
+
+Rebuilding the graph or re-running DFS repeats work because edges are only ever added, never removed. A Disjoint Set Union (DSU) structure tracks connected components incrementally as we process logs in chronological order. Starting with $n$ separate components, each union between two previously disconnected people reduces the component count by $1$; the moment the count drops to $1$, everyone is connected.
+
+### Algorithm
+
+1. Sort `logs` in ascending order by timestamp.
+2. Initialize a `DSU` structure for $n$ nodes (using path halving in `find` and union by size/rank) and set `components = n`.
+3. Iterate through each log `[t, x, y]`:
+    - Call `dsu.union(x, y)`.
+    - If `x` and `y` belonged to different components, decrement `components`.
+    - If `components == 1`, return `t`.
+4. If the loop completes with more than one component remaining, return `-1`.
 
 ::tabs-start
 
@@ -1349,3 +1403,19 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the number of people and $m$ is the number of logs.
+
+---
+
+## Common Pitfalls
+
+### Forgetting to Sort Logs by Timestamp
+
+The input `logs` is not guaranteed to be in chronological order. Processing logs in their original order can merge components at the wrong time and return a timestamp other than the true earliest moment.
+
+### Decrementing Component Count on Redundant Edges
+
+A log may connect two people who are already indirectly acquainted in the same component. Always verify that `union` actually merged two distinct components before decrementing `components`, or the count will reach `1` prematurely.
+
+### Off-by-One Indexing in Binary Search
+
+When binary searching on the prefix length `mid` in $[1, m]$, the timestamp of the `mid`-th log is `logs[mid - 1][0]`, not `logs[mid][0]`. Also initialize `res = -1` so inputs that never become fully connected return `-1`.

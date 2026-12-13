@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Manipulation** - Reversing strings, slicing prefixes and suffixes, and concatenating substrings to form circular rotations
+- **Lexicographical Comparison** - Comparing strings character by character to determine which candidate is largest
+- **Backtracking** - Exploring binary keep-or-reverse choices across an array of strings in the brute force approach
+- **Greedy Algorithms** - Optimizing each uncut string independently to avoid exponential search
+
+---
+
 ## 1. Brute Force (Backtracking)
+
+### Intuition
+
+Every string in `strs` can either stay as-is or be reversed before we concatenate all of them into a loop. Once a full concatenated string `cur` is formed, cutting the loop at index `j` produces the rotation `cur[j:] + cur[:j]`. By recursively trying both orientations for every string and checking every possible cut point on each resulting concatenation, we are guaranteed to find the lexicographically largest string.
+
+### Algorithm
+
+1. Initialize an empty string `res` to track the best answer found so far.
+2. Define a recursive function `backtrack(i, cur)` that builds the concatenated string from index `i`:
+   - Base case: when `i == n`, iterate through every cut index `j` from `0` to `len(cur) - 1`, form `cur[j:] + cur[:j]`, and update `res` with the lexicographically larger string.
+   - Recursive step: call `backtrack(i + 1, cur + strs[i])` and `backtrack(i + 1, cur + reverse(strs[i]))`.
+3. Start the search with `backtrack(0, "")` and return `res`.
 
 ::tabs-start
 
@@ -26,6 +49,7 @@ public class Solution {
     private String res = "";
 
     public String splitLoopedString(String[] strs) {
+        res = "";
         backtrack(strs, 0, "");
         return res;
     }
@@ -63,7 +87,6 @@ class Solution {
 
 public:
     string splitLoopedString(vector<string>& strs) {
-        res = "";
         res = "";
         backtrack(strs, 0, "");
         return res;
@@ -285,6 +308,20 @@ class Solution {
 ---
 
 ## 2. Greedy
+
+### Intuition
+
+Suppose the final cut occurs inside string `strs[i]`. Every other string `strs[k]` ($k \neq i$) remains completely intact in the resulting string, so choosing the lexicographically larger orientation between `strs[k]` and its reverse can only improve or preserve the result. Therefore, we can greedily replace every string with `max(s, reverse(s))` upfront. Only the single string being split might produce a larger prefix when reversed, so for each candidate split string `strs[i]`, we test both its maximized form and its reverse across all cut positions.
+
+### Algorithm
+
+1. For each string `s` in `strs`, replace it with the lexicographically larger of `s` and `reverse(s)`.
+2. Initialize an empty string `res`.
+3. Iterate through each index `i` from `0` to `n - 1`, treating `strs[i]` as the string containing the cut:
+   - Build `rest` by concatenating `strs[i + 1:]` followed by `strs[:i]` to preserve the loop order.
+   - For each orientation `s` in `[strs[i], reverse(strs[i])]`:
+     - For each cut position `j` from `0` to `len(s) - 1`, form `s[j:] + rest + s[:j]` and update `res` if the candidate is lexicographically larger.
+4. Return `res`.
 
 ::tabs-start
 
@@ -618,3 +655,19 @@ class Solution {
 - Space complexity: $O(L)$
 
 > Where $L$ is the total length of all the strings.
+
+---
+
+## Common Pitfalls
+
+### Skipping the Reversed Orientation of the Cut String
+
+After greedily replacing every string with `max(s, reverse(s))`, it is easy to forget to also try reversing the string where the cut is made. Because the cut moves a suffix to the front and a prefix to the back, the lexicographically smaller orientation of `strs[i]` can still produce a larger overall string (for example, `"azb"` vs. `"bza"` when cutting at `'z'`). Always evaluate both orientations for the cut string.
+
+### Concatenating the Remaining Strings Out of Order
+
+The strings must stay in their original cyclic order around the loop, so after `s[j:]` comes `strs[i + 1]` through `strs[n - 1]`, followed by `strs[0]` through `strs[i - 1]`, and finally `s[:j]`. Placing `strs[:i]` before `strs[i + 1:]` violates the loop order and produces invalid strings.
+
+### Assuming Only One Cut Position Can Win
+
+Jumping straight to the first occurrence of the maximum character in the loop can miss the optimal answer when that character appears multiple times or in both orientations of a string. Tie-breaking depends on the characters that follow the cut, so all cut positions in both orientations of each string should be considered.

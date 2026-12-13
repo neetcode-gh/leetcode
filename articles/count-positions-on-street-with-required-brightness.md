@@ -1,4 +1,29 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Intervals and Clamping** - Converting each lamp's `[position, range]` into a bounded street interval `[max(0, pos - rng), min(n - 1, pos + rng)]`
+- **Prefix Sums and Difference Arrays (Line Sweep)** - Recording $O(1)$ range updates and recovering point values in a single pass
+- **Sorting and Two Pointers** - Counting active overlapping intervals from sorted start and end positions
+- **Heaps / Priority Queues** - Tracking active interval end points in a min-heap to discard expired intervals efficiently
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Each lamp `[pos, rng]` illuminates every integer position from `max(0, pos - rng)` through `min(n - 1, pos + rng)` inclusive. The most direct approach is to maintain an array `bright` of length `n`, increment every covered position for each lamp, and then count how many positions satisfy `bright[i] >= requirement[i]`.
+
+### Algorithm
+
+1. Create an integer array `bright` of length `n` initialized to `0`.
+2. For each `[pos, rng]` in `lights`:
+   - Compute `left = max(0, pos - rng)` and `right = min(n - 1, pos + rng)`.
+   - Increment `bright[i]` for every `i` from `left` to `right` inclusive.
+3. Initialize `res = 0` and iterate `i` from `0` to `n - 1`:
+   - If `bright[i] >= requirement[i]`, increment `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -253,6 +278,20 @@ class Solution {
 ---
 
 ## 2. Min-Heap
+
+### Intuition
+
+Updating every position inside each lamp's interval takes $O(n \cdot m)$ time when ranges are large. Instead, treat each lamp as a clamped interval `[left, right]` and sweep position `i` from `0` to `n - 1`. By sorting intervals by start position and storing active intervals' right endpoints in a min-heap, we can add newly starting lamps and pop expired lamps (`end < i`) so that the heap size always equals the brightness at position `i`.
+
+### Algorithm
+
+1. Convert each lamp `[p, r]` into the clamped interval `(max(0, p - r), min(n - 1, p + r))` and sort the intervals by start position.
+2. Initialize an empty `minHeap`, result counter `res = 0`, and interval pointer `j = 0`.
+3. For each position `i` from `0` to `n - 1`:
+   - While `j < len(intervals)` and `intervals[j][0] <= i`, push `intervals[j][1]` into `minHeap` and increment `j`.
+   - While `minHeap` is non-empty and its minimum element is `< i`, pop it from `minHeap`.
+   - If the size of `minHeap` is at least `requirement[i]`, increment `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -642,6 +681,20 @@ class Solution {
 
 ## 3. Sorting + Two Pointers
 
+### Intuition
+
+We do not even need to keep a lamp's start and end paired together to know how many lamps cover position `i`. The brightness at `i` is simply the number of lamps whose clamped start is `<= i` minus the number of lamps whose clamped end is `< i`. Sorting the start endpoints and end endpoints separately lets us maintain both counts with two monotonically advancing pointers.
+
+### Algorithm
+
+1. Build `starts` containing `max(0, p - r)` and `ends` containing `min(n - 1, p + r)` for every lamp, then sort both arrays.
+2. Initialize `res = 0`, start pointer `s = 0`, and end pointer `e = 0`.
+3. For each position `i` from `0` to `n - 1`:
+   - Advance `s` while `s < m` and `starts[s] <= i`.
+   - Advance `e` while `e < m` and `ends[e] < i`.
+   - If `s - e >= requirement[i]`, increment `res`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -947,6 +1000,22 @@ class Solution {
 
 ## 4. Line Sweep
 
+### Intuition
+
+Since all street positions are integers in `[0, n - 1]`, we can avoid sorting altogether by using a difference array `diff` of length `n + 1`. Adding `+1` at `left` marks where a lamp's brightness begins, and adding `-1` at `right + 1` cancels that lamp's contribution immediately after its last illuminated position. Taking the running prefix sum of `diff` from `0` to `n - 1` reconstructs the exact brightness at every position in linear time.
+
+### Algorithm
+
+1. Initialize a difference array `diff` of length `n + 1` filled with zeros.
+2. For each `[pos, rng]` in `lights`:
+   - Increment `diff[max(0, pos - rng)]` by `1`.
+   - Decrement `diff[min(n - 1, pos + rng) + 1]` by `1`.
+3. Initialize `res = 0` and running brightness `bright = 0`.
+4. For each position `i` from `0` to `n - 1`:
+   - Add `diff[i]` to `bright`.
+   - If `bright >= requirement[i]`, increment `res`.
+5. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1185,3 +1254,19 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the street and $m$ is the number of lights.
+
+---
+
+## Common Pitfalls
+
+### Forgetting to Clamp Lamp Ranges to `[0, n - 1]`
+
+A lamp's `radius` can be as large as $10^5$ regardless of `n`, so `pos - rng` can be negative and `pos + rng` can exceed `n - 1`. Failing to clamp both endpoints causes out-of-bounds array accesses.
+
+### Off-by-One Error on the Difference Array End Index
+
+Because each lamp covers its right endpoint `right` inclusively, its contribution ends at `right + 1`, not `right`. Allocate `diff` with size `n + 1` and decrement `diff[right + 1]`; decrementing `diff[right]` undercounts position `right`, while sizing `diff` to `n` crashes when `right == n - 1`.
+
+### Expiring Active Lamps Too Early
+
+In the min-heap and two-pointer approaches, a lamp with `end == i` still illuminates position `i`. Expire intervals only when `end < i` (never `end <= i`), otherwise positions at the right edge of a lamp's range lose brightness.

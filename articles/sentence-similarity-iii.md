@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Splitting** - Converting space-separated sentences into arrays of whole words so comparisons operate on words rather than individual characters
+- **Prefix and Suffix Matching** - Recognizing that a single contiguous insertion leaves the shorter sentence split into a matching prefix and a matching suffix of the longer sentence
+- **Double-Ended Queues (Deques)** - Removing matching elements from both the front and back of a sequence in $O(1)$ time
+- **Two Pointers** - Tracking matching prefix and suffix lengths with index pointers instead of extra queue operations
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Inserting one contiguous sequence of words into the shorter sentence `s1` to form the longer sentence `s2` is equivalent to splitting `s1` at some index $i$ ($0 \le i \le m$) such that the first $i$ words of `s1` match the prefix of `s2` and the remaining $m - i$ words of `s1` match the suffix of `s2`. Since there are only $m + 1$ possible split points (including inserting at the very beginning or very end), we can test every split point directly.
+
+### Algorithm
+
+1. Split both `sentence1` and `sentence2` on single spaces into word arrays `s1` and `s2`, and swap them if needed so `s1` is the shorter array of length $m \le n$.
+2. For each split index $i$ from $0$ to $m$:
+    - Verify that the prefix `s1[0..i-1]` matches `s2[0..i-1]`.
+    - Verify that the suffix `s1[i..m-1]` matches `s2[n - m + i..n-1]`.
+    - If both match, return `true`.
+3. If no split point succeeds, return `false`.
 
 ::tabs-start
 
@@ -328,6 +352,17 @@ class Solution {
 
 ## 2. Deque
 
+### Intuition
+
+Any matching words at the start of both sentences can be greedily stripped off as part of the shared prefix, and any matching words at the end can be stripped off as part of the shared suffix. Because only one contiguous insertion is allowed, the two sentences are similar if and only if stripping matching prefixes from the front and matching suffixes from the back completely empties at least one of the sentences.
+
+### Algorithm
+
+1. Split `sentence1` and `sentence2` by spaces and load their words into two deques, `dq1` and `dq2`.
+2. While both deques are non-empty and their front words are equal, remove the front word from both deques.
+3. While both deques are non-empty and their back words are equal, remove the back word from both deques.
+4. Return `true` if either `dq1` or `dq2` is empty; otherwise, return `false`.
+
 ::tabs-start
 
 ```python
@@ -548,6 +583,17 @@ class Solution {
 ---
 
 ## 3. Two Pointers
+
+### Intuition
+
+We can achieve the same prefix-and-suffix stripping as the deque approach using just two integer counters on the split word arrays. After ensuring `s1` is the shorter sentence of length $m$, we greedily count how many words match from the left (`l`) and how many remaining words match from the right (`r`). If the matched prefix and suffix together account for all $m$ words of `s1`, then the unmatched middle portion of `s2` represents the single valid insertion.
+
+### Algorithm
+
+1. Split both sentences on spaces into word arrays `s1` and `s2`, swapping them if necessary so that $m = \text{len}(s1) \le n = \text{len}(s2)$.
+2. Initialize `l = 0` and increment `l` while `l < m` and `s1[l] == s2[l]`.
+3. Initialize `r = 0` and increment `r` while `r < m - l` and `s1[m - 1 - r] == s2[n - 1 - r]`.
+4. Return `l + r == m`.
 
 ::tabs-start
 
@@ -806,3 +852,19 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the total length of $sentence1$ and $sentence2$.
+
+---
+
+## Common Pitfalls
+
+### Comparing Characters Instead of Whole Words
+
+Insertions must happen at whole-word boundaries, not inside a word. For example, `"cat"` and `"cats"` share a character prefix, yet they are not similar because `"s"` cannot be inserted inside a word. Always split the sentences on spaces and compare complete word tokens.
+
+### Allowing Prefix and Suffix Matches to Overlap
+
+When the shorter sentence contains repeated words (such as `s1 = "A"` and `s2 = "A A"`), matching from both ends without bounding the suffix scan can count the same word twice and make `l + r > m`. Bound the suffix loop with `r < m - l` (or remove matched words from deques) so each word in the shorter sentence is matched at most once.
+
+### Forgetting to Normalize Which Sentence Is Shorter
+
+Indexing into `s1` up to length $m$ without first ensuring `len(s1) <= len(s2)` can cause out-of-bounds accesses or miss valid insertions when `sentence1` is longer than `sentence2`. Swap the word arrays upfront so the shorter sentence is always `s1`.

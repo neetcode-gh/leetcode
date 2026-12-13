@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Sorted Arrays** - Exploiting strictly increasing order to search efficiently and match elements without reordering
+- **Binary Search** - Checking whether a candidate value exists in a sorted array in logarithmic time
+- **Two Pointers** - Computing the intersection of two sorted arrays in a single linear pass
+- **Hash Maps & Frequency Counting** - Tracking how many arrays contain each value using a dictionary or fixed-size counting array
+
+---
+
 ## 1. Binary Search
+
+### Intuition
+
+Because every inner array is sorted in strictly increasing order, all elements within each array are distinct and appear in ascending order. Any element present in every array must appear in `arrays[0]`, and collecting those shared elements in the order they appear in `arrays[0]` automatically yields the longest common subsequence. Instead of linearly scanning the remaining arrays for each candidate, we can use binary search on each sorted array to test membership in $O(\log m)$ time.
+
+### Algorithm
+
+1. Define a helper `contains(arr, target)` that performs binary search on a sorted array `arr` to check whether `target` is present.
+2. Initialize an empty result list `res`.
+3. For each `num` in `arrays[0]`, check whether `contains(arr, num)` returns `true` for every remaining array `arr` in `arrays[1:]`.
+4. If `num` is found in all arrays, append it to `res`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -362,6 +385,22 @@ class Solution {
 
 ## 2. Two Pointers
 
+### Intuition
+
+We can find the elements common to all arrays by intersecting two sorted arrays at a time. Starting with `arrays[0]` as the current candidate subsequence `res`, we intersect `res` with each subsequent array using two pointers. Because both lists are strictly increasing, advancing the pointer at the smaller value finds every shared element in a single linear pass while preserving sorted order.
+
+### Algorithm
+
+1. Initialize `res` from `arrays[0]`.
+2. For each subsequent array `arr` in `arrays[1:]`:
+    - Initialize an empty list `common` and two pointers `i = 0` and `j = 0`.
+    - While `i < len(res)` and `j < len(arr)`:
+        - If `res[i] == arr[j]`, append `res[i]` to `common` and increment both `i` and `j`.
+        - Else if `res[i] < arr[j]`, increment `i`.
+        - Otherwise, increment `j`.
+    - Replace `res` with `common`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -641,6 +680,18 @@ class Solution {
 
 ## 3. Hash Map
 
+### Intuition
+
+Because each inner array is strictly increasing, no integer can appear more than once within the same array. Therefore, an integer belongs to the longest common subsequence if and only if its total frequency across all arrays equals the number of arrays `len(arrays)`. Counting all occurrences in a hash map and then scanning `arrays[0]` lets us collect every common element in ascending order without sorting.
+
+### Algorithm
+
+1. Initialize a hash map `count` to record the frequency of each integer across all arrays.
+2. Iterate through every array in `arrays` and every `num` in each array, incrementing `count[num]`.
+3. Initialize an empty result list `res`.
+4. Iterate through `num` in `arrays[0]`: if `count[num] == len(arrays)`, append `num` to `res`.
+5. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -869,6 +920,18 @@ class Solution {
 
 ## 4. Counting
 
+### Intuition
+
+The problem constraints guarantee that all values lie in the small fixed range $[1, 100]$. Instead of using a hash map, we can store element frequencies in a fixed-size array of length $101$ indexed directly by value. Scanning from `1` to `100` afterward naturally collects every value whose count equals `len(arrays)` in strictly increasing order.
+
+### Algorithm
+
+1. Initialize an integer array `count` of size `101` filled with zeros.
+2. Iterate through every array in `arrays` and every `num` in each array, incrementing `count[num]`.
+3. Initialize an empty result list `res`.
+4. Loop `num` from `1` to `100`: if `count[num] == len(arrays)`, append `num` to `res`.
+5. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1092,3 +1155,19 @@ class Solution {
     - $O(m)$ space for the output array.
 
 > Where $n$ is the number of arrays and $m$ is the length of the longest array.
+
+---
+
+## Common Pitfalls
+
+### Applying General LCS Dynamic Programming
+
+Treating this problem like standard longest common subsequence with 2D or multi-dimensional DP adds unnecessary complexity. Because every inner array is sorted in strictly increasing order, any subset of shared elements appears in the exact same order in every array, so the longest common subsequence is simply the sorted intersection of all arrays.
+
+### Returning Unsorted Results From a Hash Map
+
+Iterating directly over hash map keys to build the result can produce elements in arbitrary order (for example, in C++ `unordered_map` or Java `HashMap`). Always iterate over `arrays[0]` (which is already sorted) or loop over the fixed range `1` to `100` to preserve increasing order.
+
+### Off-by-One Sizing on the Counting Array
+
+Because values satisfy $1 \le \text{arrays}[i][j] \le 100$, allocating `count` with size `100` causes an out-of-bounds error whenever the value `100` appears. Allocate size `101` and iterate `num` from `1` through `100` inclusive.

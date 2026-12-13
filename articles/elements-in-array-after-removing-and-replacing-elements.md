@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Modular Arithmetic** - The array repeats its exact sequence of states every $2n$ minutes, so large query times can be reduced modulo $2n$.
+- **Array Indexing and Slicing** - Mapping a query index to its original position in `nums` requires tracking front removals and back insertions cleanly.
+- **Cycle Detection / Periodicity** - Recognizing the two-phase removal-and-restoration cycle eliminates the need to simulate up to the maximum query time.
+
+---
+
 ## 1. Simulation
+
+### Intuition
+
+At minute `0`, the array starts as `nums`. Over the first $n$ minutes, one element is removed from the front each minute until the array becomes empty at minute $n$. Over the next $n$ minutes, elements are appended back one by one in their original order until `nums` is completely restored at minute $2n$. Because the process repeats identically every $2n$ minutes, we can precompute all $2n$ array states once and answer each query by indexing into `states[time % (2 * n)]`.
+
+### Algorithm
+
+1. Initialize an empty list `states` and a copy `cur` of `nums`.
+2. Loop `t` from `0` to `2 * n - 1`:
+   - Append the current array `cur` to `states`.
+   - If `t < n`, remove the first element from `cur`; otherwise, append `nums[t - n]` to `cur`.
+3. For each query `[time, index]`, retrieve `state = states[time % (2 * n)]`.
+4. Append `state[index]` to the result if `index < len(state)`, otherwise append `-1`.
+5. Return the result array.
 
 ::tabs-start
 
@@ -280,6 +304,20 @@ class Solution {
 
 ## 2. Math
 
+### Intuition
+
+We do not need to build or store any intermediate arrays because the state at time `t = time % (2 * n)` is determined by a simple offset into `nums`. During the removal phase (`t < n`), the first `t` elements have been removed, so the current array is the suffix `nums[t..n - 1]` of length $n - t$, placing `nums[index + t]` at position `index`. During the replacement phase (`t >= n`), the first `t - n` elements have been restored in order, so the current array is the prefix `nums[0..t - n - 1]` of length $t - n$, placing `nums[index]` at position `index`.
+
+### Algorithm
+
+1. Let `n` be the length of `nums` and initialize the result array `res`.
+2. For each query `[time, index]`, compute `t = time % (2 * n)`.
+3. If `t < n`:
+   - If `index + t < n`, append `nums[index + t]` to `res`; otherwise append `-1`.
+4. Else (`t >= n`):
+   - If `index < t - n`, append `nums[index]` to `res`; otherwise append `-1`.
+5. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -487,3 +525,19 @@ class Solution {
     - $O(q)$ space for the output array.
 
 > Where $q$ is the number of queries.
+
+---
+
+## Common Pitfalls
+
+### Using the Wrong Cycle Length
+
+A common mistake is reducing `time` modulo $n$ or $2n - 1$ instead of $2n$. Shrinking the array to empty takes $n$ minutes (reaching `[]` at minute $n$), and restoring all $n$ elements takes another $n$ minutes (returning to the full `nums` at minute $2n$), so the period is strictly $2n$.
+
+### Off-by-One Errors in the Replacement Phase
+
+When $t \ge n$, the array currently holds the first $t - n$ elements (`nums[0]` through `nums[t - n - 1]`), meaning it is empty at $t = n$. Using `index <= t - n` instead of `index < t - n` or accidentally adding `t` to `index` in this phase causes out-of-bounds access or wrong answers.
+
+### Simulating Up to the Maximum Query Time
+
+Because `time` can be as large as $10^5$ while `nums.length` is at most $100$, simulating minute by minute up to the largest query time wastes time and memory. Always reduce `time` modulo $2n$ first.

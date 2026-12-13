@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Circular Arrays & Modular Arithmetic** - Wrapping indices around both ends of an array using modulo `% n`
+- **Prefix Sums** - Computing any contiguous subarray sum in $O(1)$ time by subtracting two prefix values
+- **Fixed-Size Sliding Window** - Updating a running window sum in $O(1)$ per step as the window shifts by one position
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+For each position `i`, we can directly sum the required `|k|` neighboring elements in the circular array. When `k > 0`, we step forward `1` to `k` positions using `(i + j) % n`; when `k < 0`, we step backward `1` to `-k` positions using `(i - j + n) % n` so the index stays non-negative. When `k == 0`, the inner loop runs zero times and `res[i]` remains `0`.
+
+### Algorithm
+
+1. Initialize `res` as an array of `n` zeros.
+2. For each index `i` from `0` to `n - 1`:
+    - If `k > 0`, loop `j` from `1` to `k` and add `code[(i + j) % n]` to `res[i]`.
+    - Otherwise, loop `j` from `1` to `-k` and add `code[(i - j + n) % n]` to `res[i]`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -229,6 +251,19 @@ class Solution {
 ---
 
 ## 2. Prefix Sum
+
+### Intuition
+
+To eliminate circular wrap-around logic during range queries, we can conceptually concatenate `code` with itself into a length-$2n$ array and build its prefix sum array `prefix` of size $2n + 1$. Every circular window of length `|k|` then becomes a single contiguous slice: for `k > 0`, the next `k` elements after `i` are indices `[i + 1, i + k]`; for `k < 0`, viewing index `i` in the second copy at `i + n`, the previous `-k` elements are `[i + n + k, i + n - 1]`.
+
+### Algorithm
+
+1. Initialize `res` as an array of `n` zeros. If `k == 0`, return `res` immediately.
+2. Build `prefix` of length `2 * n + 1` with `prefix[0] = 0` and `prefix[i + 1] = prefix[i] + code[i % n]` for `i` from `0` to `2 * n - 1`.
+3. For each index `i` from `0` to `n - 1`:
+    - If `k > 0`, set `res[i] = prefix[i + k + 1] - prefix[i + 1]`.
+    - Otherwise (`k < 0`), set `res[i] = prefix[i + n] - prefix[i + n + k]`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -508,6 +543,20 @@ class Solution {
 ---
 
 ## 3. Sliding Window
+
+### Intuition
+
+Adjacent positions `i` and `i + 1` sum windows of the exact same length `|k|` that overlap in `|k| - 1` elements. Instead of recomputing the window sum from scratch or allocating a prefix sum array, we compute the initial window `[l, r]` for index `0` once, then slide both endpoints forward by one on each iteration—subtracting `code[l % n]` and adding `code[r % n]`—for $O(n)$ time and $O(1)$ extra space.
+
+### Algorithm
+
+1. Initialize `res` as an array of `n` zeros. If `k == 0`, return `res` immediately.
+2. Set the initial window `[l, r]` for index `0`: `(1, k)` if `k > 0`, or `(n + k, n - 1)` if `k < 0`.
+3. Compute `total` as the sum of `code[i]` for `i` from `l` to `r`.
+4. For each index `i` from `0` to `n - 1`:
+    - Store `res[i] = total`.
+    - Subtract `code[l % n]` from `total`, increment `l` and `r`, and add `code[r % n]` to `total`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -809,3 +858,19 @@ class Solution {
     - $O(n)$ space for the output array.
 
 > Where $n$ is the length of the array $code$.
+
+---
+
+## Common Pitfalls
+
+### Mutating `code` In-Place
+
+Every replacement must be computed from the original values of `code`. Overwriting `code[i]` in-place corrupts the values read by later indices; always write decrypted sums into a separate `res` array.
+
+### Negative Modulo Results in Non-Python Languages
+
+When `k < 0`, expressions like `(i - j) % n` produce negative indices in C++, Java, C#, Go, JavaScript, and Rust. Always add `n` before taking modulo (`(i - j + n) % n`) or use shifted/doubled indices to guarantee non-negative lookups.
+
+### Off-by-One Errors in Window Boundaries
+
+Element `code[i]` is never included in its own decrypted sum. For index `0`, the initial window is `[1, k]` when `k > 0` and `[n + k, n - 1]` when `k < 0`; shifting either endpoint by one includes `code[0]` and produces wrong answers.

@@ -1,4 +1,29 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Manipulation and Integer Division** - Comparing decimal prefixes can be done character-by-character on strings or numerically by repeatedly dividing by `10`.
+- **Hash Sets** - Storing all prefixes from one array in a hash set enables $O(1)$ membership checks for every prefix of the second array.
+- **Trie (Prefix Tree)** - A 10-way digit trie stores shared decimal prefixes compactly and finds the longest matching prefix for a query number in $O(d)$ time.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+To compare decimal digits from left to right, we can convert the numbers into strings and inspect every pair consisting of one element from `arr1` and one from `arr2`. For each pair, we advance a pointer `k` while the characters at position `k` match, and track the largest `k` seen across all pairs. Pre-converting `arr2` to strings avoids repeating those conversions inside the inner loop.
+
+### Algorithm
+
+1. Convert every integer in `arr2` into its string representation and store the results in `strs2`.
+2. Initialize `res = 0`.
+3. For each integer `a` in `arr1`:
+   - Convert `a` to string `s1`.
+   - For each string `s2` in `strs2`:
+     - Count the number of matching leading characters `k` starting from index `0` until reaching the end of either string or a mismatch.
+     - Update `res = max(res, k)`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -236,6 +261,21 @@ class Solution {
 ---
 
 ## 2. Hash Set
+
+### Intuition
+
+Every positive integer has at most $d \le 9$ decimal prefixes, obtained by repeatedly stripping its last digit via integer division by `10`. If we insert all numeric prefixes of every number in `arr1` into a hash set, we can then check each number in `arr2` from longest prefix to shortest by dividing by `10` until we hit a prefix present in the set. The first match for a number in `arr2` is automatically its longest common prefix with any element of `arr1`.
+
+### Algorithm
+
+1. Initialize an empty hash set `prefixes`.
+2. For each `num` in `arr1`:
+   - While `num > 0`, add `num` to `prefixes` and update `num = num // 10`.
+3. Initialize `res = 0`.
+4. For each `num` in `arr2`:
+   - While `num > 0` and `num` is not in `prefixes`, update `num = num // 10`.
+   - If `num > 0`, update `res` with the maximum of `res` and the number of digits in `num`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -513,6 +553,18 @@ class Solution {
 ---
 
 ## 3. Trie
+
+### Intuition
+
+A trie (prefix tree) naturally organizes decimal strings by their shared leading digits, with each node branching on digits `'0'` through `'9'`. By inserting the string representation of every number in `arr1` into the trie, finding the longest common prefix for a number in `arr2` becomes a single walk down from the root. We advance one digit at a time and stop as soon as the next digit has no matching child node, with the number of steps taken giving the exact prefix length.
+
+### Algorithm
+
+1. Define a `Trie` with `insert(num)` (inserting each digit character of `num` from left to right) and `longestPrefix(num)` (walking digit by digit until a missing child is encountered and returning the matched depth).
+2. Insert every number from `arr1` into the trie.
+3. Initialize `res = 0`.
+4. For each number in `arr2`, query `trie.longestPrefix(num)` and update `res = max(res, length)`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -1080,3 +1132,19 @@ class Solution {
 - Space complexity: $O(n * d)$
 
 > Where $n$ is the length of $arr1$, $m$ is the length of $arr2$, and $d$ is the maximum number of digits in any number ($d \le 9$).
+
+---
+
+## Common Pitfalls
+
+### Comparing Numbers Within the Same Array
+
+The pair must consist of one number from `arr1` and one number from `arr2`. Inserting both arrays into the same hash set or trie before querying will mistakenly count common prefixes between two numbers from the same array.
+
+### Returning the Prefix Value Instead of Its Length
+
+In the integer hash set approach, the matched `num` is the prefix value itself (for example, `45`) rather than its length (`2`). Always convert the matched prefix to its digit count when updating `res`.
+
+### Truncating From the Wrong End
+
+A prefix starts at the leftmost (most significant) digit. Using `num % 10` examines trailing digits instead of prefixes; always strip from the right with `num //= 10` or iterate strings starting from index `0`.

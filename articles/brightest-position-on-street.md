@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Intervals & Overlapping Ranges** - Converting each lamp `[position, range]` into the closed interval `[position - range, position + range]`.
+- **Sorting & Two Pointers** - Ordering interval endpoints to sweep across candidate positions in a single pass.
+- **Min-Heap (Priority Queue)** - Maintaining currently active intervals and expiring those with the smallest right endpoints.
+- **Line Sweep / Difference Map** - Recording `+1` / `-1` boundary events in an ordered map and computing prefix sums over sparse coordinates.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Each street lamp `[pos, rng]` lights up the closed interval `[pos - rng, pos + rng]`. Because brightness only increases when a new lamp's interval begins, the smallest position achieving maximum brightness must be the left endpoint `pos - rng` of at least one lamp. Instead of iterating over the huge coordinate range $[-2 \times 10^8, 2 \times 10^8]$, we only need to test each lamp's left endpoint `p = pos - rng` and count how many lamps cover it.
+
+### Algorithm
+
+1. Initialize `res = 0` and `maxBright = 0`.
+2. For each lamp `[pos, rng]` in `lights`:
+   - Set candidate position `p = pos - rng` and `bright = 0`.
+   - Iterate through every lamp `[pos2, rng2]` in `lights` and increment `bright` if `pos2 - rng2 <= p <= pos2 + rng2`.
+   - If `bright > maxBright`, or if `bright == maxBright` and `p < res`, update `res = p` and `maxBright = bright`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -233,6 +257,20 @@ class Solution {
 ---
 
 ## 2. Min-Heap
+
+### Intuition
+
+If we convert each lamp into an interval `[pos - rng, pos + rng]` and sort the intervals by their start coordinate, we can sweep from left to right and track all active lamps using a min-heap of their right endpoints. At each interval's start `left`, any lamp whose right endpoint is strictly less than `left` has already ended and can be popped from the heap; every remaining lamp (including the new one) covers `left`. Because we visit `left` values in non-decreasing order and only update `res` on a strict increase (`>`), ties automatically preserve the smallest position.
+
+### Algorithm
+
+1. Build the list of intervals `(pos - rng, pos + rng)` for all lamps and sort them by their left endpoint.
+2. Initialize an empty `minHeap`, `res = 0`, and `maxBright = 0`.
+3. For each `(left, right)` in the sorted intervals:
+   - While `minHeap` is non-empty and its minimum right endpoint is `< left`, pop from `minHeap`.
+   - Push `right` onto `minHeap`.
+   - If `len(minHeap) > maxBright`, update `res = left` and `maxBright = len(minHeap)`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -573,6 +611,19 @@ class Solution {
 
 ## 3. Sorting + Two Pointers
 
+### Intuition
+
+To know how many lamps illuminate a start position `starts[i]`, we do not need to remember which start belongs to which end—we only need the count of intervals that have started at or before `starts[i]` minus the count of intervals that have ended strictly before `starts[i]`. By sorting all left endpoints `starts` and all right endpoints `ends` separately, two pointers can sweep forward monotonically and maintain the active count as `i + 1 - j` without the overhead of a heap.
+
+### Algorithm
+
+1. Build `starts` containing `pos - rng` and `ends` containing `pos + rng` for all lamps, and sort both arrays in ascending order.
+2. Initialize `res = 0`, `maxBright = 0`, and pointer `j = 0`.
+3. For `i` from `0` to `n - 1`:
+   - While `ends[j] < starts[i]`, increment `j`.
+   - Let the current brightness be `i + 1 - j`. If it is strictly greater than `maxBright`, set `res = starts[i]` and `maxBright = i + 1 - j`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -843,6 +894,22 @@ class Solution {
 
 ## 4. Line Sweep
 
+### Intuition
+
+Using a coordinate-compressed difference map, each inclusive interval `[pos - rng, pos + rng]` adds `+1` to the brightness starting at `pos - rng` and `-1` starting at `pos + rng + 1` (immediately after the interval ends). Aggregating all boundary deltas in a map and taking the running prefix sum `cur` across the sorted event coordinates gives the exact brightness at every point where it changes. Updating the answer only when `cur > maxBright` guarantees we return the smallest coordinate in the event of a tie.
+
+### Algorithm
+
+1. Create a map (or ordered map) `diff` from coordinate to brightness delta.
+2. For each `[pos, rng]` in `lights`:
+   - Add `1` to `diff[pos - rng]`.
+   - Subtract `1` from `diff[pos + rng + 1]`.
+3. Initialize `res = 0`, `maxBright = 0`, and `cur = 0`.
+4. Iterate through the coordinates `p` of `diff` in ascending order:
+   - Add `diff[p]` to `cur`.
+   - If `cur > maxBright`, update `res = p` and `maxBright = cur`.
+5. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1086,3 +1153,19 @@ class Solution {
 
 - Time complexity: $O(n \log n)$
 - Space complexity: $O(n)$
+
+---
+
+## Common Pitfalls
+
+### Decrementing at `pos + rng` Instead of `pos + rng + 1`
+
+Each lamp illuminates `[pos - rng, pos + rng]` inclusively, so position `pos + rng` is still lit by that lamp. In the line sweep approach, placing the `-1` event at `pos + rng` instead of `pos + rng + 1` misses overlaps that touch at a single shared endpoint (and in the heap or two-pointer approaches, intervals must only expire when `end < start`, not `end <= start`).
+
+### Breaking Ties Incorrectly for Equal Brightness
+
+When multiple positions share the maximum brightness, the problem requires returning the smallest coordinate. When sweeping left to right, update the answer only on a strict increase (`cur > maxBright`), never `>=`; in brute force, where endpoints are checked in unsorted order, explicitly check `p < res` when `bright == maxBright`.
+
+### Allocating a Dense Difference Array Over All Coordinates
+
+Lamp positions and ranges can reach $10^8$, so intervals span $[-2 \times 10^8, 2 \times 10^8]$ including negative coordinates. Allocating a flat array covering this entire coordinate range causes Memory Limit Exceeded or negative indexing errors; use a sparse map or sorted endpoints instead.

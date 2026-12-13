@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **2D Arrays (Matrices)** - Modeling the grid and encoding cell states (empty, guard, wall, guarded)
+- **Grid Traversal** - Walking along rows and columns in four cardinal directions while checking grid boundaries
+- **Linear Directional Sweeps** - Tracking visibility state across rows and columns to mark guarded cells in linear time
+
+---
+
 ## 1. Simulation
+
+### Intuition
+
+We can directly simulate every guard's line of sight on an $m \times n$ grid using distinct state values: `0` for empty, `1` for guard, `2` for wall, and `3` for guarded. Starting from each guard, we walk outward in all four cardinal directions and mark empty cells as guarded (`3`) until we hit the grid boundary, a wall (`2`), or another guard (`1`). Stopping at another guard is both valid—since that guard covers the continuation in the same direction—and essential to avoid redundant work.
+
+### Algorithm
+
+1. Create an $m \times n$ `grid` initialized to `0`, mark every position in `guards` as `1`, and mark every position in `walls` as `2`.
+2. For each guard `(r, c)` and each of the four directions `(1, 0)`, `(-1, 0)`, `(0, 1)`, `(0, -1)`:
+    - Advance `(row, col)` step by step starting from `(r + dr, c + dc)` while within bounds and `grid[row][col]` is neither `1` nor `2`.
+    - Mark `grid[row][col] = 3`.
+3. Count and return the number of cells in `grid` that remain `0`.
 
 ::tabs-start
 
@@ -432,6 +454,21 @@ class Solution {
 ---
 
 ## 2. Iteration
+
+### Intuition
+
+A cell is guarded if and only if scanning from it in at least one of the four directions reaches a guard before hitting a wall or grid boundary. Equivalently, we can sweep each row left-to-right and right-to-left, and each column top-to-bottom and bottom-to-top, carrying a boolean `seen` flag that tracks whether an unobstructed guard has been passed. Each cell is visited exactly four times during the sweeps, guaranteeing strict $O(m \cdot n)$ time regardless of how many guards exist.
+
+### Algorithm
+
+1. Create an $m \times n$ `grid` initialized to `0`, marking guards as `1` and walls as `2`.
+2. Define a helper `visit(r, c, seen)`:
+    - Return `true` if `grid[r][c] == 1` (a guard starts visibility).
+    - Return `false` if `grid[r][c] == 2` (a wall blocks visibility).
+    - Otherwise, if `seen` is `true`, mark `grid[r][c] = 3`, and return `seen`.
+3. For every row `r`, run `visit` left-to-right and then right-to-left, resetting `seen = false` before each pass.
+4. For every column `c`, run `visit` top-to-bottom and then bottom-to-top, resetting `seen = false` before each pass.
+5. Count and return all cells where `grid[r][c] == 0`.
 
 ::tabs-start
 
@@ -1053,3 +1090,19 @@ class Solution {
 - Space complexity: $O(m * n)$
 
 > Where $m$ and $n$ are the dimensions of the grid.
+
+---
+
+## Common Pitfalls
+
+### Not Stopping at Other Guards During Simulation
+
+A guard's line of sight is blocked by both walls and other guards. If you only stop at walls in the simulation approach, many guards lined up in the same row or column will repeatedly walk over the same cells, degrading performance toward $O(g \cdot (m + n))$ and risking a Time Limit Exceeded error.
+
+### Using the Same State for Guarded Cells and Obstacles
+
+An already-guarded cell does not block another guard's perpendicular line of sight. Using separate codes for empty (`0`), guard (`1`), wall (`2`), and guarded (`3`) cells ensures that guards can still see through cells marked `3` while not counting those cells as empty at the end.
+
+### Forgetting to Reset the Visibility Flag Between Sweeps
+
+In the directional iteration approach, visibility does not wrap around from the end of one row or column to the next. Always reset `seen = false` before starting each forward or backward pass along every row and column.

@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Hash Maps** - Mapping each single-letter key to its replacement string and caching expanded values.
+- **Recursion & Memoization (DFS)** - Expanding nested placeholders recursively while avoiding redundant work on shared dependencies.
+- **Directed Acyclic Graphs (DAGs)** - Modeling placeholder references as an acyclic dependency graph.
+- **Topological Sort (Kahn's Algorithm)** - Resolving keys in bottom-up dependency order using indegrees and a queue.
+
+---
+
 ## 1. Simulation
+
+### Intuition
+
+Because replacement values can themselves contain placeholders, a single pass over `text` may leave newly introduced placeholders unexpanded. Since there are guaranteed to be no cyclic dependencies, repeatedly applying every `[key, value]` replacement across `text` resolves at least one level of nesting per iteration. Once `text` no longer contains any `'%'` character, all placeholders have been fully substituted.
+
+### Algorithm
+
+1. While `'%'` is present in `text`:
+   - Iterate through every `[key, value]` pair in `replacements`.
+   - Replace all occurrences of `"%" + key + "%"` in `text` with `value`.
+2. Return `text`.
 
 ::tabs-start
 
@@ -157,6 +179,18 @@ class Solution {
 ---
 
 ## 2. Brute Force (Recursion)
+
+### Intuition
+
+Each key is a single uppercase letter, so every placeholder has the exact 3-character format `%X%`. By storing `replacements` in a hash map, we can scan a string left to right and recursively expand `mp[s[i + 1]]` whenever we encounter `'%'`, skipping ahead by `3` characters. Without memoization, however, keys referenced multiple times get re-expanded from scratch each time they appear.
+
+### Algorithm
+
+1. Build a hash map `mp` mapping each single-character key to its replacement string.
+2. Define a recursive helper `expand(s)` that initializes a mutable string buffer `res` and index `i = 0`:
+   - If `s[i] == '%'`, append `expand(mp[s[i + 1]])` to `res` and increment `i` by `3`.
+   - Otherwise, append `s[i]` to `res` and increment `i` by `1`.
+3. Return `expand(text)`.
 
 ::tabs-start
 
@@ -457,6 +491,21 @@ class Solution {
 ---
 
 ## 3. Depth First Search
+
+### Intuition
+
+The replacement rules form a Directed Acyclic Graph (DAG) where a key depends on any placeholders inside its value. If multiple keys share a common dependency, plain recursion recomputes that dependency's expanded string repeatedly. Caching each key's fully expanded value in a `memo` hash map ensures every key is expanded at most once, reducing the work to linear in the final output length.
+
+### Algorithm
+
+1. Build a hash map `mp` mapping each key to its raw replacement string, and initialize an empty `memo` map.
+2. Define `dfs(key)`:
+   - If `key` is already in `memo`, return `memo[key]`.
+   - Compute `memo[key] = expand(mp[key])` and return it.
+3. Define `expand(s)` to scan `s` left to right:
+   - When `s[i] == '%'`, append `dfs(s[i + 1])` and advance `i` by `3`.
+   - Otherwise, append `s[i]` and advance `i` by `1`.
+4. Return `expand(text)`.
 
 ::tabs-start
 
@@ -849,6 +898,21 @@ class Solution {
 ---
 
 ## 4. Topological Sort (Kahn's Algorithm)
+
+### Intuition
+
+Instead of resolving dependencies top-down with recursion, we can resolve them bottom-up in topological order. If `key`'s replacement value contains `%dep%`, then `dep` must be fully expanded before `key`, forming a directed edge `dep -> key`. Processing keys with `indegree == 0` first via a queue guarantees that whenever we expand a key, all placeholders inside its value are already present in `resolved` and can be substituted via direct hash map lookups.
+
+### Algorithm
+
+1. Build `mp` from `replacements`, initialize `indegree[key] = 0` and an empty adjacency list `adj[key]` for every key.
+2. For each `[key, value]` in `replacements`, scan `value` for `'%'`:
+   - For each placeholder `%dep%` at `i`, add `key` to `adj[dep]`, increment `indegree[key]`, and advance `i` by `3` (otherwise advance `i` by `1`).
+3. Push all keys with `indegree == 0` into a queue `q`, and initialize an empty map `resolved`.
+4. While `q` is not empty:
+   - Pop `key` and set `resolved[key] = expand(mp[key])`, where `expand` replaces each `%X%` directly with `resolved[X]`.
+   - For each `nei` in `adj[key]`, decrement `indegree[nei]`; if it becomes `0`, push `nei` into `q`.
+5. Return `expand(text)`.
 
 ::tabs-start
 
@@ -1496,3 +1560,19 @@ class Solution {
 - Space complexity: $O(L)$
 
 > Where $L$ is the length of the final string.
+
+---
+
+## Common Pitfalls
+
+### Performing Only a Single Pass of Substitutions
+
+A replacement string can itself contain placeholders that expand to other keys several levels deep. Substituting placeholders in `text` only once leaves nested `%...%` markers unresolved; you must either expand recursively, resolve dependencies in topological order, or repeat passes until no `'%'` remains.
+
+### Advancing the Index by the Wrong Step Size
+
+Because each key is a single uppercase letter, every placeholder `%X%` occupies 3 characters (`i`, `i + 1`, and `i + 2`). Advancing `i` by `2` instead of `3` causes the closing `'%'` to be parsed as the start of a new placeholder, leading to corrupted output or out-of-bounds access.
+
+### Reversing Dependency Edges in Topological Sort
+
+When `key`'s value contains `%dep%`, `dep` must be resolved *before* `key`, so the directed edge runs from `dep` to `key` and `indegree[key]` is incremented. Reversing this edge direction visits dependent keys before their prerequisites exist in `resolved`.

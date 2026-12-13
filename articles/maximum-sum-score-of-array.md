@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Prefix and Suffix Sums** - Precomputing cumulative sums from both ends lets us evaluate each index's score in $O(1)$ time
+- **Running Sum Optimization** - Deriving the suffix sum from the total sum minus the prior prefix sum reduces space complexity to $O(1)$
+- **64-Bit Integer Arithmetic** - Summing up to $10^5$ elements with magnitudes up to $10^5$ can overflow 32-bit signed integers
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+At every index `i`, the sum score is the larger of the prefix sum `nums[0..i]` and the suffix sum `nums[i..n-1]`. The most direct approach computes both sums from scratch with inner loops for each index `i` and tracks the overall maximum.
+
+### Algorithm
+
+1. Initialize `res = nums[0]` so the baseline handles all-negative arrays correctly.
+2. For each index `i` from `0` to `n - 1`:
+   - Sum `nums[0]` through `nums[i]` to compute `prefix`.
+   - Sum `nums[i]` through `nums[n - 1]` to compute `suffix`.
+   - Update `res = max(res, prefix, suffix)`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -223,6 +246,18 @@ class Solution {
 ---
 
 ## 2. Prefix & Suffix Sums
+
+### Intuition
+
+The brute force approach repeatedly re-sums overlapping segments of the array. By building a `prefix` array from left to right and a `suffix` array from right to left, each entry builds on its neighbor in $O(1)$ time. Once both arrays are computed, finding the maximum sum score is a single linear pass comparing `prefix[i]` and `suffix[i]`.
+
+### Algorithm
+
+1. Create `prefix` and `suffix` arrays of length `n`.
+2. Set `prefix[0] = nums[0]` and compute `prefix[i] = prefix[i - 1] + nums[i]` for `i` from `1` to `n - 1`.
+3. Set `suffix[n - 1] = nums[n - 1]` and compute `suffix[i] = suffix[i + 1] + nums[i]` for `i` from `n - 2` down to `0`.
+4. Initialize `res = nums[0]`, iterate `i` from `0` to `n - 1`, and update `res = max(res, prefix[i], suffix[i])`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -488,6 +523,20 @@ class Solution {
 
 ## 3. Prefix Sum (Optimal)
 
+### Intuition
+
+We do not need to store full `prefix` and `suffix` arrays because we only need their values at the current index `i`. After computing the `total` sum of `nums` once, the suffix sum starting at index `i` is simply `total` minus the sum of all elements strictly before index `i`. Maintaining a single running `prefix` variable lets us evaluate both the suffix (before adding `num`) and the prefix (after adding `num`) in $O(1)$ extra space.
+
+### Algorithm
+
+1. Compute `total` as the sum of all elements in `nums`.
+2. Initialize `res = nums[0]` and `prefix = 0`.
+3. For each `num` in `nums`:
+   - Compute `suffix = total - prefix` (which includes `num`).
+   - Add `num` to `prefix` (so `prefix` now includes `num`).
+   - Update `res = max(res, prefix, suffix)`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -680,3 +729,19 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+### Initializing `res` to `0`
+
+When every element in `nums` is negative (for example, `[-8, -2, -7]`), every prefix and suffix sum is negative. Initializing `res = 0` will wrongly return `0` instead of the largest negative score; initialize `res` to `nums[0]` (or negative infinity).
+
+### Updating `prefix` Before Computing `suffix`
+
+Both the prefix sum and the suffix sum at index `i` must include `nums[i]`. In the $O(1)$-space approach, adding `num` to `prefix` before evaluating `suffix = total - prefix` drops `nums[i]` from the suffix sum, yielding wrong scores and even an empty suffix of `0` at the final index.
+
+### 32-Bit Integer Overflow
+
+With up to $10^5$ elements each ranging from $-10^5$ to $10^5$, the cumulative sum can reach $\pm 10^{10}$, which overflows a 32-bit signed integer. Always use a 64-bit integer type (`long`, `long long`, `int64`, `i64`) for sums and the result in fixed-width languages.

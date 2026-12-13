@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **2D Arrays / Matrices** - Creating and indexing rows and columns in a two-dimensional array
+- **Integer Division and Modulo Arithmetic** - Mapping a 1D index $i$ to 2D row-major coordinates $(\lfloor i / n \rfloor, i \bmod n)$
+- **Dimension Validation** - Checking that the element count matches the target grid size $m \times n$ before allocating
+
+---
+
 ## 1. Simulation
+
+### Intuition
+
+A 1D array can be reshaped into an $m \times n$ matrix if and only if its length equals $m \times n$; otherwise, we immediately return an empty matrix. When the sizes match, we simply walk through the matrix row by row and column by column, pulling the next element from `original` using a running index `idx`.
+
+### Algorithm
+
+1. If `m * n != len(original)`, return an empty 2D array.
+2. Initialize the result matrix `res` and a linear pointer `idx = 0`.
+3. For each row `r` from `0` to `m - 1`:
+   - For each column `c` from `0` to `n - 1`:
+     - Place `original[idx]` at `res[r][c]` and increment `idx`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -228,6 +251,18 @@ class Solution {
 
 ## 2. Math
 
+### Intuition
+
+Because the matrix is filled in row-major order with $n$ elements per row, every $n$ consecutive elements in `original` form one complete row. Therefore, the element at 1D index `i` belongs to row `i // n` and column `i % n`, allowing us to populate the entire matrix in a single loop over `original`.
+
+### Algorithm
+
+1. If `m * n != len(original)`, return an empty 2D array.
+2. Allocate an $m \times n$ 2D array `res`.
+3. For each index `i` from `0` to `len(original) - 1`:
+   - Set `res[i // n][i % n] = original[i]`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -412,3 +447,19 @@ class Solution {
 - Space complexity: $O(m * n)$ for the output array.
 
 > Where $m$ and $n$ are the number of rows and columns of the output matrix.
+
+---
+
+## Common Pitfalls
+
+### Dividing and Taking Modulo by $m$ Instead of $n$
+
+Each row contains $n$ columns, so a flat index `i` advances to the next row every $n$ elements, not every $m$ elements. Using `i // m` and `i % m` instead of `i // n` and `i % n` produces wrong placements or out-of-bounds errors whenever $m \neq n$.
+
+### Using Floating-Point Division for the Row Index
+
+In JavaScript and TypeScript, `i / n` evaluates to a floating-point number rather than an integer. Always apply `Math.floor(i / n)` so the row index is a valid integer.
+
+### Allocating the Matrix Before Checking `m * n == len(original)`
+
+If `original` has fewer or more than $m \times n$ elements, attempting to fill an already-allocated grid either reads past the end of `original` or wastes up to $O(m \times n)$ memory before discovering the mismatch. Validate `m * n != len(original)` at the very start of the function.

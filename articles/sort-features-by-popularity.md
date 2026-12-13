@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Hash Maps and Hash Sets** - Mapping feature names to indices for $O(1)$ lookup and deduplicating words within each response
+- **String Splitting** - Tokenizing space-separated survey responses into exact words rather than matching substrings
+- **Custom Sorting & Stability** - Ordering features by descending popularity while preserving their original relative order on ties
+- **Bucket Sort** - Grouping features by bounded integer counts to avoid comparison-based sorting
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+For each feature, we can count how many responses contain it as an exact word by splitting every response into a list of words and scanning those lists. Once we have the popularity count for every feature, we sort feature indices by higher count first and smaller original index second to preserve relative order on ties.
+
+### Algorithm
+
+1. Split each string in `responses` on spaces to build a list of word lists `words`.
+2. Initialize a `count` array of size $n$ (the number of features) to zeros.
+3. For each feature index `i` from $0$ to $n - 1$:
+    - For each response word list `ws` in `words`, if `features[i]` appears in `ws`, increment `count[i]` once.
+4. Sort the indices $0, 1, \dots, n - 1$ by `(-count[i], i)` (descending popularity, then ascending original index).
+5. Map the sorted indices back to their corresponding strings in `features` and return the result.
 
 ::tabs-start
 
@@ -300,6 +324,19 @@ class Solution {
 ---
 
 ## 2. Sorting
+
+### Intuition
+
+Checking every feature against every response repeats a lot of linear scans. Instead, we can invert the lookup: store each feature's original index in a hash map, then iterate over the responses once. Deduplicating each response's words with a hash set ensures repeated mentions in the same response are only counted once, and each unique word is checked against the feature map in $O(1)$ average time.
+
+### Algorithm
+
+1. Build a hash map `index` mapping each feature name to its index in `features`, and initialize `count` of length $n$ to zeros.
+2. For each response `r` in `responses`:
+    - Split `r` into words and place them into a hash set to remove duplicates within that response.
+    - For each unique word `w` in the set, if `w` exists in `index`, increment `count[index[w]]`.
+3. Sort the indices $0, 1, \dots, n - 1$ by descending `count[i]` and ascending `i` to break ties by original order.
+4. Return the feature names arranged in this sorted index order.
 
 ::tabs-start
 
@@ -618,6 +655,18 @@ class Solution {
 ---
 
 ## 3. Bucket Sort
+
+### Intuition
+
+Each feature can be mentioned in at most $r = \text{len}(responses)$ responses, so every popularity count lies in the bounded range $[0, r]$. Instead of sorting features in $O(f \log f)$ time, we can place each feature into the bucket corresponding to its count. Iterating through `features` in original order while populating buckets automatically preserves relative order among tied features, and reading buckets from $r$ down to $0$ yields the exact sorted result.
+
+### Algorithm
+
+1. Map each feature to its index in `index`, and compute `count[i]` for each feature by iterating over the deduplicated words of each response.
+2. Create an array of `len(responses) + 1` empty buckets.
+3. For `i` from $0$ to $n - 1$, append `features[i]` to `buckets[count[i]]`.
+4. Iterate `c` from `len(responses)` down to $0$ and append all features in `buckets[c]` to `res`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -974,3 +1023,19 @@ class Solution {
 - Space complexity: $O(f + r + L)$
 
 > Where $f$ is the number of features, $r$ is the number of responses, and $L$ is the maximum length of a response.
+
+---
+
+## Common Pitfalls
+
+### Counting Duplicate Mentions in a Single Response
+
+A feature appearing multiple times in the same response (e.g., `"chat chat zoom"`) still adds only `1` to its popularity. Deduplicate the words of each response using a set (or stop scanning that response on the first match) before incrementing a feature's count.
+
+### Matching Substrings Instead of Exact Words
+
+Checking whether a feature is a substring of the raw response string incorrectly counts `"cat"` inside `"catalog"`. Always split each response by spaces and compare exact word tokens.
+
+### Breaking Ties Alphabetically Instead of by Original Order
+
+Features with equal popularity must retain their original relative order from `features`, not lexicographical order. Sort by `(-count[i], i)` using original indices (or insert into buckets in original order) rather than sorting by feature name.

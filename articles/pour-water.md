@@ -1,4 +1,31 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Array Traversal** - Scanning left and right from a starting index while enforcing array bounds
+- **Simulation** - Translating step-by-step physical rules into an iterative loop that updates state after each unit
+- **Greedy Local Search** - Tracking the nearest index that achieves the lowest reachable height along a non-increasing path
+
+---
+
 ## 1. Simulation
+
+### Intuition
+
+Since each unit of water settles completely before the next unit is poured and the constraints are small (`heights.length <= 100`, `volume <= 2000`), we can simulate the process one droplet at a time. For each droplet starting at `k`, we scan left first along a non-increasing path (`heights[i + d] <= heights[i]`) and record `best` only when we step onto a strictly lower column (`heights[i + d] < heights[i]`). Updating `best` only on strict drops ensures that if the lowest reachable level is a flat plateau, the droplet settles at the column closest to `k`; if no lower column is reachable to the left, we repeat the scan to the right, and if neither side goes lower, the droplet stays at `k`.
+
+### Algorithm
+
+1. Repeat `volume` times for each unit of water:
+   - Set `placed = false`.
+   - For each direction `d` in `[-1, 1]` (left first, then right):
+     - Initialize `i = k` and `best = k`.
+     - While `i + d` is within `[0, n - 1]` and `heights[i + d] <= heights[i]`:
+       - If `heights[i + d] < heights[i]`, update `best = i + d`.
+       - Advance `i += d`.
+     - If `best != k`, increment `heights[best]`, set `placed = true`, and break out of the direction loop.
+   - If `placed` is still `false`, increment `heights[k]`.
+2. Return the updated `heights` array.
 
 ::tabs-start
 
@@ -313,3 +340,19 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the array $heights$ and $v$ is the volume of water.
+
+---
+
+## Common Pitfalls
+
+### Updating `best` on Equal Heights
+
+A droplet is allowed to travel across equal-height columns (`heights[i + d] <= heights[i]`) in search of a lower column beyond them, so the `while` condition must use `<=`. However, `best` must only update on a strict drop (`heights[i + d] < heights[i]`); updating on `<=` pushes the droplet to the far edge of a plateau instead of the nearest position to `k`.
+
+### Stopping at the First Lower Column
+
+Stopping as soon as a single column lower than `heights[k]` is found ignores deeper columns reachable farther in the same direction. Continue scanning as long as the terrain does not rise (`heights[i + d] <= heights[i]`), updating `best` each time a strictly lower level is reached.
+
+### Comparing Against `heights[k]` Instead of `heights[i]`
+
+Checking `heights[i + d] <= heights[k]` allows water to climb uphill over an intermediate barrier to reach a lower column beyond it. Always compare the next column against the current column `heights[i]` so the droplet never moves uphill.

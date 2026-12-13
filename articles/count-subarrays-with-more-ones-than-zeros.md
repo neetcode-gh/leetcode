@@ -1,4 +1,29 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Prefix Sums** - Converting the "more ones than zeros" condition into comparing prefix sums after mapping `0` to `-1` and `1` to `+1`
+- **Index Offsetting** - Shifting negative prefix sums into non-negative indices for arrays and range-query data structures
+- **Fenwick Tree / Segment Tree** - Performing $O(\log n)$ point updates and prefix range-sum queries to count smaller prior prefix sums
+- **Modular Arithmetic** - Keeping the running subarray count modulo $10^9 + 7$ to avoid overflow
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+If we map every `1` to `+1` and every `0` to `-1`, a subarray has strictly more ones than zeros if and only if the sum of its transformed elements (its `balance`) is strictly positive. By fixing every starting index `i` and extending the ending index `j` rightward while updating `balance` incrementally, we can check every subarray in $O(1)$ time per step.
+
+### Algorithm
+
+1. Initialize `MOD = 10^9 + 7` and `res = 0`.
+2. For each starting index `i` from `0` to `n - 1`:
+    - Reset `balance = 0`.
+    - For each ending index `j` from `i` to `n - 1`:
+        - Add `1` to `balance` if `nums[j] == 1`, otherwise subtract `1`.
+        - If `balance > 0`, increment `res`.
+3. Return `res % MOD`.
 
 ::tabs-start
 
@@ -218,6 +243,20 @@ class Solution {
 ---
 
 ## 2. Binary Indexed Tree (Fenwick Tree)
+
+### Intuition
+
+After replacing `0` with `-1` and `1` with `+1`, a subarray `nums[l..r]` has strictly more ones than zeros if and only if $P[r + 1] - P[l] > 0$, or equivalently $P[l] \le P[r + 1] - 1$, where $P$ denotes the prefix sum array. At each position, we need to count how many earlier prefix sums are strictly smaller than the current `prefix` sum. Since prefix sums lie in $[-n, n]$, we shift them by `n + 1` into $[1, 2n + 1]$ and maintain their frequencies in a Binary Indexed Tree (Fenwick Tree) so each count query and frequency update takes $O(\log n)$ time.
+
+### Algorithm
+
+1. Create a `BIT` of size `2 * n + 2` to cover all shifted prefix sums.
+2. Initialize `prefix = n + 1` (representing an empty prefix sum of `0`) and call `bit.update(prefix, 1)`.
+3. Initialize `res = 0` and iterate through each `num` in `nums`:
+    - Update `prefix` by `+1` if `num == 1`, otherwise `-1`.
+    - Query `bit.prefix_sum(prefix - 1)` to count all prior prefix sums strictly less than `prefix`, and add it to `res` modulo $10^9 + 7$.
+    - Record the current prefix sum by calling `bit.update(prefix, 1)`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -727,6 +766,20 @@ class Solution {
 ---
 
 ## 3. Segment Tree
+
+### Intuition
+
+This uses the same prefix sum reduction as the Fenwick Tree approach: mapping `0` to `-1` and `1` to `+1` means a valid subarray ending at the current index corresponds to any earlier prefix sum strictly smaller than the current `prefix`. Instead of a Fenwick Tree, we store prefix sum frequencies in an iterative bottom-up Segment Tree over the shifted range $[0, 2n + 1]$, answering range-sum queries on `[0, prefix - 1]` and point updates in $O(\log n)$ time.
+
+### Algorithm
+
+1. Build an iterative `SegmentTree` initialized for `2 * n + 2` slots (padded up to a power of two).
+2. Set `prefix = n + 1` for the empty prefix and record it with `segTree.update(prefix, 1)`.
+3. Initialize `res = 0` and iterate through each `num` in `nums`:
+    - Update `prefix` by `+1` if `num == 1`, otherwise `-1`.
+    - Add `segTree.query(0, prefix - 1)` to `res` modulo $10^9 + 7$.
+    - Increment the frequency of the current prefix sum via `segTree.update(prefix, 1)`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -1393,6 +1446,20 @@ class Solution {
 
 ## 4. Dynamic Programming
 
+### Intuition
+
+Because each element changes the running `prefix` sum by exactly `+1` or `-1`, we do not need a tree data structure to maintain the count of earlier prefix sums strictly smaller than `prefix`. Let `less` track how many seen prefix sums are strictly less than the current `prefix`, and `count[p]` store how many times shifted prefix sum `p` has occurred. When `num == 1`, `prefix` increases by `1`, so every prior prefix sum equal to the old `prefix` becomes strictly smaller than the new `prefix` (`less += count[prefix]`). When `num == 0`, `prefix` decreases by `1`, so every prior prefix sum equal to `prefix - 1` is no longer strictly smaller (`less -= count[prefix - 1]`).
+
+### Algorithm
+
+1. Allocate a frequency array `count` of size `2 * n + 1`, set `prefix = n` (the shifted value of `0`), and set `count[prefix] = 1`.
+2. Initialize `less = 0` and `res = 0`.
+3. For each `num` in `nums`:
+    - If `num == 1`, add `count[prefix]` to `less`, then increment `prefix`.
+    - Otherwise (`num == 0`), decrement `prefix`, then subtract `count[prefix]` from `less`.
+    - Add `less` to `res` modulo $10^9 + 7$, and increment `count[prefix]`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1664,3 +1731,19 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(n)$
+
+---
+
+## Common Pitfalls
+
+### Forgetting to Initialize the Empty Prefix Sum
+
+A valid subarray starting at index `0` relies on the initial prefix sum of `0` before the first element. If you forget to record `count[offset] = 1` (or update the tree with `1` at the initial offset) before the loop, every valid prefix subarray will be undercounted.
+
+### Including Subarrays With Equal Ones and Zeros
+
+The problem asks for *strictly* more ones than zeros ($P[r + 1] > P[l]$). Querying up to `prefix` instead of `prefix - 1` (or checking `balance >= 0` in the brute force approach) mistakenly counts subarrays with an equal number of ones and zeros.
+
+### Negative Indexing and 32-Bit Integer Overflow
+
+Prefix sums range from $-n$ to $+n$, so indexing directly into an array or Fenwick Tree without shifting by an offset (`n` or `n + 1`) causes out-of-bounds access. In addition, the total count of valid subarrays can reach $\frac{n(n + 1)}{2} \approx 5 \times 10^9$, which overflows a 32-bit signed integer if you do not use a 64-bit accumulator or apply modulo $10^9 + 7$ on each addition.

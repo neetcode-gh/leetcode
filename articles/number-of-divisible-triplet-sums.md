@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Modular Arithmetic** - Using the identity $(a + b + c) \bmod d = ((a \bmod d) + (b \bmod d) + (c \bmod d)) \bmod d$ to find complementary remainders.
+- **Hash Maps / Frequency Counting** - Recording counts of previously seen remainders for $O(1)$ lookups.
+- **Reducing Nested Loops by Fixing an Index** - Eliminating one loop by iterating over pairs `(j, k)` while querying elements at earlier indices `i < j`.
+- **Integer Overflow Handling** - Using 64-bit integer types when summing large array values up to $10^9$.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+The most direct approach is to check every strictly increasing index triple $(i, j, k)$ with $0 \le i < j < k < n$ and count how many have a sum divisible by `d`. Since each element can be up to $10^9$, the sum of three elements can reach $3 \times 10^9$, so languages with 32-bit signed `int` cast to a 64-bit integer before computing the remainder modulo `d`.
+
+### Algorithm
+
+1. Initialize `n = len(nums)` and `res = 0`.
+2. Use three nested loops over `i` in `[0, n - 1]`, `j` in `[i + 1, n - 1]`, and `k` in `[j + 1, n - 1]`.
+3. If `(nums[i] + nums[j] + nums[k]) % d == 0` (using 64-bit addition where necessary), increment `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -209,6 +231,18 @@ class Solution {
 
 ## 2. Hash Map
 
+### Intuition
+
+A triplet sum `nums[i] + nums[j] + nums[k]` is divisible by `d` if and only if `nums[i] % d == (-(nums[j] + nums[k])) % d` (normalized into `[0, d - 1]`). By iterating `j` from left to right and maintaining a hash map `count` of remainders `nums[i] % d` for all earlier indices `i < j`, we can look up the number of matching `i` values for each pair `(j, k)` with `k > j` in $O(1)$ time, cutting the runtime from $O(n^3)$ down to $O(n^2)$.
+
+### Algorithm
+
+1. Initialize an empty hash map `count` to store frequencies of `nums[i] % d` for indices `i < j`, and set `res = 0`.
+2. Iterate `j` from `0` to `n - 1`:
+    - For each `k` from `j + 1` to `n - 1`, compute the required remainder `need` in `[0, d - 1]` (such as `-(nums[j] + nums[k]) % d` in Python or `(2 * d - nums[j] % d - nums[k] % d) % d` in languages with signed modulo) and add `count.get(need, 0)` to `res`.
+    - After finishing the inner loop over `k`, increment `count[nums[j] % d]` so index `j` becomes available as an `i` for subsequent iterations.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -417,3 +451,19 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the array $nums$.
+
+---
+
+## Common Pitfalls
+
+### 32-Bit Signed Integer Overflow
+
+Because `nums[i]` and `d` can each be up to $10^9$, summing three elements `nums[i] + nums[j] + nums[k]` can reach $3 \times 10^9$, overflowing a 32-bit signed integer (max $2{,}147{,}483{,}647$) in Java, C++, C#, Kotlin, and Rust. Cast to a 64-bit integer type (`long`, `long long`, `i64`) before adding elements or combining `2 * d` with remainders.
+
+### Negative Remainders When Computing `need`
+
+In languages like Java, C++, JavaScript, C#, Go, Kotlin, Swift, and Rust, taking `% d` of a negative value yields a negative remainder rather than a value in `[0, d - 1]`, causing lookups against positive `nums[i] % d` keys in `count` to fail. Compute `(2L * d - nums[j] % d - nums[k] % d) % d` so `need` is always non-negative in `[0, d - 1]`.
+
+### Inserting `nums[j] % d` Into `count` Too Early
+
+Adding `nums[j] % d` to `count` before iterating over `k > j` allows index `j` to match with itself as `i == j`, violating the strict constraint $i < j < k$. Always update `count[nums[j] % d]` only after the inner `k` loop finishes.

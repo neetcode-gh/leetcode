@@ -1,4 +1,30 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **2D Matrix Traversal & Submatrices** - Sliding a fixed-size $r \times c$ window across an $R \times C$ matrix while staying within bounds
+- **Hash Maps (Bijection / Two-Way Mapping)** - Enforcing a one-to-one mapping between two sets of symbols using paired hash maps
+- **Character & ASCII Indexing** - Distinguishing digit characters from lowercase letters and mapping `'a'`–`'z'` to array indices `0`–`25`
+
+---
+
 ## 1. Hash Map
+
+### Intuition
+
+Because both matrices have dimensions at most $50 \times 50$, we can check every valid top-left corner `(r, c)` where `pattern` fits inside `board`. Scanning `r` in ascending order and then `c` in ascending order guarantees that the first matching submatrix we find has the smallest row and then the smallest column. To validate a candidate submatrix, literal digits in `pattern` must equal the corresponding digit in `board`, while letters require a one-to-one mapping to digits—tracked with two hash maps (`letterToDigit` and `digitToLetter`) so each letter maps consistently to one digit and no two distinct letters share a digit.
+
+### Algorithm
+
+1. Let `R`, `C` be the dimensions of `board` and `pr`, `pc` be the dimensions of `pattern`.
+2. Define a helper `matches(r, c)` that creates empty maps `letterToDigit` and `digitToLetter`, then iterates over every `(i, j)` in `pattern`:
+    - Let `ch = pattern[i][j]` and `v = board[r + i][c + j]`.
+    - If `ch` is a digit character, return `false` if `v` does not equal its numeric value; otherwise continue.
+    - If `ch` is not in `letterToDigit` and `v` is not in `digitToLetter`, record `letterToDigit[ch] = v` and `digitToLetter[v] = ch`.
+    - Otherwise, if `letterToDigit` does not map `ch` to `v`, return `false`.
+    - Return `true` after all cells match.
+3. Iterate `r` from `0` to `R - pr` and `c` from `0` to `C - pc`. If `matches(r, c)` returns `true`, immediately return `[r, c]`.
+4. If no submatrix matches, return `[-1, -1]`.
 
 ::tabs-start
 
@@ -451,6 +477,20 @@ class Solution {
 ---
 
 ## 2. Array
+
+### Intuition
+
+Since `pattern` only contains lowercase English letters (`'a'`–`'z'`) and `board` only contains single digits (`0`–`9`), the two hash maps in `matches` hold at most $26$ letters and $10$ digits. Replacing them with fixed-size integer arrays initialized to `-1` avoids hashing and dynamic allocation overhead on every candidate position while preserving the exact same matching logic.
+
+### Algorithm
+
+1. Let `R`, `C` be the dimensions of `board` and `pr`, `pc` be the dimensions of `pattern`.
+2. In `matches(r, c)`, initialize `letterToDigit` of size `26` and `digitToLetter` of size `10`, both filled with `-1` to mark unmapped entries.
+3. For each cell `(i, j)` in `pattern`, let `ch = pattern[i][j]` and `v = board[r + i][c + j]`:
+    - If `ch` is a digit, return `false` if `v` does not equal its numeric value; otherwise continue.
+    - Compute `x = ch - 'a'`. If `letterToDigit[x] == -1` and `digitToLetter[v] == -1`, set `letterToDigit[x] = v` and `digitToLetter[v] = x`.
+    - Otherwise, if `letterToDigit[x] != v`, return `false`.
+4. Scan all valid top-left positions `(r, c)` with `0 <= r <= R - pr` and `0 <= c <= C - pc` in row-major order, returning the first `[r, c]` where `matches(r, c)` is `true`, or `[-1, -1]` if none match.
 
 ::tabs-start
 
@@ -915,3 +955,19 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $R \times C$ is the size of $board$ and $r \times c$ is the size of $pattern$.
+
+---
+
+## Common Pitfalls
+
+### Checking Only One Direction of the Mapping
+
+Tracking only `letterToDigit` allows two distinct letters to map to the same digit (for instance, mapping both `'a'` and `'b'` to `2`). Always maintain the reverse lookup `digitToLetter` so that each digit can be claimed by at most one letter.
+
+### Initializing Fixed Lookup Arrays to Zero
+
+Both `0` (a valid board digit) and `0` (the index for `'a'`) are valid mapped values. Initializing `letterToDigit` or `digitToLetter` to `0` causes false collisions whenever `'a'` or digit `0` appears; always use `-1` as the unmapped sentinel.
+
+### Incorrect Loop Bounds or Unsigned Underflow When Pattern Exceeds Board
+
+Valid top-left corners span `0 <= r <= R - pr` and `0 <= c <= C - pc`, inclusive; using strict `<` skips the last valid row or column. In addition, `pattern` can be larger than `board`, so languages with unsigned lengths (such as Rust) or inclusive ranges (such as Swift) must guard against `pr > R || pc > C` before subtracting.

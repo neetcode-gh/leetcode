@@ -1,4 +1,31 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Graph Representation & Traversal (BFS/DFS)** - Modeling synonym pairs as undirected edges so transitive synonyms form connected components
+- **Hash Maps & Hash Sets** - Storing adjacency lists, word-to-ID mappings, and visited states for fast lookups
+- **Backtracking** - Generating all valid sentences by picking one synonym choice for each word position
+- **Disjoint Set Union (Union-Find)** - Merging transitive synonym pairs into equivalence classes and querying group roots efficiently
+- **String Splitting, Joining & Sorting** - Tokenizing space-separated words and ordering resulting sentences lexicographically
+
+---
+
 ## 1. Breadth First Search
+
+### Intuition
+
+Synonym equivalence is bidirectional and transitive, so the pairs in `synonyms` define an undirected graph over words. Starting from the original sentence `text`, we can treat each sentence as a state and transition to neighboring sentences by replacing any single word with one of its direct synonyms. Running Breadth First Search with a `visit` set discovers every reachable synonymous sentence without infinite loops, and sorting the visited set at the end gives the lexicographical order.
+
+### Algorithm
+
+1. Build an undirected adjacency map `adj` from `synonyms`, adding `t` to `adj[s]` and `s` to `adj[t]` for each pair `[s, t]`.
+2. Initialize a set `visit` containing `text` and a queue `q` containing `text`.
+3. While `q` is not empty:
+   - Pop the front sentence `cur` and split it on spaces into `words`.
+   - For each index `i` and word `word = words[i]`:
+     - For each neighbor `nei` in `adj[word]`, temporarily set `words[i] = nei`, join `words` with spaces to form `next`, and if `next` is not in `visit`, add it to `visit` and push it to `q`.
+     - Restore `words[i] = word`.
+4. Convert `visit` into a list, sort it lexicographically, and return it.
 
 ::tabs-start
 
@@ -394,6 +421,21 @@ class Solution {
 ---
 
 ## 2. Backtracking
+
+### Intuition
+
+Each word position in `text` can be replaced independently by any word in its synonym connected component. Instead of searching over full sentences and sorting at the end, we can first find the connected component of each word in `text` via DFS and sort each component lexicographically. Backtracking across word positions in order then generates every valid sentence directly in sorted lexicographical order.
+
+### Algorithm
+
+1. Build an undirected adjacency map `adj` from `synonyms`.
+2. Split `text` into `words`. For each `word`:
+   - Run a DFS over `adj` starting at `word` to collect all words in its connected component into `group`.
+   - Sort `group` lexicographically and append it to `options`.
+3. Define `backtrack(i)` using a working list `cur`:
+   - Base case: when `i == len(words)`, join `cur` with spaces and append the sentence to `res`.
+   - Recursive step: for each `word` in `options[i]`, append `word` to `cur`, recurse on `i + 1`, and pop `word` from `cur`.
+4. Call `backtrack(0)` and return `res`.
 
 ::tabs-start
 
@@ -891,6 +933,18 @@ class Solution {
 ---
 
 ## 3. Disjoint Set Union
+
+### Intuition
+
+Finding synonym groups is a classic connected-components problem, and repeated DFS traversals recompute the same component whenever multiple words in `text` belong to it. Using a Disjoint Set Union (Union-Find) data structure lets us merge all synonym pairs once, collect and sort each equivalence class once, and then look up each word's sorted synonym list in nearly $O(1)$ time before backtracking to build the final sentences.
+
+### Algorithm
+
+1. Assign every distinct word appearing in `synonyms` a unique integer ID in a map `ids`.
+2. Initialize a `DSU` of size `len(ids)` and call `union(ids[s], ids[t])` for every pair `[s, t]` in `synonyms`.
+3. Group all words in `ids` by their root `dsu.find(id)` into a map `groups`, and sort every group lexicographically.
+4. Split `text` into `words`. For each `word`, append `groups[dsu.find(ids[word])]` to `options` if `word` is in `ids`; otherwise append `[word]`.
+5. Run `backtrack(0)` over `options` to build and collect all space-joined sentences into `res`, and return `res`.
 
 ::tabs-start
 
@@ -1822,3 +1876,19 @@ class Solution {
 - Space complexity: $O(m + k * L)$
 
 > Where $m$ is the number of synonym pairs, $k$ is the number of resulting sentences and $L$ is the length of a sentence.
+
+---
+
+## Common Pitfalls
+
+### Ignoring Transitive Synonyms
+
+A synonym relationship is transitive: if `["happy", "joy"]` and `["joy", "cheerful"]` are given, `"happy"` can also be replaced by `"cheerful"`. Looking up only immediate neighbors in a map without computing full connected components (via BFS, DFS, or DSU) misses multi-hop substitutions.
+
+### Mishandling Words Not Present in `synonyms`
+
+Many words in `text` never appear in `synonyms`, and `synonyms` itself can even be empty. When building the candidate list for each word position, ensure any word absent from `synonyms` maps to `[word]` instead of dropping it or throwing a missing-key exception.
+
+### Culture-Sensitive Sorting Instead of Lexicographical Order
+
+Input words can mix uppercase and lowercase letters (such as `"QrbCl"` and `"a"`), where lexicographical (ASCII/ordinal) order places all uppercase letters before lowercase letters. In languages whose default string sort is culture-sensitive (like C#), explicitly use ordinal comparison (`StringComparer.Ordinal` / `string.CompareOrdinal`). Note also that pre-sorting every word's synonym group guarantees the backtracked sentences are emitted in lexicographical order because `' '` (ASCII $32$) precedes every letter.

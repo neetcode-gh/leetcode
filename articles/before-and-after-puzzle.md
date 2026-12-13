@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Splitting & Slicing** - Extracting the first and last words of each phrase and slicing off the overlapping prefix when merging.
+- **Hash Maps** - Grouping phrase indices by their first word to avoid scanning non-matching pairs.
+- **Hash Sets / Ordered Sets** - Deduplicating merged phrases that can be formed by multiple distinct index pairs.
+- **Sorting** - Returning the distinct merged phrases in lexicographical order.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Two phrases `phrases[i]` and `phrases[j]` with `i != j` can be combined whenever the last word of `phrases[i]` equals the first word of `phrases[j]`. Pre-extracting the first and last word of every phrase lets us test all ordered pairs `(i, j)` directly. When they match, slicing off the leading `first[j]` characters from `phrases[j]` and appending the remainder to `phrases[i]` keeps the shared word once and naturally preserves the separating space (or appends nothing if `phrases[j]` is a single word).
+
+### Algorithm
+
+1. For each phrase `i` from `0` to `n - 1`, extract and store its first word `first[i]` and last word `last[i]`.
+2. Initialize a set (or ordered set) `res` to store unique merged strings.
+3. For every pair of indices `i` and `j` from `0` to `n - 1`:
+   - If `i != j` and `last[i] == first[j]`, insert `phrases[i] + phrases[j][len(first[j]):]` into `res`.
+4. Return the elements of `res` sorted in lexicographical order.
 
 ::tabs-start
 
@@ -241,6 +264,19 @@ class Solution {
 ---
 
 ## 2. Hash Map
+
+### Intuition
+
+Checking every pair `(i, j)` compares many phrases whose boundary words do not match. By grouping phrase indices in a hash map `byFirst` keyed by their first word, we can look up only the phrases `j` whose `first[j]` matches `last[i]`. This skips non-matching pairs entirely while still guaranteeing we never pair an index with itself (`i != j`).
+
+### Algorithm
+
+1. Extract `first[i]` and `last[i]` for every phrase `i`, and populate a hash map `byFirst` mapping each first word to the list of phrase indices starting with that word.
+2. Initialize a set (or ordered set) `res`.
+3. For each index `i` from `0` to `n - 1`:
+   - Iterate through every index `j` in `byFirst[last[i]]` (if present).
+   - If `i != j`, insert `phrases[i] + phrases[j][len(first[j]):]` into `res`.
+4. Return the elements of `res` sorted in lexicographical order.
 
 ::tabs-start
 
@@ -534,3 +570,19 @@ class Solution {
 - Space complexity: $O(n * L + k * L)$
 
 > Where $n$ is the number of phrases, $L$ is the maximum length of a phrase, $p$ is the number of matching pairs, and $k$ is the number of distinct results.
+
+---
+
+## Common Pitfalls
+
+### Pairing a Phrase with Itself
+
+A single-word phrase such as `"solo"` or a phrase whose first and last words are identical satisfies `last[i] == first[i]`, yet the problem requires choosing two different indices. Always enforce `i != j` before merging.
+
+### Adding a Trailing Space for Single-Word Second Phrases
+
+When `phrases[j]` consists of only one word (for example, `phrases[i] = "blue sky"` and `phrases[j] = "sky"`), removing `first[j]` leaves an empty string. Manually concatenating `phrases[i] + " " + remainder` produces an unintended trailing space (`"blue sky "`). Instead, slice `phrases[j]` starting at index `len(first[j])` so the existing space is preserved when `phrases[j]` has multiple words and nothing extra is added when it has one word.
+
+### Forgetting Deduplication or Lexicographical Sorting
+
+Different index pairs can produce the same merged phrase (for instance, `["echo", "echo"]` generates `"echo"` from both `(0, 1)` and `(1, 0)`). Collect results in a set (or ordered set) and ensure the returned list is sorted lexicographically.

@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Arrays and Nested Loops** - The brute force solution scans forward from each item to locate its first eligible discount.
+- **Stack Data Structure** - Storing unresolved item indices on a stack lets us apply discounts as soon as a smaller or equal price arrives.
+- **Monotonic Stack** - Maintaining indices in strictly increasing order of their prices solves "next smaller or equal element" queries in linear time.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+For each item at index `i`, we simply need the first later index `j > i` whose original price satisfies `prices[j] <= prices[i]`. Copying `prices` into a result array and scanning forward from `i + 1` until we find the first qualifying price directly implements the problem statement. If no such later item exists, the item keeps its original price.
+
+### Algorithm
+
+1. Copy `prices` into a result array `res` of length `n`.
+2. For each index `i` from `0` to `n - 1`:
+   - Scan `j` from `i + 1` to `n - 1`.
+   - As soon as `prices[j] <= prices[i]`, subtract `prices[j]` from `res[i]` and break out of the inner loop.
+3. Return `res`.
 
 ::tabs-start
 
@@ -198,6 +220,18 @@ class Solution {
 
 ## 2. Monotonic Stack
 
+### Intuition
+
+Instead of searching forward for every item, we can track indices of items still waiting for a discount in a monotonically increasing stack (ordered by their prices). As we sweep left to right, whenever the current price `prices[i]` is less than or equal to the price at the top index of the stack, `prices[i]` is guaranteed to be the first qualifying discount for that waiting item. Popping all such indices from the stack resolves them immediately, and any indices left on the stack at the end receive no discount.
+
+### Algorithm
+
+1. Copy `prices` into a result array `res` and initialize an empty `stack` to hold indices.
+2. Iterate through `prices` with index `i` and value `price`:
+   - While `stack` is not empty and `prices[stack[-1]] >= price`, pop the top index from `stack` and subtract `price` from `res[top]`.
+   - Push `i` onto `stack`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -376,3 +410,19 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(n)$
+
+---
+
+## Common Pitfalls
+
+### Using Strict Inequality Instead of Less Than or Equal
+
+A discount applies whenever a later item's price is less than **or equal to** the current item's price (yielding a final price of `0` when equal). Using `<` in brute force or `>` in the monotonic stack `while` condition misses equal-price discounts.
+
+### Modifying Input Prices Before Future Lookups
+
+Every discount is based on the original input prices, not already-discounted prices. If you overwrite `prices` in place while still reading from `prices` to discount earlier or later items, those mutations can corrupt subsequent comparisons; write discounted values into a separate copy `res` instead.
+
+### Forgetting to Break After the First Discount
+
+In the brute force nested loop, forgetting to `break` after finding the first `j > i` with `prices[j] <= prices[i]` subtracts multiple later prices from the same item instead of only the earliest qualifying one.

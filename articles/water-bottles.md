@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Simulation & Loops** - Modeling step-by-step state transitions while a loop condition holds
+- **Integer Division & Modulo** - Computing how many full bottles can be exchanged at once and how many empty bottles remain
+- **Basic Algebra** - Deriving a closed-form formula from the net bottle cost of each exchange
+
+---
+
 ## 1. Simulation - I
+
+### Intuition
+
+We start by drinking all `numBottles` initial bottles, which leaves `numBottles` empty bottles. As long as we have at least `numExchange` empty bottles, we can trade `numExchange` empties for $1$ full bottle, drink it immediately, and receive $1$ empty bottle back. Repeating this one exchange at a time directly simulates the process until fewer than `numExchange` empties remain.
+
+### Algorithm
+
+1. Initialize `res = numBottles` and `empty = numBottles` to represent drinking all initial bottles.
+2. While `empty >= numExchange`:
+    - Subtract `numExchange` from `empty` to exchange for one full bottle.
+    - Increment `res` by `1` for drinking it and increment `empty` by `1` for the resulting empty bottle.
+3. Return `res`.
 
 ::tabs-start
 
@@ -171,6 +193,19 @@ class Solution {
 
 ## 2. Simulation - II
 
+### Intuition
+
+Instead of exchanging one bottle per iteration, we can trade all available groups of `numExchange` empty bottles at once in a single round. Exchanging `empty` bottles produces `empty // numExchange` full bottles with `empty % numExchange` leftover empties; drinking those new bottles adds them back to the empty pool for the next round. Because `empty` shrinks by roughly a factor of `numExchange` each iteration, this finishes in logarithmic steps.
+
+### Algorithm
+
+1. Initialize `res = numBottles` and `empty = numBottles`.
+2. While `empty >= numExchange`:
+    - Compute `full = empty // numExchange`, the number of new full bottles obtained this round.
+    - Add `full` to `res`.
+    - Update `empty = empty % numExchange + full` (leftover empties plus the newly emptied bottles).
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -342,6 +377,15 @@ class Solution {
 
 ## 3. Math
 
+### Intuition
+
+Each exchange spends `numExchange` empty bottles and returns $1$ empty bottle after drinking, so every extra bottle has a net cost of `numExchange - 1` empty bottles. However, after the final exchange and drink, at least $1$ empty bottle must still remain (we cannot end with $0$ empties). That leaves `numBottles - 1` empty bottles available to pay the net cost of `numExchange - 1` per exchange, yielding $\lfloor (\text{numBottles} - 1) / (\text{numExchange} - 1) \rfloor$ extra bottles.
+
+### Algorithm
+
+1. Compute the number of extra bottles obtained through exchanges as `(numBottles - 1) // (numExchange - 1)`.
+2. Add this count to the initial `numBottles` and return the sum.
+
 ::tabs-start
 
 ```python
@@ -437,3 +481,19 @@ class Solution {
 
 - Time complexity: $O(1)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+### Dropping Leftover Empty Bottles Between Rounds
+
+In batch simulation, setting `empty = empty // numExchange` discards the `empty % numExchange` bottles that could not be traded in the current round. Those leftovers must be carried over because they can combine with newly emptied bottles in subsequent rounds.
+
+### Omitting the `- 1` in the Math Formula
+
+Using `numBottles // (numExchange - 1)` overcounts by $1$ whenever `numBottles` is a multiple of `numExchange - 1` (for example, `numBottles = 2, numExchange = 3` yields `2 + 2 // 2 = 3` instead of `2`). Always subtract `1` from `numBottles` because you can never finish with zero empty bottles.
+
+### Using Floating-Point Division Instead of Integer Division
+
+In languages like JavaScript or TypeScript, `/` performs floating-point division rather than integer division. Forgetting `Math.floor()` produces fractional bottle counts and incorrect loop termination or formula results.

@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Binary Representation** - Understanding how non-negative integers are represented as bits, including implicit leading zeros.
+- **Bitwise Operators (`&`, `^`, `>>`)** - Isolating individual bits with AND, marking differing bit positions with XOR, and advancing through bits with right shifts.
+- **Counting Set Bits (Brian Kernighan's Algorithm)** - Clearing the lowest set bit via `x & (x - 1)` to count `1` bits in $O(k)$ time.
+
+---
+
 ## 1. Bit Manipulation - I
+
+### Intuition
+
+To convert `start` into `goal`, we must flip every bit position where their binary representations differ and leave matching positions untouched. We can inspect both numbers one bit at a time from least significant to most significant by masking the lowest bit with `& 1` and right-shifting both numbers until neither has any `1` bits left.
+
+### Algorithm
+
+1. Initialize `res = 0` to count differing bit positions.
+2. While `start > 0` or `goal > 0`:
+    - Compare the least significant bits `(start & 1)` and `(goal & 1)`. If they differ, increment `res`.
+    - Right-shift both `start` and `goal` by `1` to move to the next bit position.
+3. Return `res`.
 
 ::tabs-start
 
@@ -184,6 +206,18 @@ class Solution {
 
 ## 2. Bit Manipulation - II
 
+### Intuition
+
+Taking the bitwise XOR `x = start ^ goal` produces a number whose `1` bits mark the exact positions where `start` and `goal` differ, reducing the problem to counting set bits in `x`. Using Brian Kernighan's algorithm, `x &= x - 1` clears the lowest set bit of `x` on each iteration, so the loop runs only once per differing bit rather than once per bit position.
+
+### Algorithm
+
+1. Compute `x = start ^ goal` and initialize `res = 0`.
+2. While `x != 0`:
+    - Clear the rightmost set bit using `x &= x - 1`.
+    - Increment `res`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -345,6 +379,15 @@ class Solution {
 
 ## 3. Built-In Function
 
+### Intuition
+
+As in the previous approach, `start ^ goal` has a `1` bit at every position where `start` and `goal` differ. Most standard libraries provide a built-in popcount function (or binary string conversion) to count the set bits directly, often compiling down to a single hardware instruction.
+
+### Algorithm
+
+1. Compute the bitwise XOR `start ^ goal` to isolate all differing bit positions as `1` bits.
+2. Count and return the number of `1` bits in the XOR result using the language's built-in popcount or binary representation helper.
+
 ::tabs-start
 
 ```python
@@ -440,3 +483,19 @@ class Solution {
 
 - Time complexity: $O(1)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+### Using Logical AND Instead of OR in the Shifting Loop
+
+In the bit-by-bit loop, stopping when `start > 0 && goal > 0` misses the remaining higher-order `1` bits of the larger number whenever `start` and `goal` have different bit lengths (for example, `start = 0` and `goal = 15`). Keep looping while `start > 0 || goal > 0` so implicit leading zeros of the smaller number are still compared.
+
+### Missing Parentheses Around Bitwise AND
+
+In languages such as C++, Java, JavaScript, and Python, `!=` has higher precedence than `&`. Writing `start & 1 != goal & 1` evaluates `1 != goal` first instead of comparing the extracted bits, so always parenthesize `(start & 1) != (goal & 1)`.
+
+### Overcounting When `start == goal`
+
+Using a `do-while` loop or assuming at least one flip is needed fails when `start` already equals `goal` (including `start = 0, goal = 0`). Checking the loop condition before incrementing ensures `0` is returned immediately when no bits differ.

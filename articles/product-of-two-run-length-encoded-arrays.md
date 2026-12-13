@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Run-Length Encoding (RLE)** - Representing consecutive repeated values as `[value, frequency]` pairs and merging adjacent identical runs
+- **Two Pointers** - Advancing independent indices across two segmented arrays as each segment's frequency is consumed
+- **Segment Overlap** - Computing how many elements two aligned runs share so an entire overlap is processed in one step
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Following the problem definition literally, we can decompress both `encoded1` and `encoded2` into their full arrays `nums1` and `nums2`, multiply corresponding elements, and run-length encode the products on the fly. When appending each product `prod` to the result, we merge it into the previous segment if its value matches `prod`, ensuring the output has minimal length. Because the expanded length $L$ can be very large, this serves mainly as a conceptual baseline.
+
+### Algorithm
+
+1. Expand `encoded1` into `nums1` and `encoded2` into `nums2` by appending each `val` `freq` times.
+2. Initialize an empty result list `res`.
+3. Iterate over aligned pairs `(a, b)` from `nums1` and `nums2`:
+   - Compute `prod = a * b`.
+   - If `res` is non-empty and `res[-1][0] == prod`, increment `res[-1][1]` by `1`.
+   - Otherwise, append `[prod, 1]` to `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -303,6 +327,21 @@ class Solution {
 ---
 
 ## 2. Two Pointers
+
+### Intuition
+
+We never need to expand either array. While pointer `i` points to a segment in `encoded1` with remaining frequency `f1` and pointer `j` points to a segment in `encoded2` with remaining frequency `f2`, the next `cnt = min(f1, f2)` aligned elements all produce the exact same product `encoded1[i][0] * encoded2[j][0]`. Processing `cnt` elements at once exhausts at least one of the two current segments on every iteration, yielding a linear pass over the compressed inputs.
+
+### Algorithm
+
+1. Initialize pointers `i = 0`, `j = 0`, remaining frequencies `f1 = encoded1[0][1]`, `f2 = encoded2[0][1]`, and an empty list `res`.
+2. While `i < n` and `j < m`:
+   - Compute `prod = encoded1[i][0] * encoded2[j][0]` and `cnt = min(f1, f2)`.
+   - If `res` is non-empty and `res[-1][0] == prod`, add `cnt` to `res[-1][1]`; otherwise append `[prod, cnt]` to `res`.
+   - Subtract `cnt` from both `f1` and `f2`.
+   - If `f1 == 0`, increment `i` and, if `i < n`, set `f1 = encoded1[i][1]`.
+   - If `f2 == 0`, increment `j` and, if `j < m`, set `f2 = encoded2[j][1]`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -661,3 +700,19 @@ class Solution {
 - Space complexity: $O(n + m)$ for the output array.
 
 > Where $n$ is the length of $encoded1$ and $m$ is the length of $encoded2$.
+
+---
+
+## Common Pitfalls
+
+### Forgetting to Merge Adjacent Segments with Equal Products
+
+Different pairs of input runs can multiply to the same value—for example, `1 * 6 = 6` followed immediately by `2 * 3 = 6`. Always check whether the last entry in `res` already has `prod` as its value and add `cnt` to its frequency instead of appending a separate `[prod, cnt]` entry.
+
+### Using `if / else if` When Advancing Pointers
+
+When `f1 == f2`, subtracting `cnt = min(f1, f2)` reduces both `f1` and `f2` to `0` at the same time. Use two separate `if` checks so both `i` and `j` advance when their respective segments finish; using `else if` leaves one pointer stuck at frequency `0` and can cause an infinite loop.
+
+### Expanding the Arrays on Large Inputs
+
+With up to $10^5$ segments and frequencies up to $10^4$, the expanded arrays can contain up to $10^9$ elements. Expanding them directly will exceed memory and time limits, so always operate directly on the compressed runs with two pointers.

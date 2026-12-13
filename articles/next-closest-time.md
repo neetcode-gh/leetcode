@@ -1,4 +1,29 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Modular Arithmetic (Clock Wrap-Around)** - Converting `"HH:MM"` times to minutes in `[0, 1439]` and wrapping around `24 * 60 = 1440` minutes.
+- **String Parsing and Formatting** - Extracting numeric digits from `"HH:MM"` and formatting hours and minutes with leading zeros.
+- **Hash Sets and Sorting** - Checking whether candidate digits belong to the allowed set or finding the next larger allowed digit in sorted order.
+- **Greedy Lexicographical Construction** - Finding the smallest valid time strictly after the current one by adjusting the rightmost possible digit.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+A 24-hour time has only four digit positions, and each position must use one of the four digits present in `time`, giving at most $4^4 = 256$ combinations. We can test every combination that forms a valid hour (`0 <= h < 24`) and minute (`0 <= m < 60`), convert it to minutes since midnight, and measure the forward elapsed time modulo `1440`. Initializing `best = cur` with `bestElapsed = 1440` automatically handles cases where the earliest valid future time is the original time 24 hours later (such as `"11:11"`).
+
+### Algorithm
+
+1. Extract the four digits `t` from `time` and convert the input time to minutes since midnight: `cur = (t[0] * 10 + t[1]) * 60 + t[2] * 10 + t[3]`.
+2. Initialize `best = cur` and `bestElapsed = 24 * 60`.
+3. Loop over all 4-tuples `(a, b, c, d)` from `t`:
+    - Form `h = a * 10 + b` and `m = c * 10 + d`.
+    - If `h < 24` and `m < 60`, compute `elapsed = (h * 60 + m - cur + 24 * 60) % (24 * 60)`.
+    - If `0 < elapsed < bestElapsed`, update `best = h * 60 + m` and `bestElapsed = elapsed`.
+4. Format and return `best` as `"HH:MM"` using `best / 60` and `best % 60` with leading zeros.
 
 ::tabs-start
 
@@ -301,6 +326,17 @@ class Solution {
 
 ## 2. Simulation
 
+### Intuition
+
+Instead of generating digit combinations and comparing elapsed times, we can step the clock forward one minute at a time starting from `cur + 1`, wrapping around `24 * 60` at midnight. The first formatted `"HH:MM"` string whose characters are all contained in the original `time` is guaranteed to be the next closest time. Since the original time itself repeats 24 hours later, the loop is guaranteed to finish within `1440` iterations.
+
+### Algorithm
+
+1. Convert `time` to minutes since midnight `cur`, and collect all characters of `time` into a set `allowed`.
+2. Repeatedly advance `cur = (cur + 1) % (24 * 60)`.
+3. Format `cur` as a zero-padded `"HH:MM"` string `res`.
+4. If every character in `res` is in `allowed`, return `res`.
+
 ::tabs-start
 
 ```python
@@ -521,6 +557,19 @@ class Solution {
 ---
 
 ## 3. Greedy
+
+### Intuition
+
+To obtain the smallest valid time strictly after `time`, we should increase the rightmost (least significant) digit position that has a larger valid replacement while keeping all digits to its left unchanged. As we scan from right to left, if a position cannot be increased within its valid clock bound, we reset it to the smallest allowed digit `digits[0]` before moving left—so the moment we do find a valid increase at an earlier position, every position to its right is already minimized. If no position can be increased, all four positions wrap to `digits[0]`, giving the earliest valid time on the next day.
+
+### Algorithm
+
+1. Copy `time` into a mutable array `res` and sort its four digit characters into `digits`.
+2. Iterate through the digit positions from right to left: `i` in `[4, 3, 1, 0]`:
+    - Set the maximum allowed digit `limit` for position `i`: `'9'` for index `4`, `'5'` for index `3`, `'3'` if `res[0] == '2'` else `'9'` for index `1`, and `'2'` for index `0`.
+    - Scan `digits` in ascending order for the first digit `d` with `res[i] < d <= limit`. If found, assign `res[i] = d` and return `res` as a string.
+    - Otherwise, reset `res[i] = digits[0]` and continue to the next position on the left.
+3. If the loop ends without finding an increase, return `res` (all digits set to `digits[0]`).
 
 ::tabs-start
 
@@ -791,3 +840,19 @@ class Solution {
 - Space complexity: $O(1)$
 
 > The time always has exactly four digits, so every loop runs a fixed number of times.
+
+---
+
+## Common Pitfalls
+
+### Negative Remainders When Wrapping Across Midnight
+
+In languages like Java, C++, JavaScript, Go, and Rust, `(h * 60 + m - cur) % (24 * 60)` evaluates to a negative number whenever the candidate time is earlier in the day than `cur` (meaning it occurs tomorrow). Add `24 * 60` before taking the modulo so next-day wrap-around durations stay positive in `[0, 1439]`.
+
+### Allowing `elapsed == 0` or Mishandling All-Identical Digits
+
+The result must be strictly after `time`, except that the same time 24 hours later is valid when no other time exists (such as `"00:00"` or `"11:11"`). Allowing `elapsed == 0` wrongly returns the input immediately for every test case, whereas forgetting to default `best = cur` with `bestElapsed = 1440` fails when all four digits are identical.
+
+### Wrong Upper Bound on the Hour's Ones Digit (`res[1]`)
+
+In the greedy approach, index `1` can be up to `'9'` when `res[0]` is `'0'` or `'1'`, but is capped at `'3'` when `res[0] == '2'` so hours `24` through `29` are rejected. Also make sure every position to the right of the incremented index is reset to `digits[0]`, not left at its original value.

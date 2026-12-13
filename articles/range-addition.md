@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Difference Arrays & Prefix Sums** - Recording range updates at boundary indices and reconstructing final values with a running sum
+- **Line Sweep** - Modeling interval start and end events along an index axis
+- **Binary Indexed Tree (Fenwick Tree)** - Supporting $O(\log n)$ point updates and prefix sum queries
+- **Segment Tree with Lazy Propagation** - Handling range updates and queries in $O(\log n)$ time by deferring updates to child nodes
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+We can simulate each update directly on an array of `length` zeros. For every triple `[start, end, inc]`, we iterate from `start` through `end` inclusive and add `inc` to each element. This is straightforward to implement, though it becomes slow when both `length` and the number of updates are large.
+
+### Algorithm
+
+1. Initialize an array `res` of size `length` filled with `0`.
+2. For each update `[start, end, inc]` in `updates`:
+   - For every index `i` from `start` to `end` inclusive, add `inc` to `res[i]`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -159,6 +181,17 @@ class Solution {
 ---
 
 ## 2. Binary Indexed Tree (Fenwick Tree)
+
+### Intuition
+
+A range addition on `[left, right]` is equivalent to adding `+delta` at `left` and `-delta` at `right + 1` in a difference array, where the value at any index `i` is the prefix sum of differences from `0` to `i`. Storing this difference array in a Binary Indexed Tree supports both point updates and prefix sum queries in $O(\log n)$ time, which is especially useful if queries were interleaved with updates.
+
+### Algorithm
+
+1. Create a 1-indexed `BIT` of internal size `length + 2` (so `right + 1` remains in bounds even when `right == length - 1`).
+2. For each `[start, end, inc]` in `updates`, call `range_update(start, end, inc)`, which executes `update(start, inc)` and `update(end + 1, -inc)`.
+3. For each index `i` from `0` to `length - 1`, compute `res[i] = bit.prefix_sum(i)`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -680,6 +713,19 @@ class Solution {
 ---
 
 ## 3. Segment Tree
+
+### Intuition
+
+A Segment Tree with lazy propagation natively supports range additions and range/point queries in $O(\log n)$ time. When an update completely covers a node's interval `[lo, hi]`, we record the pending increment in `lazy[treeidx]` rather than descending into every leaf, propagating deferred values down to child nodes only when a later update or query traverses them.
+
+### Algorithm
+
+1. Initialize a `SegmentTree` of size `length` with `tree` and `lazy` arrays of length `4 * length` filled with `0`.
+2. For each `[start, end, inc]` in `updates`, call `update_range(start, end, inc)`:
+   - Propagate any pending lazy value at the current node.
+   - If the node's interval `[lo, hi]` lies completely inside `[start, end]`, add `inc` to `lazy[treeidx]`, propagate it, and return.
+   - Otherwise, recurse on both children and recompute `tree[treeidx]` as their sum.
+3. For each index `i` from `0` to `length - 1`, query the single-element range `[i, i]` to populate `res[i]`, and return `res`.
 
 ::tabs-start
 
@@ -1472,6 +1518,19 @@ class Solution {
 
 ## 4. Line Sweep
 
+### Intuition
+
+Because all updates are given upfront and we only read the final array once at the end, we do not need a tree data structure at all. Using a difference array directly in `res`, each update `[start, end, inc]` marks `+inc` at `start` (where the increment begins) and `-inc` at `end + 1` (immediately after the range ends). A single prefix sum pass across `res` then accumulates all active increments at every index in $O(n + k)$ total time.
+
+### Algorithm
+
+1. Initialize `res` of size `length` filled with `0`.
+2. For each `[start, end, inc]` in `updates`:
+   - Add `inc` to `res[start]`.
+   - If `end + 1 < length`, subtract `inc` from `res[end + 1]`.
+3. For `i` from `1` to `length - 1`, set `res[i] += res[i - 1]`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1667,3 +1726,19 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is $length$ and $k$ is the number of updates.
+
+---
+
+## Common Pitfalls
+
+### Subtracting at `end` Instead of `end + 1`
+
+Each update `[start, end, inc]` is inclusive of both endpoints, so `inc` must still be active at index `end` and cancel out starting at `end + 1`. Subtracting `inc` at `res[end]` causes every update to stop one index too early.
+
+### Out-of-Bounds Write When `end == length - 1`
+
+When an update extends to the last index of the array, `end + 1` equals `length` and is out of bounds for an array of size `length`. Guard the decrement with `if end + 1 < length` so the cancellation beyond the array end is safely skipped.
+
+### Using Brute Force on Large Constraints
+
+With `length` up to $10^5$ and up to $10^4$ updates, applying every update element-by-element takes up to $10^9$ operations and can time out. Prefer the $O(n + k)$ line sweep (difference array) since no intermediate queries occur between updates.

@@ -1,4 +1,25 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Immutability & String Builders** - Avoiding repeated $O(n)$ string copies when assembling a large output string.
+- **String Slicing** - Extracting contiguous substrings between split indices in linear total time.
+- **Two Pointers** - Simultaneously scanning the input string `s` and the sorted `spaces` array in a single pass.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Every index in `spaces` refers to a character position in the original string `s`. If we insert spaces from left to right directly into the string, each insertion shifts all characters to its right, invalidating the remaining indices. Iterating through `spaces` in reverse order avoids this shift because inserting at a larger index never affects smaller indices. However, each insertion copies the string, making this approach too slow for large inputs.
+
+### Algorithm
+
+1. Copy `s` into `res`.
+2. Iterate through the indices in `spaces` from right to left (largest to smallest).
+3. For each index `i`, insert a single space `" "` at position `i` in `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -145,6 +166,19 @@ class Solution {
 ---
 
 ## 2. Iteration
+
+### Intuition
+
+Instead of repeatedly mutating the string, we can split `s` into contiguous slices using the strictly increasing indices in `spaces` and build the result in a single forward pass. Each index `i` in `spaces` marks the end of the slice starting at the previous space index `prev` (initially `0`) and the point where a single space should be placed. Collecting these slices into a buffer or list and joining them with spaces touches every character only once.
+
+### Algorithm
+
+1. Initialize an output buffer (or list of slices) and set `prev = 0`.
+2. For each index `i` in `spaces`:
+   - Append the substring `s[prev:i]` followed by a space (or add `s[prev:i]` to a list of parts to be joined with `" "`).
+   - Update `prev = i`.
+3. After the loop, append the remaining trailing substring `s[prev:]`.
+4. Return the assembled string.
 
 ::tabs-start
 
@@ -325,6 +359,18 @@ class Solution {
 ---
 
 ## 3. Two Pointers
+
+### Intuition
+
+Because both `s` and `spaces` are ordered by increasing index, we can walk through `s` character by character with pointer `i` while tracking the next insertion position `spaces[j]` with pointer `j`. Whenever `i` reaches `spaces[j]`, we emit a space into a mutable buffer and advance `j` before emitting `s[i]`. This handles leading spaces (`spaces[0] == 0`) naturally and builds the output in linear time.
+
+### Algorithm
+
+1. Initialize a mutable character buffer (or list) `res` and pointer `j = 0`.
+2. Iterate `i` from `0` to `len(s) - 1`:
+   - If `j < len(spaces)` and `spaces[j] == i`, append `" "` to `res` and increment `j`.
+   - Append `s[i]` to `res`.
+3. Convert `res` into a string and return it.
 
 ::tabs-start
 
@@ -513,3 +559,19 @@ class Solution {
 - Space complexity: $O(n + k)$ for the output string.
 
 > Where $n$ is the length of the string $s$ and $k$ is the length of the array $spaces$.
+
+---
+
+## Common Pitfalls
+
+### Inserting Spaces Left-to-Right Without Adjusting Indices
+
+All indices in `spaces` are relative to the original string `s`. Inserting spaces directly from left to right shifts every later character rightward, causing subsequent spaces to land at the wrong positions unless you track the offset or iterate from right to left.
+
+### Repeated String Concatenation in Immutable-String Languages
+
+In languages where strings are immutable (such as Python, Java, JavaScript, Go, and C#), writing `res += ch` or slicing and concatenating inside a loop copies the entire accumulated string on every iteration. With $n$ up to $3 \times 10^5$, this degrades to $O(n^2)$ time and triggers Time Limit Exceeded; use a `StringBuilder`, pre-allocated byte/char array, or list join instead.
+
+### Missing Bounds Checks or Mishandling a Leading Space
+
+In the two-pointer approach, checking `spaces[j] == i` without first checking `j < len(spaces)` causes an out-of-bounds error once all spaces have been inserted. Also remember that `spaces[0]` can be `0`, which requires inserting a space before `s[0]` to produce a leading space.

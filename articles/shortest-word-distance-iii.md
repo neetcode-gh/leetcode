@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Array Traversal** - Scanning a list of strings in a single pass while tracking relevant word indices
+- **Two Pointers** - Advancing pointers across two sorted index lists to find the closest pair in linear time
+- **Edge Case Handling** - Handling the case where `word1` and `word2` are equal without pairing an occurrence with itself
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+The most direct way to find the shortest distance is to check every pair of distinct indices $(i, j)$ where `wordsDict[i]` matches `word1` and `wordsDict[j]` matches `word2`. Requiring $j \neq i$ naturally handles the case where `word1` and `word2` are the same word so an occurrence is never paired with itself.
+
+### Algorithm
+
+1. Initialize `res` to `n` (the length of `wordsDict`).
+2. Iterate `i` from $0$ to $n - 1$. If `wordsDict[i] == word1`:
+    - Iterate `j` from $0$ to $n - 1$.
+    - If `j != i` and `wordsDict[j] == word2`, update `res = min(res, abs(i - j))`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -215,6 +237,20 @@ class Solution {
 ---
 
 ## 2. Two Pointers
+
+### Intuition
+
+Scanning `wordsDict` from left to right gives us the occurrence indices of `word1` and `word2` in sorted order. If `word1 == word2`, the closest two distinct occurrences must be adjacent in that single sorted index list. Otherwise, finding the minimum distance between two sorted lists is a classic two-pointer problem: at each step, moving the pointer with the smaller index is the only way to potentially shrink the gap.
+
+### Algorithm
+
+1. Iterate through `wordsDict`: append index `i` to `idx1` if `wordsDict[i] == word1`, else append `i` to `idx2` if `wordsDict[i] == word2`.
+2. Initialize `res` to the length of `wordsDict`.
+3. If `word1 == word2`, iterate through consecutive pairs in `idx1`, update `res = min(res, idx1[i] - idx1[i - 1])`, and return `res`.
+4. Otherwise, initialize pointers `i = 0` and `j = 0`. While both pointers are in bounds:
+    - Update `res = min(res, abs(idx1[i] - idx2[j]))`.
+    - Advance `i` if `idx1[i] < idx2[j]`; otherwise advance `j`.
+5. Return `res`.
 
 ::tabs-start
 
@@ -594,6 +630,19 @@ class Solution {
 
 ## 3. Iteration - I
 
+### Intuition
+
+We do not need to store every index of `word1` and `word2`; at any position during a left-to-right scan, the closest match for a newly encountered target word is always the most recent occurrence of the other target word. By keeping just the latest indices `i1` and `i2`, we can handle `word1 == word2` cleanly by shifting `i2 = i1` right before updating `i1 = i`, ensuring `i1` and `i2` always hold the two most recent distinct occurrences.
+
+### Algorithm
+
+1. Initialize `i1 = -1`, `i2 = -1`, `same = (word1 == word2)`, and `res = len(wordsDict)`.
+2. For each index `i` and `word` in `wordsDict`:
+    - If `word == word1`: if `same` is true, set `i2 = i1`; then set `i1 = i`.
+    - Else if `word == word2`: set `i2 = i`.
+    - If both `i1 != -1` and `i2 != -1`, update `res = min(res, abs(i1 - i2))`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -874,6 +923,19 @@ class Solution {
 
 ## 4. Iteration - II
 
+### Intuition
+
+We can simplify single-pass tracking even further to a single variable `prev` storing the index of the most recent occurrence of either `word1` or `word2`. Whenever we encounter another occurrence at index `i`, it forms a valid candidate pair with `prev` if `word1 == word2` or if `wordsDict[prev]` is the other target word. Because we scan left to right, `i - prev` is always positive and represents the closest prior occurrence of the matching word.
+
+### Algorithm
+
+1. Initialize `same = (word1 == word2)`, `prev = -1`, and `res = len(wordsDict)`.
+2. For each index `i` and `word` in `wordsDict`:
+    - If `word == word1` or `word == word2`:
+        - If `prev != -1` and (`same` or `wordsDict[prev] != word`), update `res = min(res, i - prev)`.
+        - Set `prev = i`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1088,3 +1150,19 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $n$ is the length of the array $wordsDict$.
+
+---
+
+## Common Pitfalls
+
+### Pairing a Word with Itself When `word1 == word2`
+
+When `word1` and `word2` are identical, updating both `i1 = i` and `i2 = i` on the same index (or omitting `j != i` in brute force) yields a false distance of `0`. Always preserve the previous index (`i2 = i1` before `i1 = i`) or use `if / elif` with an explicit `word1 == word2` check so two distinct indices are compared.
+
+### Computing Distance Before Two Valid Indices Exist
+
+If `i1` and `i2` (or `prev`) start at `-1`, computing `abs(i1 - i2)` before both have been assigned treats `-1` as a real index and can corrupt `res`. Always guard the distance update with `i1 != -1 && i2 != -1` (or `prev != -1`).
+
+### Using Separate `if` Branches Without Guarding Equal Words
+
+Writing two independent `if (word == word1)` and `if (word == word2)` statements causes the same index to overwrite both `i1` and `i2` (or be appended to both index lists) when `word1 == word2`. Use `if / elif` together with a `same` flag so equal target words are handled deliberately.

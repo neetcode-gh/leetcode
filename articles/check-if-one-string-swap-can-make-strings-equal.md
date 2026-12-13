@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Manipulation** - Comparing characters across equal-length strings and swapping elements in a mutable character array
+- **Character Frequency Counting** - Tracking character count differences with a fixed-size array for lowercase English letters
+- **Single-Pass Index Tracking** - Recording mismatch positions in constant space without modifying the input strings
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+If `s1` and `s2` are already identical, zero swaps are needed and we can return `true` immediately. Otherwise, since the strings have length at most $100$, we can test every possible pair of indices `(i, j)` in `s1`, swap those two characters, and check whether the resulting string matches `s2`. Swapping them back after each failed check restores `s1` for the next candidate pair.
+
+### Algorithm
+
+1. If `s1 == s2`, return `true`.
+2. Convert `s1` into a mutable character array `chars` of length $n$.
+3. For each pair of indices `i` from `0` to `n - 1` and `j` from `i + 1` to `n - 1`:
+   - Swap `chars[i]` and `chars[j]`.
+   - If the string formed by `chars` equals `s2`, return `true`.
+   - Swap `chars[i]` and `chars[j]` back to restore the original order.
+4. If no single swap produces `s2`, return `false`.
 
 ::tabs-start
 
@@ -252,6 +276,20 @@ class Solution {
 ---
 
 ## 2. Frequency Count
+
+### Intuition
+
+A single swap changes the characters at either `0` positions (no swap) or `2` positions, and it never alters the multiset of characters in the string. Therefore, `s1` can be turned into `s2` with at most one swap if and only if the two strings differ at `0` or `2` indices and have identical frequencies for every letter `'a'` through `'z'`.
+
+### Algorithm
+
+1. Initialize an integer array `count` of size $26$ filled with zeros and a mismatch counter `diff = 0`.
+2. Iterate through both strings simultaneously:
+   - Increment `count[s1[i] - 'a']` and decrement `count[s2[i] - 'a']`.
+   - If `s1[i] != s2[i]`, increment `diff`.
+3. If `diff` is neither `0` nor `2`, return `false`.
+4. Check every entry in `count`; if any value is non-zero, return `false`.
+5. Return `true`.
 
 ::tabs-start
 
@@ -531,6 +569,22 @@ class Solution {
 ---
 
 ## 3. Iteration
+
+### Intuition
+
+Instead of tracking full character frequencies, we only need to remember the indices where `s1` and `s2` disagree. If we ever encounter a third mismatch, one swap cannot fix the strings and we can return `false` immediately. After scanning the strings, zero mismatches means they are already equal, one mismatch is impossible to fix with a swap, and two mismatches (`first` and `second`) can be fixed if and only if swapping those two characters in `s1` makes both positions match `s2`.
+
+### Algorithm
+
+1. Initialize `first = -1` and `second = -1` to track mismatch indices.
+2. Iterate `i` from `0` to `len(s1) - 1`:
+   - When `s1[i] != s2[i]`:
+     - If `first == -1`, set `first = i`.
+     - Else if `second == -1`, set `second = i`.
+     - Else return `false` (more than two mismatches).
+3. If `first == -1`, return `true` (strings are already equal).
+4. If `second == -1`, return `false` (only one mismatch).
+5. Return `s1[first] == s2[second] && s1[second] == s2[first]`.
 
 ::tabs-start
 
@@ -819,3 +873,19 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+### Only Checking the Number of Mismatches
+
+Having exactly `2` differing positions is necessary, not sufficient: `"ab"` and `"cd"` differ at two indices, yet no swap makes them equal. Always confirm that the characters at those two positions are swapped counterparts (`s1[first] == s2[second]` and `s1[second] == s2[first]`), or that both strings have identical character frequencies.
+
+### Mishandling Zero or One Mismatch
+
+The problem allows performing no swap, so `0` mismatches must return `true`. Conversely, `1` mismatch (such as `"aa"` and `"ab"`) can never be resolved by a swap, so forgetting to return `false` when `second == -1` leads to wrong answers or out-of-bounds lookups.
+
+### Forgetting to Restore the Array in Brute Force
+
+When testing swaps in place, failing to swap `chars[i]` and `chars[j]` back after a failed comparison carries that mutation into later iterations, unintentionally allowing multiple swaps instead of at most one.

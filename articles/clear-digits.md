@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Manipulation** - Testing whether characters are digits and building strings from mutable character buffers
+- **Stack Data Structure** - Using LIFO push and pop operations to pair each digit with the closest remaining letter to its left
+- **Two Pointers (Read/Write)** - Compacting a character array in place with a write index and a scanning read index
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+We can directly simulate the removal rule from left to right on a mutable copy of `s`. Because we delete every digit as soon as we encounter it, all characters before the current index `i` are guaranteed to be remaining letters, so the closest letter to the left of a digit at `i` is always at `i - 1`. Removing both `i - 1` and `i` shifts the rest of the string left by two positions, so decrementing `i` by `1` positions it at the next unread character.
+
+### Algorithm
+
+1. Copy `s` into a mutable character list or string builder `chars` and set `i = 0`.
+2. While `i < len(chars)`:
+   - If `chars[i]` is a digit, remove the two characters at indices `i - 1` and `i`, then decrement `i` by `1`.
+   - Otherwise, increment `i` by `1`.
+3. Convert `chars` back to a string and return it.
 
 ::tabs-start
 
@@ -196,6 +218,18 @@ class Solution {
 
 ## 2. Stack
 
+### Intuition
+
+Repeatedly deleting from the middle of an array shifts trailing elements and costs $O(n^2)$ time. Instead, notice that each digit always cancels the most recently seen non-deleted letter to its left—classic last-in, first-out (LIFO) behavior. Using a stack to hold surviving letters lets us push each letter and pop on each digit in $O(1)$ time per character.
+
+### Algorithm
+
+1. Initialize an empty `stack` (list or string builder).
+2. Iterate through each character `c` in `s`:
+   - If `c` is a digit, pop the top character from `stack`.
+   - Otherwise, push `c` onto `stack`.
+3. Join the remaining characters in `stack` into a string and return it.
+
 ::tabs-start
 
 ```python
@@ -371,6 +405,18 @@ class Solution {
 ---
 
 ## 3. Two Pointers
+
+### Intuition
+
+We can simulate the stack directly inside the character buffer without allocating a separate stack structure. A write pointer `w` tracks the top of the logical stack (the current valid length), while a read pointer `r` scans every character from left to right. Seeing a digit simply decrements `w` to discard the last written letter, and seeing a letter writes it at `chars[w]` and advances `w`.
+
+### Algorithm
+
+1. Convert `s` to a mutable character array `chars` (or mutate `s` in place in languages with mutable strings) and set `w = 0`.
+2. Iterate `r` from `0` to `len(chars) - 1`:
+   - If `chars[r]` is a digit, decrement `w`.
+   - Otherwise, set `chars[w] = chars[r]` and increment `w`.
+3. Return the prefix of `chars` of length `w` as a string.
 
 ::tabs-start
 
@@ -558,3 +604,19 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(1)$ or $O(n)$ depending on the language.
+
+---
+
+## Common Pitfalls
+
+### Adjusting the Index Wrong After In-Place Deletion
+
+In the brute-force simulation, deleting indices `i - 1` and `i` shifts the character that was at `i + 1` down to `i - 1`. If you leave `i` unchanged or increment it instead of setting `i -= 1`, you skip over characters right after each digit.
+
+### Repeated String Concatenation Inside the Loop
+
+In languages with immutable strings, appending or slicing strings on every iteration copies the entire accumulated string and turns an $O(n)$ stack solution into $O(n^2)$. Collect characters in a list, `StringBuilder`, or byte slice and construct the final string once at the end.
+
+### Forgetting to Truncate the Buffer in the Two-Pointer Solution
+
+Decrementing `w` logically removes characters but leaves stale bytes at indices `>= w` in the array. Always slice or resize the buffer to `[0, w)` before returning the result.

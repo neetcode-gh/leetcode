@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Array Traversal** - Iterating through elements forward and backward to classify and place values
+- **Stable Partitioning** - Understanding why preserving the relative order of elements differs from standard in-place quicksort partitioning
+- **Two Pointers** - Using independent write indices from both ends of an output array to place elements in a single pass
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+The problem asks us to separate `nums` into three contiguous groups—elements less than `pivot`, equal to `pivot`, and greater than `pivot`—while preserving the original relative order within each group. The most direct way to guarantee stability is to collect each group in its own list as we scan `nums` from left to right, and then concatenate the three lists in order.
+
+### Algorithm
+
+1. Initialize three empty lists: `less`, `equal`, and `greater`.
+2. Iterate through each `num` in `nums`:
+   - If `num < pivot`, append `num` to `less`.
+   - Else if `num == pivot`, append `num` to `equal`.
+   - Otherwise, append `num` to `greater`.
+3. Concatenate `less`, `equal`, and `greater` (or copy them sequentially into the result array) and return the result.
 
 ::tabs-start
 
@@ -236,6 +259,20 @@ class Solution {
 ---
 
 ## 2. Iteration (Two Pass)
+
+### Intuition
+
+Instead of allocating three separate intermediate lists, we can write directly into the final result array if we know where each group begins. A first pass counts how many elements are strictly less than `pivot` and how many are equal to `pivot`, which fixes the exact starting indices for all three regions. A second pass then places each element into its region in original order.
+
+### Algorithm
+
+1. Initialize `lessCount = 0` and `equalCount = 0`, and scan `nums` to count elements `< pivot` and `== pivot`.
+2. Allocate the output array `res` of length $n$, and set three write pointers: `i = 0`, `j = lessCount`, and `k = lessCount + equalCount`.
+3. Scan `nums` a second time:
+   - If `num < pivot`, place `num` at `res[i]` and increment `i`.
+   - Else if `num == pivot`, place `num` at `res[j]` and increment `j`.
+   - Otherwise, place `num` at `res[k]` and increment `k`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -553,6 +590,18 @@ class Solution {
 
 ## 3. Two Pointers
 
+### Intuition
+
+We can eliminate the counting pass by pre-filling the result array with `pivot` and writing the smaller and larger elements inward from opposite ends. Elements less than `pivot` are scanned left-to-right and written from index `0` onward, preserving their order. To preserve the order of elements greater than `pivot` while writing from index `n - 1` backward, we simultaneously scan `nums` from right to left; any untouched slots in the middle remain `pivot`.
+
+### Algorithm
+
+1. Let `n = len(nums)`. Initialize `res` of length `n` filled with `pivot`, and set write pointers `l = 0` and `r = n - 1`.
+2. Loop `i` from `0` to `n - 1`, letting `j = n - 1 - i`:
+   - If `nums[i] < pivot`, assign `res[l] = nums[i]` and increment `l`.
+   - If `nums[j] > pivot`, assign `res[r] = nums[j]` and decrement `r`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -785,3 +834,19 @@ class Solution {
 - Space complexity: $O(n)$ for the output array.
 
 > Where $n$ is the length of the array $nums$.
+
+---
+
+## Common Pitfalls
+
+### Using In-Place Three-Way Partitioning
+
+Applying quicksort's in-place Dutch National Flag partition groups elements around `pivot`, but swapping destroys the original relative order of elements less than or greater than `pivot`. Because the problem requires stability within both groups, use an output array (or separate buckets) rather than in-place swaps.
+
+### Filling Greater Elements Left-to-Right from the Back
+
+In the two-pointer approach, writing `nums[i] > pivot` to `res[r]` while iterating `i` from `0` to `n - 1` reverses the greater-than group. Always scan from the right (`j = n - 1 - i`) when placing greater elements backward from `r = n - 1`.
+
+### Leaving Middle Slots Uninitialized
+
+When only `< pivot` and `> pivot` elements are written explicitly in the two-pointer pass, the remaining middle indices `[l, r]` belong to `pivot`. Pre-fill `res` with `pivot` (or explicitly fill indices `l` through `r` afterward) so they do not stay at default zero values.

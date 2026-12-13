@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **2D Grid Traversal** - Scanning rows and columns of a character matrix to inspect black pixel positions and compare entire rows.
+- **Row and Column Frequency Counting** - Precomputing black pixel counts per row and per column avoids repeating linear scans for every candidate cell.
+- **Hash Maps and String Hashing** - Grouping identical rows by their string representation turns row-equality checks into $O(1)$ lookups.
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+We can directly check the two problem conditions for every black pixel `(r, c)` in the grid. First, we count the number of `'B'` cells in row `r` and in column `c` to verify both equal `target`. If they do, we scan every row `i` that has a `'B'` at column `c` and verify that row `i` is identical to row `r` across all columns.
+
+### Algorithm
+
+1. Initialize `res = 0`.
+2. Iterate over every cell `(r, c)` in `picture`:
+   - Skip the cell if `picture[r][c] != 'B'`.
+   - Count `'B'` pixels in row `r` (`rowCount`) and in column `c` (`colCount`); if either differs from `target`, continue.
+   - Check every row `i` from `0` to `m - 1`: if `picture[i][c] == 'B'` and row `i` differs from row `r`, mark `valid = false` and break.
+   - If `valid` remains `true`, increment `res`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -415,6 +439,22 @@ class Solution {
 ---
 
 ## 2. Counting
+
+### Intuition
+
+Precomputing `rowCount[r]` and `colCount[c]` in a single pass removes repeated counting work and lets us process the grid column by column. For any column `c` with `colCount[c] == target`, either **all** `target` black pixels in column `c` satisfy the conditions or **none** of them do: every row `r` with `picture[r][c] == 'B'` must have `rowCount[r] == target` and must match the first such row `first`. Whenever a column passes this check, we can add `target` to `res` all at once instead of re-verifying each pixel in that column.
+
+### Algorithm
+
+1. Compute `rowCount[r]` and `colCount[c]` for all rows and columns in one traversal of `picture`.
+2. Initialize `res = 0`.
+3. For each column `c` from `0` to `n - 1`:
+   - If `colCount[c] != target`, skip this column.
+   - Track `first = -1` and `valid = true`, then iterate through each row `r` where `picture[r][c] == 'B'`:
+     - If `rowCount[r] != target`, set `valid = false` and break.
+     - If `first == -1`, set `first = r`; otherwise if `picture[r]` differs from `picture[first]`, set `valid = false` and break.
+   - If `valid` is `true`, add `target` to `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -893,6 +933,21 @@ class Solution {
 
 ## 3. Hash Map
 
+### Intuition
+
+We can eliminate explicit row-by-row comparisons by converting each row into a string and recording in a hash map how many times each row pattern with exactly `target` black pixels appears in `picture`. Now consider any column `c` with `colCount[c] == target`, and let `r` be the first row where `picture[r][c] == 'B'`. Because every copy of `rows[r]` also has a `'B'` in column `c` and column `c` has only `target` black pixels in total, all `target` rows with `'B'` at column `c` are identical (and each has `target` black pixels) if and only if `count[rows[r]] == target`.
+
+### Algorithm
+
+1. Convert each row `r` to a string `rows[r]`, initialize `colCount` of size `n`, and create a hash map `count`.
+2. For each row `r`, count its `'B'` pixels while updating `colCount[c]` for every column `c` with `'B'`; if row `r` has exactly `target` black pixels, increment `count[rows[r]]`.
+3. Initialize `res = 0`. For each column `c` from `0` to `n - 1`:
+   - If `colCount[c] != target`, continue.
+   - Find the first row `r` with `picture[r][c] == 'B'`:
+     - If `count[rows[r]] == target`, add `target` to `res`.
+     - Break out of the row loop so column `c` is counted only once.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -1300,3 +1355,19 @@ class Solution {
 - Space complexity: $O(m * n)$
 
 > Where $m$ is the number of rows and $n$ is the number of columns of $picture$.
+
+---
+
+## Common Pitfalls
+
+### Counting Columns Instead of Qualifying Pixels
+
+The problem asks for the total number of qualifying black pixels, not the number of valid columns. When validating a column `c` in the Counting or Hash Map approaches, every one of its `target` black pixels qualifies, so you must add `target` to `res` rather than `1`.
+
+### Hashing Rows Without Checking Their Black-Pixel Count
+
+In the Hash Map approach, only rows containing exactly `target` black pixels should be inserted into `count`. Counting all rows regardless of their black-pixel total would allow a column with `target` identical rows to pass `count[rows[r]] == target` even when those rows have the wrong number of `'B'` pixels.
+
+### Forgetting to Break After the First Black Pixel in a Column
+
+In the Hash Map approach, once you locate the first row `r` with `picture[r][c] == 'B'` and check `count[rows[r]] == target`, you must `break` out of the row loop. Continuing to scan the remaining rows in column `c` would add `target` once per `'B'` in that column, overcounting by a factor of `target`.

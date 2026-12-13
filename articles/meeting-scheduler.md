@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Interval Intersection** - The overlap of two intervals $[s_1, e_1]$ and $[s_2, e_2]$ is $[\max(s_1, s_2), \min(e_1, e_2)]$
+- **Sorting** - Because availability slots are not guaranteed to be sorted, ordering them by start time enables greedy scans
+- **Two Pointers** - Advancing whichever interval ends earlier finds the earliest valid overlap in a single pass after sorting
+- **Min-Heap (Priority Queue)** - Merging filtered intervals from both schedules into one heap allows checking adjacent slots in chronological order
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Any valid meeting must lie inside the overlap of one slot from `slots1` and one slot from `slots2`. We can check every pair of slots, compute their intersection `[start, end]`, and see if `end - start >= duration`. Because neither list is guaranteed to be sorted, we track the smallest valid `start` seen across all pairs.
+
+### Algorithm
+
+1. Initialize `best = -1` to store the earliest valid meeting start time.
+2. For each slot `[s1, e1]` in `slots1` and each slot `[s2, e2]` in `slots2`:
+   - Compute `start = max(s1, s2)` and `end = min(e1, e2)`.
+   - If `end - start >= duration` and (`best == -1` or `start < best`), update `best = start`.
+3. If `best == -1`, return an empty list; otherwise return `[best, best + duration]`.
 
 ::tabs-start
 
@@ -213,6 +236,20 @@ class Solution {
 ---
 
 ## 2. Two Pointers
+
+### Intuition
+
+If we sort both `slots1` and `slots2` by start time, we can sweep through them simultaneously with two pointers `i` and `j`. The first pair of slots whose intersection has length at least `duration` is guaranteed to give the earliest possible meeting time. If the current pair does not overlap enough, the slot that ends earlier can never form a valid overlap with any future slot from the other person, so we safely advance its pointer.
+
+### Algorithm
+
+1. Sort `slots1` and `slots2` in ascending order of start time.
+2. Initialize pointers `i = 0` and `j = 0`.
+3. While `i < len(slots1)` and `j < len(slots2)`:
+   - Compute `start = max(slots1[i][0], slots2[j][0])` and `end = min(slots1[i][1], slots2[j][1])`.
+   - If `end - start >= duration`, return `[start, start + duration]`.
+   - If `slots1[i][1] < slots2[j][1]`, increment `i`; otherwise increment `j`.
+4. Return an empty list if no valid slot is found.
 
 ::tabs-start
 
@@ -468,6 +505,19 @@ class Solution {
 ---
 
 ## 3. Min-Heap
+
+### Intuition
+
+First discard any slot shorter than `duration`, since it can never host the meeting, and place all remaining slots from both people into a single min-heap ordered by start time. Because no two slots belonging to the same person intersect, any two slots that overlap in the heap are guaranteed to belong to different people. When we pop the earliest slot `[start1, end1]` and peek at the next earliest slot `[start2, end2]`, both already have length at least `duration` (so `end2 >= start2 + duration`), meaning they share a window of length `duration` if and only if `end1 - start2 >= duration`.
+
+### Algorithm
+
+1. Insert every slot `[s, e]` from `slots1` and `slots2` with `e - s >= duration` into a min-heap ordered by start time `s`.
+2. While the heap contains more than one slot:
+   - Pop the earliest slot and record its end time `end1`.
+   - Peek at the new top of the heap and record its start time `start2`.
+   - If `end1 - start2 >= duration`, return `[start2, start2 + duration]`.
+3. Return an empty list if the loop ends without finding a match.
 
 ::tabs-start
 
@@ -785,3 +835,19 @@ class Solution {
 - Space complexity: $O(n + m)$
 
 > Where $n$ is the length of $slots1$ and $m$ is the length of $slots2$.
+
+---
+
+## Common Pitfalls
+
+### Assuming Input Slots Are Already Sorted
+
+The problem guarantees that a person's slots do not intersect each other, not that they are given in chronological order. Running the two-pointer scan without sorting `slots1` and `slots2` first can miss valid overlaps or return a later meeting time than the earliest one.
+
+### Advancing the Pointer with the Earlier Start Time
+
+In the two-pointer approach, a slot that starts earlier may still end much later and overlap with subsequent slots of the other person. Always advance the pointer whose slot ends earlier (`slots1[i][1] < slots2[j][1]`), since that interval cannot contribute to any later pair.
+
+### Not Filtering Short Slots in the Min-Heap Approach
+
+The heap condition `end1 - start2 >= duration` assumes the peeked slot also has length at least `duration` so that `end2 >= start2 + duration`. If slots shorter than `duration` are left in the heap, you can falsely report a meeting extending past `end2`, or a short slot nested inside a long slot can sit between two genuinely overlapping slots and hide the valid answer.

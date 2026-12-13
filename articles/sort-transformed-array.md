@@ -1,4 +1,24 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Quadratic Functions & Parabolas** - Understanding how the sign of $a$ determines whether $f(x) = ax^2 + bx + c$ opens upward (largest values at the ends) or downward (smallest values at the ends)
+- **Two Pointers** - Converging from both ends of a sorted array to construct the sorted output in a single linear pass
+- **Sorting** - Applying a direct transform-and-sort baseline before optimizing to $O(n)$ time
+
+---
+
 ## 1. Sorting
+
+### Intuition
+
+The simplest approach is to ignore the fact that `nums` is already sorted: evaluate $f(x) = ax^2 + bx + c$ for every element in `nums`, collect the transformed values, and sort the resulting array in ascending order.
+
+### Algorithm
+
+1. For each element `x` in `nums`, compute `a * x * x + b * x + c` and store it in `res`.
+2. Sort `res` in ascending order.
+3. Return `res`.
 
 ::tabs-start
 
@@ -133,6 +153,19 @@ class Solution {
 ---
 
 ## 2. Two Pointers
+
+### Intuition
+
+Because `nums` is sorted, the transformed values $f(x) = ax^2 + bx + c$ form points along a parabola (or a line when $a = 0$). When $a \ge 0$, the parabola opens upward (or is monotonic if $a = 0$), so the largest remaining value is always at one of the two ends `nums[l]` or `nums[r]`, allowing us to fill `res` from right to left. When $a < 0$, the parabola opens downward, so the smallest remaining value is always at one of the two ends, allowing us to fill `res` from left to right.
+
+### Algorithm
+
+1. Define a helper `f(x) = a * x * x + b * x + c`, allocate `res` of length $n$, and initialize pointers `l = 0` and `r = n - 1`.
+2. Set the write pointer `idx = n - 1` if `a >= 0`, else `idx = 0`.
+3. While `l <= r`, compute `left = f(nums[l])` and `right = f(nums[r])`:
+    - If `a >= 0`: place the larger of `left` and `right` at `res[idx]`, advance `l` (if `left > right`) or decrement `r`, and decrement `idx`.
+    - Otherwise (`a < 0`): place the smaller of `left` and `right` at `res[idx]`, advance `l` (if `left < right`) or decrement `r`, and increment `idx`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -510,3 +543,19 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(n)$ for the output array.
+
+---
+
+## Common Pitfalls
+
+### Filling the Output Array from the Wrong End
+
+When $a > 0$, the extreme values at the array boundaries are the largest values, so `res` must be populated from `n - 1` down to `0`. When $a < 0$, the boundary values are the smallest, so `res` must be populated from `0` up to `n - 1`. Using the wrong fill direction or comparison produces a reversed or unsorted result.
+
+### Overcomplicating the Linear Case ($a = 0$)
+
+When $a = 0$, $f(x) = bx + c$ is monotonic (increasing, decreasing, or constant), meaning the largest remaining value is still guaranteed to be at one of the two ends. Handling `a == 0` inside the `a >= 0` branch works for positive, negative, and zero values of $b$ without any extra special cases.
+
+### Using `l < r` Instead of `l <= r`
+
+Stopping the loop when `l == r` skips the final remaining element closest to the parabola's vertex, leaving one entry in `res` unpopulated. Always continue while `l <= r` so every element is placed into `res`.

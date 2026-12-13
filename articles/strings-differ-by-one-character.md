@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **String Manipulation** - Comparing characters across equal-length strings and constructing masked patterns
+- **Hash Sets & Hash Maps** - Checking for duplicate patterns or grouping string indices by hash value in $O(1)$ average time
+- **Polynomial Rolling Hash** - Encoding strings as base-$26$ numbers modulo a prime so a single character's contribution can be subtracted in $O(1)$ time
+- **Modular Arithmetic** - Normalizing negative remainders and avoiding 32-bit integer overflow when computing hashes
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+Two strings of length $m$ differ by one character if and only if they disagree at exactly one index from $0$ to $m - 1$. The most direct approach is to inspect every unordered pair of strings in `dict` and count how many positions mismatch, stopping the inner scan early as soon as the mismatch count exceeds $1$.
+
+### Algorithm
+
+1. Let $n$ be the number of strings in `dict`. If $n < 2$, return `false`.
+2. Let $m$ be the length of each string.
+3. Loop over every pair of indices $(i, j)$ with $0 \le i < j < n$:
+   - Initialize `diff = 0` and compare `dict[i][k]` and `dict[j][k]` for each $k$ from $0$ to $m - 1$, breaking early if `diff > 1`.
+   - If `diff == 1` after the scan, return `true`.
+4. If no valid pair is found, return `false`.
 
 ::tabs-start
 
@@ -284,6 +308,20 @@ class Solution {
 
 ## 2. Hash Set
 
+### Intuition
+
+Two distinct strings differ only at index $j$ if and only if replacing index $j$ with a wildcard character `'*'` produces the exact same masked pattern. Because all strings in `dict` are guaranteed to be distinct, any two strings that generate the same wildcard pattern must differ at that masked index and match everywhere else. Storing every generated pattern in a hash set lets us detect a match immediately.
+
+### Algorithm
+
+1. Initialize an empty hash set `seen`.
+2. For each string `s` in `dict`:
+   - For each index `j` from `0` to `len(s) - 1`:
+     - Construct the wildcard pattern `s[:j] + "*" + s[j + 1:]`.
+     - If `pattern` is already in `seen`, return `true`.
+     - Insert `pattern` into `seen`.
+3. Return `false` if all patterns are unique.
+
 ::tabs-start
 
 ```python
@@ -494,6 +532,23 @@ class Solution {
 ---
 
 ## 3. Rolling Hash
+
+### Intuition
+
+Building explicit wildcard strings takes $O(m)$ time and space per position, leading to $O(n \cdot m^2)$ overall. Instead, we can encode each string as a base-$26$ polynomial hash modulo $10^9 + 7$: removing character $j$'s contribution is just subtracting $(s[j] - \text{'a'}) \cdot 26^{m - 1 - j} \pmod{\text{MOD}}$ in $O(1)$ time. Processing one masked position $j$ at a time keeps memory usage at $O(n)$, and whenever two strings share the same masked hash, we verify they truly match at every position other than $j$ to eliminate hash collisions.
+
+### Algorithm
+
+1. Let $n$ be the number of strings. If $n < 2$, return `false`. Let $m$ be the length of each string and `MOD = 10^9 + 7`.
+2. Precompute `hashes[i]` for every string `dict[i]` using `hashes[i] = (hashes[i] * 26 + ord(c) - ord('a')) % MOD`.
+3. Initialize `power = 1` (representing $26^{m - 1 - j} \bmod \text{MOD}$) and iterate `j` from `m - 1` down to `0`:
+   - Create an empty map `groups` mapping a masked hash value to a list of string indices.
+   - For each string index `i`:
+     - Compute the masked hash `h = ((hashes[i] - (dict[i][j] - 'a') * power) % MOD + MOD) % MOD`.
+     - For each previously stored index `k` in `groups[h]`, check with `onlyDiffAt(dict[k], dict[i], j)` whether all characters except index `j` match; if so, return `true`.
+     - Append `i` to `groups[h]`.
+   - Update `power = (power * 26) % MOD`.
+4. If no position produces a valid pair, return `false`.
 
 ::tabs-start
 
@@ -956,3 +1011,19 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the number of strings and $m$ is the length of each string.
+
+---
+
+## Common Pitfalls
+
+### Ignoring Hash Collisions in Rolling Hash
+
+Two completely different masked strings can map to the same remainder modulo $10^9 + 7$. Returning `true` as soon as two strings produce the same hash causes false positives on collision test cases. Always confirm a hash match by comparing the two strings directly at all positions other than $j$ (or use double hashing).
+
+### Negative Remainders and 32-Bit Integer Overflow
+
+Subtracting `(s[j] - 'a') * power` from `hashes[i]` can become negative, and `% MOD` yields negative remainders in C++, Java, C#, Go, Kotlin, Swift, Rust, and JavaScript, which breaks bucket matching unless normalized with `((val % MOD) + MOD) % MOD`. In addition, multiplying by `26` or `power` can overflow a 32-bit signed integer when `MOD` is $10^9 + 7$, so use 64-bit integer types.
+
+### Not Checking for Fewer Than Two Strings
+
+Reading `dict[0].length` without first checking `n < 2` causes an out-of-bounds error on an empty input array. Guarding with `if (n < 2) return false` safely handles both empty and single-element inputs.

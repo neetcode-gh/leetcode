@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Subarrays and Nested Loops** - Enumerating contiguous subarrays with two nested loops forms the baseline brute force solution
+- **Prefix Sums** - Expressing any subarray sum as the difference between two prefix sums enables constant-time range sum evaluation
+- **Hash Maps** - Recording the earliest index of each prefix sum allows $O(1)$ lookups to find the longest valid subarray in a single pass
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+A contiguous subarray is uniquely determined by its starting index `i` and ending index `j`. We can try every possible starting index and extend the subarray one element at a time while maintaining a running sum `cur`. Whenever `cur` equals `k`, we update our maximum length with `j - i + 1`.
+
+### Algorithm
+
+1. Initialize `res = 0` to track the maximum subarray length found so far.
+2. Iterate the starting index `i` from `0` to `n - 1`:
+   - Reset the running sum `cur = 0`.
+   - Iterate the ending index `j` from `i` to `n - 1`:
+     - Add `nums[j]` to `cur`.
+     - If `cur == k`, update `res = max(res, j - i + 1)`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -208,6 +232,19 @@ class Solution {
 ---
 
 ## 2. Prefix Sum
+
+### Intuition
+
+Instead of recomputing sums as we extend each subarray, we can precompute a `prefix` array where `prefix[i]` holds the sum of the first `i` elements of `nums`. Then the sum of the subarray from index `i` to `j - 1` is simply `prefix[j] - prefix[i]`, with length `j - i`. Checking all pairs `(i, j)` with `i < j` still takes quadratic time, but it sets up the prefix sum equation needed for the linear-time optimization.
+
+### Algorithm
+
+1. Build a `prefix` array of length `n + 1` with `prefix[0] = 0` and `prefix[i + 1] = prefix[i] + nums[i]` for `0 <= i < n`.
+2. Initialize `res = 0`.
+3. For each `i` from `0` to `n - 1`:
+   - For each `j` from `i + 1` to `n`:
+     - If `prefix[j] - prefix[i] == k`, update `res = max(res, j - i)`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -447,6 +484,19 @@ class Solution {
 
 ## 3. Prefix Sum + Hash Map
 
+### Intuition
+
+For a subarray ending at index `i` to have sum `k`, we need an earlier index `j` such that $\text{prefix}[i] - \text{prefix}[j] = k$, which rearranges to $\text{prefix}[j] = \text{prefix}[i] - k$. Using a hash map `first` that stores the earliest index where each prefix sum occurs, we can check in $O(1)$ time whether `prefix - k` has been seen before and compute the candidate length `i - first[prefix - k]`. Keeping only the first occurrence of each prefix sum guarantees that `j` is as small as possible, maximizing the subarray length `i - j`.
+
+### Algorithm
+
+1. Initialize a hash map `first` with `{0: -1}` to represent an empty prefix before index `0`, along with `prefix = 0` and `res = 0`.
+2. Iterate through `nums` with index `i` and value `num`:
+   - Update `prefix += num`.
+   - If `prefix - k` exists in `first`, update `res = max(res, i - first[prefix - k])`.
+   - If `prefix` is not yet in `first`, record `first[prefix] = i`.
+3. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -666,3 +716,19 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the array $nums$.
+
+---
+
+## Common Pitfalls
+
+### Overwriting the Earliest Prefix Sum Index
+
+Updating `first[prefix] = i` unconditionally replaces an earlier index with a later one, shortening any future subarray that uses that prefix sum. Because we want the longest subarray, only store `prefix` in the map the first time it appears.
+
+### Forgetting the Base Case `{0: -1}`
+
+Without seeding the hash map with `{0: -1}`, any valid subarray starting at index `0` (where `prefix == k` and thus `prefix - k == 0`) will be missed unless you add a separate check. Initializing `0` at index `-1` handles prefix subarrays seamlessly since `i - (-1) = i + 1`.
+
+### Applying Sliding Window or Using 32-Bit Sums
+
+Because `nums` can contain negative numbers and zeros, expanding or shrinking a window does not change its sum monotonically, so a sliding window approach fails. Additionally, with up to $2 \times 10^5$ elements and values up to $10^4$, the running sum and `prefix - k` can exceed 32-bit signed integer limits in languages like Java, C++, and Rust, so use a 64-bit integer type for prefix sums.

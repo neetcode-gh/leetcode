@@ -1,4 +1,24 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Sorting** - Normalizing two arrays into canonical order to compare their elements
+- **Hash Maps / Frequency Counting** - Counting element occurrences to verify whether two arrays are permutations of each other
+- **Fixed-Size Counting Arrays** - Using an array indexed by value when element bounds are small
+
+---
+
 ## 1. Sorting
+
+### Intuition
+
+Reversing a subarray of length $2$ swaps two adjacent elements, and repeated adjacent swaps can rearrange `arr` into any permutation of its elements (just like bubble sort). At the same time, reversals never change which values are present or how often they appear. Therefore, `arr` can be transformed into `target` if and only if both arrays contain the exact same multiset of elements, which holds if and only if their sorted forms are identical.
+
+### Algorithm
+
+1. Sort `target` in ascending order.
+2. Sort `arr` in ascending order.
+3. Compare both sorted arrays element by element and return `true` if every position matches, or `false` otherwise.
 
 ::tabs-start
 
@@ -137,6 +157,18 @@ class Solution {
 ---
 
 ## 2. Hash Map
+
+### Intuition
+
+Checking whether `arr` is a permutation of `target` does not require sorting. We can count how many times each value appears in `target` using a hash map, and then decrement those counts while scanning `arr`. Since both arrays have the same length, encountering any element in `arr` whose remaining count is `0` immediately proves the frequencies differ.
+
+### Algorithm
+
+1. Create a hash map `count` and increment `count[num]` for each `num` in `target`.
+2. Iterate through each `num` in `arr`:
+    - If `count[num]` is missing or `0`, return `false`.
+    - Decrement `count[num]` by `1`.
+3. If all elements of `arr` are matched, return `true`.
 
 ::tabs-start
 
@@ -350,6 +382,19 @@ class Solution {
 
 ## 3. Array
 
+### Intuition
+
+The problem constraints guarantee that every element in `target` and `arr` lies in $[1, 1000]$. Instead of using a hash map, we can store element frequencies in a fixed-size array of length $1001$, eliminating hashing overhead while keeping the same linear-time verification logic.
+
+### Algorithm
+
+1. Initialize an integer array `count` of size `1001` filled with zeros.
+2. For each `num` in `target`, increment `count[num]`.
+3. For each `num` in `arr`:
+    - If `count[num] == 0`, return `false`.
+    - Decrement `count[num]` by `1`.
+4. Return `true`.
+
 ::tabs-start
 
 ```python
@@ -554,3 +599,19 @@ class Solution {
 - Space complexity: $O(m)$
 
 > Where $n$ is the length of the arrays and $m$ is the maximum value in the arrays ($m = 1000$).
+
+---
+
+## Common Pitfalls
+
+### Simulating Subarray Reversals Directly
+
+Trying to search for a sequence of subarray reversals or greedily flip prefixes adds unnecessary complexity. Because reversing length-2 subarrays is equivalent to swapping adjacent elements, any permutation of `arr` is reachable, so only element frequencies matter.
+
+### Comparing Sets Instead of Frequencies
+
+Converting both arrays to sets ignores duplicate counts and fails on inputs like `target = [1, 1, 2]` and `arr = [1, 2, 2]`, which share the same unique elements but have different frequencies.
+
+### Off-by-One Size on the Counting Array
+
+Because element values can reach $1000$ ($1 \le \text{target}[i], \text{arr}[i] \le 1000$), allocating `count` with size `1000` causes an out-of-bounds access for the value `1000`. Allocate size `1001` so index `1000` is valid.

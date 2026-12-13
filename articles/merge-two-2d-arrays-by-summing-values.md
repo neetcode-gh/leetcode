@@ -1,4 +1,25 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Hash Maps** - Aggregating values by ID in a dictionary provides a general baseline regardless of input ordering
+- **Counting Arrays (Direct Addressing)** - Because IDs are bounded between $1$ and $1000$, a fixed-size array can both sum and order entries without sorting
+- **Two Pointers (Merge Step)** - Merging two already-sorted lists in a single linear pass achieves $O(n + m)$ time with $O(1)$ extra space
+
+---
+
 ## 1. Hash Map
+
+### Intuition
+
+We can treat each `[id, val]` pair as a key-value contribution and accumulate the total value for every ID in a hash map. After scanning both `nums1` and `nums2`, each distinct ID maps to its combined sum. Sorting the collected IDs and emitting `[id, total[id]]` in ascending order produces the final merged array.
+
+### Algorithm
+
+1. Initialize an empty hash map `total`.
+2. Iterate through every `[id, val]` in `nums1` and then `nums2`, adding `val` to `total[id]`.
+3. Extract all keys from `total` and sort them in ascending order.
+4. Build the result list by appending `[id, total[id]]` for each sorted `id`, and return it.
 
 ::tabs-start
 
@@ -237,6 +258,19 @@ class Solution {
 
 ## 2. Array
 
+### Intuition
+
+The problem constraints guarantee that every `id` is an integer between `1` and `1000` and every `value` is positive. Instead of a hash map plus sorting, we can use a fixed-size array `total` of length `1001` indexed directly by `id`. Iterating `id` from `1` to `1000` naturally visits present IDs in strictly increasing order whenever `total[id] > 0`.
+
+### Algorithm
+
+1. Initialize an integer array `total` of size `1001` filled with `0`.
+2. For each `[id, val]` in `nums1`, add `val` to `total[id]`; do the same for `nums2`.
+3. Initialize an empty result list `res`.
+4. Loop `id` from `1` to `1000`:
+   - If `total[id] > 0`, append `[id, total[id]]` to `res`.
+5. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -471,6 +505,20 @@ class Solution {
 ---
 
 ## 3. Two Pointers
+
+### Intuition
+
+Both `nums1` and `nums2` are already sorted by unique IDs in strictly increasing order, just like the two halves in merge sort. Using one pointer for each array, we repeatedly compare the current IDs: if they match, we append the ID with the sum of both values and advance both pointers; otherwise we append the row with the smaller ID and advance only its pointer. Once either array is exhausted, we append any remaining rows from the other array.
+
+### Algorithm
+
+1. Initialize an empty result list `res` and two pointers `i = 0`, `j = 0`.
+2. While `i < len(nums1)` and `j < len(nums2)`:
+   - If `nums1[i][0] == nums2[j][0]`, append `[nums1[i][0], nums1[i][1] + nums2[j][1]]` to `res` and increment both `i` and `j`.
+   - Else if `nums1[i][0] < nums2[j][0]`, append `nums1[i]` to `res` and increment `i`.
+   - Else append `nums2[j]` to `res` and increment `j`.
+3. Append any remaining rows from `nums1` starting at `i`, then any remaining rows from `nums2` starting at `j`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -786,3 +834,19 @@ class Solution {
     - $O(n + m)$ space for the output array.
 
 > Where $n$ is the length of the array $nums1$ and $m$ is the length of the array $nums2$.
+
+---
+
+## Common Pitfalls
+
+### Forgetting to Drain Remaining Elements in Two Pointers
+
+The main merge loop stops as soon as either `i` or `j` reaches the end of its array. If you omit the two cleanup loops afterward, any leftover rows in the longer (or higher-ID) array are dropped from the result.
+
+### Advancing Only One Pointer on Equal IDs
+
+When `nums1[i][0] == nums2[j][0]`, you must increment both `i` and `j` after emitting the summed row. Advancing only one pointer causes the same ID to be visited again and appended a second time.
+
+### Off-by-One Array Size or Unsorted Hash Map Keys
+
+In the array approach, IDs can be as large as `1000`, so allocating size `1000` instead of `1001` causes an out-of-bounds error. In the hash map approach, unordered maps (such as `HashMap`, `unordered_map`, or Go maps) do not guarantee sorted iteration order, so skipping the key sort can return rows out of ascending ID order.

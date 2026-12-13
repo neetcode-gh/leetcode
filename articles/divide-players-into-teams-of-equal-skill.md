@@ -1,4 +1,26 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Sorting & Two Pointers** - Ordering values so opposite ends can be paired greedily to balance pair sums
+- **Hash Maps & Frequency Counting** - Tracking remaining occurrences of each skill to match complements in $O(1)$ time
+- **64-Bit Integer Arithmetic** - Preventing overflow when accumulating products across up to $5 \times 10^4$ teams
+
+---
+
 ## 1. Sorting
+
+### Intuition
+
+For every team of two players to share the same skill sum, the weakest player must pair with the strongest player; otherwise, the strongest player would pair with someone stronger than the weakest player, making their team's sum strictly larger than any sum the weakest player can form. By repeating this argument on the remaining players, sorting `skill` and pairing opposite ends (`skill[i]` with `skill[n - 1 - i]`) is the only viable pairing.
+
+### Algorithm
+
+1. Sort `skill` in ascending order and let `target = skill[0] + skill[n - 1]`.
+2. Initialize `res = 0` and iterate `i` from `0` to `n / 2 - 1` with `j = n - 1 - i`:
+    - If `skill[i] + skill[j] != target`, return `-1`.
+    - Add `skill[i] * skill[j]` to `res`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -208,6 +230,21 @@ class Solution {
 ---
 
 ## 2. Hash Map
+
+### Intuition
+
+Since all `teams = n / 2` teams must have the same total skill, the sum of all skills `total` must be divisible by `teams`, and every team must sum to `target = total / teams`. That uniquely determines each player `x`'s required partner as `y = target - x`. Using a frequency hash map, we can match every unpaired player with its complement in $O(n)$ time without sorting.
+
+### Algorithm
+
+1. Compute `teams = n / 2` and `total = sum(skill)`. If `total % teams != 0`, return `-1`; otherwise set `target = total / teams`.
+2. Build a hash map `count` recording the frequency of each value in `skill`.
+3. Initialize `res = 0` and iterate over each `x` in `skill`:
+    - If `count[x] == 0`, skip `x` (it has already been paired).
+    - Decrement `count[x]` and compute `y = target - x`.
+    - If `y` has no remaining occurrences (`count.get(y, 0) == 0`), return `-1`.
+    - Decrement `count[y]` and add `x * y` to `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -566,6 +603,21 @@ class Solution {
 
 ## 3. Frequency Count
 
+### Intuition
+
+This follows the exact same complement-matching logic as the hash map approach, but takes advantage of the problem constraint $1 \le \text{skill}[i] \le 1000$. Replacing the hash map with a fixed-size array `count` of length `1001` avoids hashing overhead and reduces auxiliary space to $O(1)$.
+
+### Algorithm
+
+1. Compute `teams = n / 2` and `total = sum(skill)`. If `total % teams != 0`, return `-1`; otherwise set `target = total / teams`.
+2. Allocate an integer array `count` of size `1001` and count the frequency of each skill `x`.
+3. Initialize `res = 0` and iterate over each `x` in `skill`:
+    - If `count[x] == 0`, skip `x`.
+    - Decrement `count[x]` and compute `y = target - x`.
+    - If `y < 1`, `y > 1000`, or `count[y] == 0`, return `-1`.
+    - Decrement `count[y]` and add `x * y` to `res`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -915,3 +967,19 @@ class Solution {
 - Space complexity: $O(1)$, since the count array has a fixed size of $1001$.
 
 > Where $n$ is the length of the array $skill$.
+
+---
+
+## Common Pitfalls
+
+### 32-Bit Integer Overflow on Total Chemistry
+
+With up to $10^5$ players ($5 \times 10^4$ teams) and skills up to $1000$, the total chemistry can reach $5 \times 10^4 \times 10^6 = 5 \times 10^{10}$, which overflows a 32-bit signed integer. Store the result in a 64-bit integer (`long`, `long long`, `int64`) and cast before multiplying `x * y`.
+
+### Allowing a Player to Pair With Themselves
+
+When `target` is even and `x == target / 2`, a player needs a *second* player with skill `x`. Always decrement `count[x]` before checking `count[y] == 0` so an odd frequency of `target / 2` is properly rejected instead of pairing a player with themselves.
+
+### Out-of-Bounds Array Access on `target - x`
+
+In the fixed-size frequency array approach, if no valid division exists, `y = target - x` can fall outside `[1, 1000]` (for example, `skill = [1, 1, 1, 9]` gives `target = 6` and `y = -3` for `x = 9`). Always check `1 <= y <= 1000` before indexing `count[y]`.

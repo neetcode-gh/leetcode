@@ -1,4 +1,27 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **2D Arrays (Matrices)** - Traversing rows and columns by index in an $m \times n$ grid
+- **Tracking Minima and Maxima** - Computing and caching minimum and maximum values across rows and columns
+- **Minimax Reasoning** - Understanding why a matrix with distinct values can contain at most one lucky number
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+By definition, a cell `matrix[i][j]` is a lucky number if it is less than or equal to every element in row `i` and greater than or equal to every element in column `j`. The most direct approach tests each cell independently by scanning its entire row and its entire column to check both conditions.
+
+### Algorithm
+
+1. Let `m` and `n` be the number of rows and columns in `matrix`, and initialize an empty result list `res`.
+2. For each cell `(i, j)` with value `val = matrix[i][j]`:
+    - Scan all columns `k` in row `i` to verify `matrix[i][k] >= val`.
+    - Scan all rows `k` in column `j` to verify `matrix[k][j] <= val`.
+    - If both conditions hold, append `val` to `res`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -302,6 +325,17 @@ class Solution {
 
 ## 2. Simulation
 
+### Intuition
+
+The brute force approach repeatedly scans the same rows and columns for every cell. Instead, we can precompute the minimum value of each row in an array `rowMin` and the maximum value of each column in an array `colMax` in a single pass. A second pass over the matrix then checks in $O(1)$ time whether `matrix[i][j]` equals both `rowMin[i]` and `colMax[j]`.
+
+### Algorithm
+
+1. Initialize `rowMin` of size `m` (with infinity or each row's first value) and `colMax` of size `n` (with `0`).
+2. Iterate through every cell `(i, j)` in `matrix`, updating `rowMin[i] = min(rowMin[i], matrix[i][j])` and `colMax[j] = max(colMax[j], matrix[i][j])`.
+3. Initialize an empty result list `res` and traverse the matrix again: if `matrix[i][j] == rowMin[i]` and `matrix[i][j] == colMax[j]`, append `matrix[i][j]` to `res`.
+4. Return `res`.
+
 ::tabs-start
 
 ```python
@@ -578,6 +612,17 @@ class Solution {
 ---
 
 ## 3. Greedy
+
+### Intuition
+
+Because all values in `matrix` are distinct, there can be at most one lucky number. If two cells $(r_1, c_1)$ and $(r_2, c_2)$ with values $x$ and $y$ were both lucky, then $x < \text{matrix}[r_1][c_2] < y$ and symmetrically $y < \text{matrix}[r_2][c_1] < x$, which is a contradiction. Furthermore, any lucky number must be greater than or equal to every row minimum (so it equals `maxRowMin`, the maximum of all row minima) and less than or equal to every column maximum (so it equals `minColMax`, the minimum of all column maxima). Therefore, a lucky number exists if and only if `maxRowMin == minColMax`.
+
+### Algorithm
+
+1. Initialize `maxRowMin = 0`. For each row `i`, compute its minimum value `rowMin` and update `maxRowMin = max(maxRowMin, rowMin)`.
+2. Initialize `minColMax` to infinity (or the first column's maximum). For each column `j`, compute its maximum value `colMax` and update `minColMax = min(minColMax, colMax)`.
+3. Initialize an empty list `res`. If `maxRowMin == minColMax`, append `maxRowMin` to `res`.
+4. Return `res`.
 
 ::tabs-start
 
@@ -902,3 +947,19 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $m$ is the number of rows and $n$ is the number of columns of the matrix.
+
+---
+
+## Common Pitfalls
+
+### Mixing Up Row and Column Dimensions
+
+The matrix is not guaranteed to be square, so the number of rows $m$ and columns $n$ can differ. Swapping `m` and `n` when sizing `rowMin` / `colMax` or iterating along a column causes index-out-of-bounds errors on rectangular inputs.
+
+### Initializing Row Minima to Zero
+
+All matrix entries are positive ($1 \le \text{matrix}[i][j] \le 10^5$), so initializing `rowMin` to `0` makes `min(rowMin, matrix[i][j])` stay `0` permanently. Always initialize minima to infinity (or the first element of the row) and maxima to `0` (or the first element of the column).
+
+### Assuming a Lucky Number Always Exists
+
+While a matrix with distinct elements has at most one lucky number, it can also have none (for example, `[[1, 4], [3, 2]]`). In the greedy approach, only include `maxRowMin` in the output when `maxRowMin == minColMax`.

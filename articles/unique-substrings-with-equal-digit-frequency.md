@@ -1,4 +1,28 @@
+## Prerequisites
+
+Before attempting this problem, you should be comfortable with:
+
+- **Frequency Counting** - Tracking occurrences of digits `0`–`9` in a fixed-size array of length 10
+- **Hash Sets** - Deduplicating valid substrings so each distinct substring value is counted once
+- **Rolling Hash (Polynomial Hashing)** - Computing a substring's hash incrementally in $O(1)$ time per character instead of slicing strings
+- **Trie (Prefix Tree)** - Storing and deduplicating substrings character by character without hash collisions
+
+---
+
 ## 1. Brute Force
+
+### Intuition
+
+We can inspect every possible substring `s[i..j]` and directly check whether all digits present in it share the same frequency. A frequency array of length $10$ records the counts of digits `0`–`9`; the substring is valid if every non-zero count equals the maximum frequency. Inserting each valid substring into a hash set automatically deduplicates repeated occurrences.
+
+### Algorithm
+
+1. Initialize an empty hash set `seen` to store distinct valid substrings.
+2. Iterate over every start index `i` from `0` to `n - 1` and every end index `j` from `i` to `n - 1`:
+    - Allocate a frequency array `count` of size $10$ filled with zeros and tally every digit in `s[i..j]`.
+    - Find `maxFreq`, the maximum value in `count`.
+    - If every entry in `count` is either `0` or `maxFreq`, add `s[i..j]` to `seen`.
+3. Return the size of `seen`.
 
 ::tabs-start
 
@@ -283,6 +307,21 @@ class Solution {
 
 ## 2. Hash Set
 
+### Intuition
+
+For a fixed starting index `i`, we do not need to recount the entire substring from scratch each time `j` advances—we can update `count[d]` incrementally. Moreover, we do not need to scan the $10$-element array to check equal frequencies: if there are `unique` distinct digits and the highest count is `maxFreq`, then every present digit occurs `maxFreq` times if and only if `unique * maxFreq == j - i + 1` (the substring length).
+
+### Algorithm
+
+1. Initialize an empty hash set `seen`.
+2. For each starting index `i` from `0` to `n - 1`:
+    - Initialize `count` of size $10$ to zeros, `unique = 0`, and `maxFreq = 0`.
+    - For each ending index `j` from `i` to `n - 1`:
+        - Parse digit `d = s[j] - '0'`. If `count[d] == 0`, increment `unique`.
+        - Increment `count[d]` and update `maxFreq = max(maxFreq, count[d])`.
+        - If `unique * maxFreq == j - i + 1`, insert the substring `s[i..j]` into `seen`.
+3. Return the size of `seen`.
+
 ::tabs-start
 
 ```python
@@ -552,6 +591,21 @@ class Solution {
 ---
 
 ## 3. Rolling Hash
+
+### Intuition
+
+Slicing and hashing the full substring `s[i..j]` still costs $O(j - i + 1)$ time and space per valid substring, leaving the overall complexity at $O(n^3)$. Instead, we can maintain a polynomial rolling hash `h` as `j` extends rightward, updating `h = (h * 11 + d + 1) % MOD` in $O(1)$ time. Adding `1` to each digit ensures substrings with leading zeros (like `"0"` vs `"00"`) produce distinct hashes, and a large prime modulus `MOD` makes collisions negligible.
+
+### Algorithm
+
+1. Choose a large prime modulus `MOD = 100000000000031` and initialize an empty set `seen` of hashes.
+2. For each starting index `i` from `0` to `n - 1`:
+    - Reset `count` of size $10$, `unique = 0`, `maxFreq = 0`, and `h = 0`.
+    - For each ending index `j` from `i` to `n - 1`:
+        - Let `d = s[j] - '0'` and update `h = (h * 11 + d + 1) % MOD`.
+        - Update `unique`, `count[d]`, and `maxFreq`.
+        - If `unique * maxFreq == j - i + 1`, insert `h` into `seen`.
+3. Return the size of `seen`.
 
 ::tabs-start
 
@@ -852,6 +906,21 @@ class Solution {
 ---
 
 ## 4. Trie
+
+### Intuition
+
+To achieve deterministic $O(n^2)$ time without any risk of hash collisions, we can insert substrings starting at `i` into a trie as `j` advances one digit at a time. Each node in the trie uniquely represents a substring, so creating a missing child node for digit `d` guarantees that `s[i..j]` has never been seen before. Whenever a brand-new node is created and the equal-frequency condition holds, we increment our answer.
+
+### Algorithm
+
+1. Define a `TrieNode` with an array of $10$ child pointers (one per digit `0`–`9`), and initialize `root` and `res = 0`.
+2. For each starting index `i` from `0` to `n - 1`:
+    - Set `cur = root`, reset `count` of size $10$, `unique = 0`, and `maxFreq = 0`.
+    - For each ending index `j` from `i` to `n - 1`:
+        - Parse digit `d = s[j] - '0'` and update `unique`, `count[d]`, and `maxFreq`.
+        - If `cur.children[d]` does not exist, create a new `TrieNode` there, and if `unique * maxFreq == j - i + 1`, increment `res`.
+        - Move `cur` to `cur.children[d]`.
+3. Return `res`.
 
 ::tabs-start
 
@@ -1230,3 +1299,19 @@ class Solution {
 
 - Time complexity: $O(n ^ 2)$
 - Space complexity: $O(n ^ 2)$
+
+---
+
+## Common Pitfalls
+
+### Mapping Digit `'0'` to `0` in Rolling Hash
+
+Computing `h = (h * 11 + d) % MOD` without adding `1` gives `h = 0` for `"0"`, `"00"`, `"000"`, and so on, causing leading-zero substrings to collide. Shifting digits to `d + 1` (values `1`–`10`) with base `11` keeps every distinct substring hash unique.
+
+### Using Too Small a Hash Modulus
+
+With up to $n(n + 1)/2 \approx 5 \times 10^5$ substrings for $n = 1000$, a $32$-bit modulus like $10^9 + 7$ carries a high birthday-paradox collision risk. Use a large $64$-bit prime modulus (such as $10^{14} + 31$), double hashing, or the collision-free Trie approach.
+
+### Forgetting to Deduplicate Substrings
+
+Counting every `(i, j)` pair that satisfies the equal-frequency check double-counts identical substrings appearing at multiple indices (such as `"1"` in `"101"`). Always deduplicate with a set, rolling-hash set, or trie node creation check.
