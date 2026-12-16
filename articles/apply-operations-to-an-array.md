@@ -1,3 +1,13 @@
+## Prerequisites
+
+In-place updates and a write pointer.
+
+## Worked Example
+
+On `[2, 2, 2, 2]`, the first pair becomes `[4, 0]`. The next comparison sees 0 and 2. The last pair becomes `[4, 0]`, so compaction gives `[4, 4, 0, 0]`.
+
+---
+
 ## 1. Simulation (Extra Space)
 
 ::tabs-start
@@ -837,6 +847,15 @@ class Solution {
 
 ## 4. Two Pointers (One Pass)
 
+### Intuition
+
+Once the operation at index `i` finishes, later operations cannot change that position. We can move its nonzero result into the next free slot immediately.
+
+### Algorithm
+
+1. Scan left to right. If the current nonzero value equals its right neighbor, double it and zero the neighbor.
+2. Swap each surviving nonzero value into the next write position and advance that position. The write pointer never moves ahead of the scan.
+
 ::tabs-start
 
 ```python
@@ -1085,3 +1104,9 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+The two resulting fours never get compared again. Repeatedly merging until nothing changes would produce the wrong result.

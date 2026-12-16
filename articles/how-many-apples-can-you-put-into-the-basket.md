@@ -1,3 +1,13 @@
+## Prerequisites
+
+Sorting and greedy choices.
+
+## Worked Example
+
+For weights `[1000, 1000, 1000, 1000, 1000, 100, 100]`, the two light apples plus four heavy ones weigh 4200. The next apple would bring the weight to 5200, so the answer is 6.
+
+---
+
 ## 1. Dynamic Programming
 
 ::tabs-start
@@ -248,6 +258,15 @@ class Solution {
 ---
 
 ## 2. Sorting
+
+### Intuition
+
+Among all ways to pick a fixed number of apples, the lightest ones have the smallest possible total. If they exceed the capacity, no selection of that size fits.
+
+### Algorithm
+
+1. Sort the weights in increasing order and start with an empty basket.
+2. Take each apple while the new total stays at or below 5000. Stop at the first one that would overflow and return the count.
 
 ::tabs-start
 
@@ -910,3 +929,9 @@ class Solution {
 - Space complexity: $O(m)$
 
 > Where $n$ is the number of apples and $m$ is the maximum weight of an apple ($m = 1000$).
+
+---
+
+## Common Pitfalls
+
+An exact total of 5000 is allowed. Taking apples in their original order can fill the basket with fewer apples.

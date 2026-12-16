@@ -1,3 +1,13 @@
+## Prerequisites
+
+Comparing shifted sequences.
+
+## Worked Example
+
+Compare `[1, 3, 4, 9]` with `[1, 2, 3, 4]`. After the shared 1, the first sensor's `[3, 4]` matches the second sensor one step ahead. The reverse alignment fails, so sensor 1 is faulty.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -335,6 +345,15 @@ class Solution {
 ---
 
 ## 2. Two Pointers
+
+### Intuition
+
+A dropped reading shifts the remaining real readings one place to the left. We can test both directions of that shift after the first mismatch.
+
+### Algorithm
+
+1. Skip the equal prefix. Compare each remaining reading before the last with the other sensor's next reading, tracking the two possible alignments separately.
+2. If exactly one alignment survives, report the sensor whose readings shifted left. Otherwise return `-1`.
 
 ::tabs-start
 
@@ -858,3 +877,9 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $n$ is the length of the arrays $sensor1$ and $sensor2$.
+
+---
+
+## Common Pitfalls
+
+A mismatch at the final position gives no later readings to compare. Avoid treating that mismatch alone as evidence against one sensor.

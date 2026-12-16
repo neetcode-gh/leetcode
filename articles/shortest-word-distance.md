@@ -1,3 +1,13 @@
+## Prerequisites
+
+Array indices and a running minimum.
+
+## Worked Example
+
+In `["cat", "cat", "tree", "dog"]`, the closest cat and dog are at indices 1 and 3. The distance is 2.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -757,6 +767,15 @@ class Solution {
 
 ## 4. Iteration - II
 
+### Intuition
+
+Ignore all words except the two targets. A closest pair must be adjacent in this filtered sequence. An intervening target would give a closer pair with one of the endpoints.
+
+### Algorithm
+
+1. Remember the original index of the most recent target word.
+2. On the next target, update the best distance if the word changed. Always replace the saved index, even after a repeat.
+
 ::tabs-start
 
 ```python
@@ -955,3 +974,9 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $n$ is the number of words in $wordsDict$ and $m$ is the maximum length of a word.
+
+---
+
+## Common Pitfalls
+
+The distance counts index steps in the original array. Removing irrelevant words physically would change those distances.

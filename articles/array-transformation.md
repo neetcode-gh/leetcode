@@ -1,4 +1,23 @@
+## Prerequisites
+
+Array copies and simultaneous updates.
+
+## Worked Example
+
+Start with `[1, 4, 3, 5]`. The peak 4 falls to 3 while the valley 3 rises to 4. That gives `[1, 3, 4, 5]`, which is stable.
+
+---
+
 ## 1. Simulation (Extra Space)
+
+### Intuition
+
+Every decision for one day depends on the same previous state. A copy keeps changing one position from affecting how we classify its neighbor.
+
+### Algorithm
+
+1. Copy the array at the start of each day. Compare every interior value with both neighbors in that copy.
+2. Increment strict valleys and decrement strict peaks in the result. Stop after a full day with no changes.
 
 ::tabs-start
 
@@ -1083,3 +1102,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the array $arr$ and $m$ is the maximum value in $arr$.
+
+---
+
+## Common Pitfalls
+
+Reading the updated left neighbor in this example would make the valley look flat. The two endpoints never move.

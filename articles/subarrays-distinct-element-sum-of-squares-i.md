@@ -1,3 +1,13 @@
+## Prerequisites
+
+Subarray boundaries and sets.
+
+## Worked Example
+
+For `[1, 2, 1]`, the three singletons contribute 3. Both length-two subarrays contribute 4 each. The full array contains two distinct values and contributes 4, for a total of 15.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -190,6 +200,15 @@ class Solution {
 ---
 
 ## 2. Hash Set
+
+### Intuition
+
+Fixing the left boundary lets us reuse the distinct values from the previous, shorter subarray. A repeated number leaves the set size unchanged.
+
+### Algorithm
+
+1. Start a fresh set for each left endpoint.
+2. Extend the right endpoint one element at a time. Insert the new value and add the square of the current set size to the total.
 
 ::tabs-start
 
@@ -1467,3 +1486,9 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the array $nums$.
+
+---
+
+## Common Pitfalls
+
+A repeated value still produces another subarray. Add its contribution even when the number of distinct elements stays the same.

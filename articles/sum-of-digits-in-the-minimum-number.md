@@ -1,3 +1,13 @@
+## Prerequisites
+
+Integer division and remainders.
+
+## Worked Example
+
+For `[23, 14, 90]`, the minimum is 14. Its digits sum to 5, so the answer is `0` even though 14 itself is even.
+
+---
+
 ## 1. Convert to String
 
 ::tabs-start
@@ -157,6 +167,15 @@ class Solution {
 ---
 
 ## 2. Math
+
+### Intuition
+
+Only the digits of the smallest number affect the answer. Dividing by ten lets us peel them off one at a time.
+
+### Algorithm
+
+1. Find the minimum. Add its remainder modulo ten to a running total, then remove that digit using integer division by ten.
+2. Repeat until no digits remain. Return `1` for an even total and `0` for an odd total.
 
 ::tabs-start
 
@@ -321,3 +340,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the array $nums$ and $m$ is the minimum value in $nums$.
+
+---
+
+## Common Pitfalls
+
+Taking the parity of the minimum directly misses the contribution of every digit except the last one.

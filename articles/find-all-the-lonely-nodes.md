@@ -1,4 +1,23 @@
+## Prerequisites
+
+Binary tree traversal and child pointers.
+
+## Worked Example
+
+Suppose 1 has children 2 and 3, and 2 has only a right child 4. Node 4 is lonely because it has no sibling. Nodes 2 and 3 have each other, so the result is `[4]`.
+
+---
+
 ## 1. Depth First Search
+
+### Intuition
+
+A parent has all the information needed to tell whether one of its children is lonely. This also avoids a special case for the root.
+
+### Algorithm
+
+1. At each nonempty node, check whether exactly one of its two child pointers exists. If so, record that child's value.
+2. Visit both subtrees, including the subtree of any child you just recorded. Stop at missing nodes.
 
 ::tabs-start
 
@@ -1179,3 +1198,9 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the number of nodes in the tree.
+
+---
+
+## Common Pitfalls
+
+A node can be lonely and still have children of its own. Counting leaves would answer a different question.

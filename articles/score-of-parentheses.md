@@ -1,3 +1,13 @@
+## Prerequisites
+
+Nesting depth and powers of two.
+
+## Worked Example
+
+In `"(()())"` each of the two inner `()` pairs is wrapped once. Each contributes 2, giving a total of 4.
+
+---
+
 ## 1. Recursion
 
 ::tabs-start
@@ -498,6 +508,15 @@ class Solution {
 
 ## 3. Iteration
 
+### Intuition
+
+Concatenation adds scores. Each outer pair doubles the entire score inside it, so we can count only the immediate `()` pairs and weight them by their surroundings.
+
+### Algorithm
+
+1. Increase depth on an opening parenthesis and decrease it on a closing one.
+2. When a closing parenthesis immediately follows an opening one, add `2^depth` using the depth after the decrease.
+
 ::tabs-start
 
 ```python
@@ -704,3 +723,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the string $s$.
+
+---
+
+## Common Pitfalls
+
+Counting before decreasing the depth doubles every contribution. The simplest check is `"()"`, whose score must be 1.

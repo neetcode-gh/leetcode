@@ -1,3 +1,13 @@
+## Prerequisites
+
+Two pointers and order preservation.
+
+## Worked Example
+
+Changing `"_L_R"` to `"L__R"` is possible because the L can slide left. Reversing this transformation would require the L to move right.
+
+---
+
 ## 1. Brute Force (BFS)
 
 ::tabs-start
@@ -1023,6 +1033,15 @@ class Solution {
 
 ## 4. Two Pointers
 
+### Intuition
+
+Pieces can slide into blanks but cannot pass one another. Match nonblank pieces in order, then check whether each matched piece can travel in the required direction.
+
+### Algorithm
+
+1. Skip blanks independently in both strings. Compare the next two piece types.
+2. Reject an L that must move right or an R that must move left. Continue until both strings have no pieces left, rejecting any unmatched piece.
+
 ::tabs-start
 
 ```python
@@ -1340,3 +1359,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the strings $start$ and $target$.
+
+---
+
+## Common Pitfalls
+
+Matching the sequence of letters alone misses illegal directions. Comparing just the counts also misses pieces that would have to cross.

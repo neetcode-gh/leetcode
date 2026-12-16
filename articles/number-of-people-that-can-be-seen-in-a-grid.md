@@ -1,3 +1,13 @@
+## Prerequisites
+
+Monotonic stacks and grid traversal.
+
+## Worked Example
+
+In one row `[5, 2, 3, 6]`, the first person sees all three others. The 2 is next door, the 3 rises above the 2, and the 6 rises above both. The row's counts are `[3, 1, 1, 0]`.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -1805,6 +1815,15 @@ class Solution {
 
 ## 5. Stack (One Pass)
 
+### Intuition
+
+Scanning backward keeps only people who could be visible from farther away. A closer tall person hides shorter people behind them, but is still visible to the current observer.
+
+### Algorithm
+
+1. Scan from the bottom right. For each direction, pop and count shorter heights, then count the first remaining height if there is one.
+2. Remove a remaining equal height before pushing the current one. Keep a separate stack per column and a fresh stack per row. Add the two counts.
+
 ::tabs-start
 
 ```python
@@ -2195,3 +2214,9 @@ class Solution {
 - Space complexity: $O(m * n)$ extra space for the column stacks.
 
 > Where $m$ is the number of rows and $n$ is the number of columns in the grid.
+
+---
+
+## Common Pitfalls
+
+Two equally tall people in line can block one another. Leaving both as candidates can make a taller observer count the farther one through the nearer one.

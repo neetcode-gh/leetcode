@@ -1,3 +1,13 @@
+## Prerequisites
+
+Fixed-length windows and running sums.
+
+## Worked Example
+
+For `[2, 1, 4, 5]` and `k = 2`, the sums are 3, 5 and 9. With bounds 3 and 7, those windows contribute 0, 0 and 1.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -488,6 +498,15 @@ class Solution {
 
 ## 3. Sliding Window
 
+### Intuition
+
+Successive windows share all but one day. Add the incoming calories and subtract the day that just left to update the total.
+
+### Algorithm
+
+1. Maintain a sum for the last at most `k` days. Begin scoring only once a full window exists.
+2. Subtract a point below the lower bound or add a point above the upper bound. Include every overlapping window.
+
 ::tabs-start
 
 ```python
@@ -735,3 +754,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the array $calories$.
+
+---
+
+## Common Pitfalls
+
+Both bounds are neutral. Using an inclusive comparison would incorrectly penalize the first window here.

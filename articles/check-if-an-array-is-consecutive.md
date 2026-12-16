@@ -1,3 +1,13 @@
+## Prerequisites
+
+Sets and integer ranges.
+
+## Worked Example
+
+The values in `[6, 4, 5]` occupy the three slots from 4 through 6. In `[4, 4, 6]`, the endpoints are the same, but 5 is missing.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -405,6 +415,15 @@ class Solution {
 ---
 
 ## 3. Hash Set
+
+### Intuition
+
+An interval from the minimum to the maximum contains `max - min + 1` integers. If that count matches the array length and all values are distinct, every slot must be occupied.
+
+### Algorithm
+
+1. Build a set and compare its size to the length of the input.
+2. Check that the largest and smallest values differ by exactly `n - 1`. Return true only when both checks pass.
 
 ::tabs-start
 
@@ -1050,3 +1069,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the array $nums$.
+
+---
+
+## Common Pitfalls
+
+Checking the range alone accepts duplicates. Checking uniqueness alone accepts gaps such as `[4, 6]`.

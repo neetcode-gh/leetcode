@@ -1,3 +1,13 @@
+## Prerequisites
+
+Lexicographic order and array slices.
+
+## Worked Example
+
+In `[4, 1, 5, 2, 9]` with `k = 3`, the possible first values are 4, 1 and 5. The window starting at 5 wins, giving `[5, 2, 9]`.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -239,6 +249,15 @@ class Solution {
 ---
 
 ## 2. Greedy
+
+### Intuition
+
+The input values are distinct. Two different windows therefore differ at their very first element, and that difference settles their lexicographic order.
+
+### Algorithm
+
+1. Compare only the possible starting positions from 0 through `n - k`, inclusive. Remember the index with the largest value.
+2. Return the `k` consecutive values beginning at that index.
 
 ::tabs-start
 
@@ -606,3 +625,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the array $nums$ and $k$ is the length of the subarray.
+
+---
+
+## Common Pitfalls
+
+The largest value in the entire array may be too close to the end to start a full window. With duplicate values the first element alone would no longer settle ties.

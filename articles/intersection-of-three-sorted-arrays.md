@@ -1,3 +1,13 @@
+## Prerequisites
+
+Sorted arrays and scan pointers.
+
+## Worked Example
+
+For `[1, 3, 5]`, `[2, 3, 5]` and `[3, 4, 5]`, discard 1 and then 2 to reach a shared 3. After recording 3, skip 4 and record 5.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -837,6 +847,15 @@ class Solution {
 
 ## 4. Three Pointers
 
+### Intuition
+
+If the smallest current value is below another array's current value, that other array can never reach it again. Its remaining values are all at least as large as its current one.
+
+### Algorithm
+
+1. Maintain an index in each array. When all three values match, append the value and advance all three indices.
+2. Otherwise advance every index holding the current minimum. Stop when any array runs out.
+
 ::tabs-start
 
 ```python
@@ -1103,3 +1122,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$, $m$, and $k$ are the lengths of the arrays $arr1$, $arr2$, and $arr3$ respectively.
+
+---
+
+## Common Pitfalls
+
+Advancing all three pointers on a mismatch can skip a match. The third array must keep its initial 3 while the other two catch up.

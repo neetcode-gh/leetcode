@@ -1,3 +1,13 @@
+## Prerequisites
+
+Backtracking and set membership.
+
+## Worked Example
+
+Suppose a row contains `5 3 . 6 7 8 9 1 2`. Only 4 is missing. If the column or box already contains 4, this branch cannot lead to a solution and the solver must backtrack.
+
+---
+
 ## 1. Backtracking (Brute Force Validation)
 
 ::tabs-start
@@ -362,6 +372,15 @@ class Solution {
 ---
 
 ## 2. Backtracking (Hash Set)
+
+### Intuition
+
+A digit is legal only when its row, column and box all allow it. Maintaining those three sets makes each trial cheap, including the work of undoing it.
+
+### Algorithm
+
+1. Record the given digits and collect empty cells. For zero-based row `r` and column `c`, use `(r // 3) * 3 + c // 3` as the box index.
+2. Choose a legal digit, update the board and all three sets, and recurse. Keep the placement on success. Otherwise undo all four changes and try the next digit.
 
 ::tabs-start
 
@@ -2075,3 +2094,9 @@ class Solution {
 - Space complexity: $O(m)$
 
 > Where $m$ is the number of empty cells in the board.
+
+---
+
+## Common Pitfalls
+
+Restoring the board alone leaves stale digits in the sets. A later branch could then reject a legal move.
