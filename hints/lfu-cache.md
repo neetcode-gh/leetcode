@@ -19,5 +19,5 @@
 <br>
 <details class="hint-accordion">
     <summary>Hint 3</summary>
-    <p>On a hit or update, move the node to the next list. Remove empty lists and advance the minimum if needed. Evict the oldest node in the minimum list before inserting a new key at frequency one.</p>
+    <p>On a hit or update, move the node to the next list. Remove empty lists and advance the minimum if needed. For a new key, evict the oldest node in the minimum list only if the cache is full. Insert the new key at frequency one and reset the minimum to one.</p>
 </details>

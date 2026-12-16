@@ -19,5 +19,5 @@
 <br>
 <details class="hint-accordion">
     <summary>Hint 3</summary>
-    <p>If the heap is empty, jump ahead to the next arrival. Add every task that has arrived by the current time before choosing one. Advance time by its full duration using a wide integer.</p>
+    <p>Add all tasks that have arrived by the current time. If the heap is empty and tasks remain, jump to the next arrival and add every task arriving then. Run the minimum task. Advance time by its full duration using a wide integer.</p>
 </details>

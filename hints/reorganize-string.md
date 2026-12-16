@@ -19,5 +19,5 @@
 <br>
 <details class="hint-accordion">
     <summary>Hint 3</summary>
-    <p>Use a max-heap of counts. Pick the next character before putting the previous one back. If the heap empties while you still have a held-back copy, no rearrangement works.</p>
+    <p>Use a max-heap of counts. At the start of each turn, if more characters are needed and the heap is empty, no rearrangement works. Otherwise take the most frequent available character, return any remaining copies of the previous one to the heap, and hold back the new one for a turn.</p>
 </details>

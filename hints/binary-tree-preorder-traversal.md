@@ -19,5 +19,5 @@
 <br>
 <details class="hint-accordion">
     <summary>Hint 3</summary>
-    <p>With an explicit stack, push the right child first and the left child second. Skip missing children so the next pop visits the left child.</p>
+    <p>With an explicit stack, push the right child first and the left child second. Skip missing children. This way the next pop visits the left child whenever it exists.</p>
 </details>

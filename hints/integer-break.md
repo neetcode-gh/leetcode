@@ -7,7 +7,7 @@
 <br>
 <details class="hint-accordion">
     <summary>Hint 1</summary>
-    <p>Why does splitting 4 into 2 and 2 help for some larger totals, while splitting 3 into 1 and 2 hurts?</p>
+    <p>Why does splitting a part of size 5 into 2 and 3 increase the product, while splitting 3 into 1 and 2 decreases it?</p>
 </details>
 
 <br>
