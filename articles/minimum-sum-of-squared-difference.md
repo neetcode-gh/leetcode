@@ -4,7 +4,7 @@ Absolute differences and priority queues.
 
 ## Worked Example
 
-For `[1, 1]` and `[5, 3]`, the gaps are 4 and 2. Reducing 4 to 3 lowers the score from 20 to 13. Reducing 2 instead would only lower it to 17.
+For `[1, 1]` and `[5, 3]`, the gaps are 4 and 2. With one move available, reducing 4 to 3 lowers the score from 20 to 13. Reducing 2 instead would only lower it to 17.
 
 ---
 
@@ -2266,4 +2266,4 @@ class Solution {
 
 ## Common Pitfalls
 
-The moves are optional. Spending leftover moves after every gap reaches zero can only make the score worse.
+The moves are optional. Once every gap is zero, extra moves cannot improve the score.

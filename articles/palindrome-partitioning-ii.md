@@ -1379,7 +1379,7 @@ Every palindrome has a character or a gap at its center. Whenever expansion find
 ### Algorithm
 
 1. Let `dp[i]` count the fewest pieces for the first `i` characters. Initialize it to `i` by using single letters.
-2. Expand around every character and every gap. For a palindrome from `l` through `r`, minimize `dp[r + 1]` with `dp[l] + 1`. Subtract one from the final piece count.
+2. Visit each position from left to right. At each position, expand around the character and the gap just before it. This order processes the prefix to the left of each palindrome first. For a palindrome from `l` through `r`, minimize `dp[r + 1]` with `dp[l] + 1`. Subtract one from the final piece count.
 
 ::tabs-start
 

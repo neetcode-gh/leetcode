@@ -380,7 +380,7 @@ A digit is legal only when its row, column and box all allow it. Maintaining tho
 ### Algorithm
 
 1. Record the given digits and collect empty cells. For zero-based row `r` and column `c`, use `(r // 3) * 3 + c // 3` as the box index.
-2. Choose a legal digit, update the board and all three sets, and recurse. Keep the placement on success. Otherwise undo all four changes and try the next digit.
+2. Choose a legal digit, update the board and all three sets, and recurse. Keep the placement on success. If the branch fails, remove the digit from the three sets and try the next candidate in that cell. Restore `'.'` when no candidates remain.
 
 ::tabs-start
 

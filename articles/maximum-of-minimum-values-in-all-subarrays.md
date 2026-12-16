@@ -1676,8 +1676,8 @@ Instead of scanning all window sizes separately, ask how wide a window each valu
 
 ### Algorithm
 
-1. Keep increasing values by stacking indices. When an incoming value is smaller or equal, pop an index and use the new stack top and current position as exclusive boundaries. Record the popped value for that width.
-2. Flush the remaining indices at the end. Sweep from longer widths to shorter widths, carrying the larger answer backward.
+1. Scan left to right. While the top index holds a value at least as large as the incoming one, pop it. Its width is `current - left - 1`, where `left` is the new top index or `-1` for an empty stack. Keep the largest popped value for each width. Push the current index after the loop.
+2. At the end, pop the remaining indices using `n` as the right boundary. Sweep from longer widths to shorter widths, carrying the larger answer backward.
 
 ::tabs-start
 
