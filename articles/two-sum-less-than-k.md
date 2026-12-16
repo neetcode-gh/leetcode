@@ -1,3 +1,13 @@
+## Prerequisites
+
+Sorting and two pointers.
+
+## Worked Example
+
+Sort `[5, 1, 4, 2]` into `[1, 2, 4, 5]`. With `k = 7`, the outer pair gives 6. The pair 2 and 5 hits 7 exactly and must be rejected. The best sum is 6.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -489,6 +499,15 @@ class Solution {
 ---
 
 ## 3. Sorting + Two Pointers
+
+### Intuition
+
+When the outer sum is too large, even the smallest remaining partner cannot make the right value work. When it fits, that right value is already the best partner for the left value.
+
+### Algorithm
+
+1. Sort and place a pointer at each end. Start the best answer at `-1`.
+2. For a sum strictly below the limit, update the best answer and advance the left pointer. Otherwise decrease the right pointer. Stop before using the same index twice.
 
 ::tabs-start
 
@@ -983,3 +1002,9 @@ class Solution {
 - Space complexity: $O(m)$
 
 > Where $n$ is the length of the array $nums$ and $m$ is the range of values in $nums$ ($m = 1000$).
+
+---
+
+## Common Pitfalls
+
+A sum equal to the limit is invalid. Keep `-1` when no pair qualifies.

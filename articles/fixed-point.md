@@ -1,3 +1,13 @@
+## Prerequisites
+
+Binary search and zero-based indexing.
+
+## Worked Example
+
+For `[-2, 1, 2, 5]`, both indices 1 and 2 are fixed points. Subtracting each index from its value gives `[-2, 0, 0, 2]`. We need the first zero.
+
+---
+
 ## 1. Linear Search
 
 ::tabs-start
@@ -638,6 +648,15 @@ class Solution {
 
 ## 4. Binary Search (Lower Bound)
 
+### Intuition
+
+Distinct sorted integers increase by at least one at each step. The index also increases by one, so the difference can stay level or rise, but never fall.
+
+### Algorithm
+
+1. Search for the first index where the value is at least the index. Keep the midpoint as an upper bound on success and move past it on failure.
+2. Check that the resulting index is inside the array and that its value equals the index. Otherwise return `-1`.
+
 ::tabs-start
 
 ```python
@@ -827,3 +846,9 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $n$ is the length of the array $arr$.
+
+---
+
+## Common Pitfalls
+
+The first nonnegative difference can be positive. In `[-1, 2]`, the difference jumps straight from negative to positive.

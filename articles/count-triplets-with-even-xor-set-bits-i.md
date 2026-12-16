@@ -1,3 +1,13 @@
+## Prerequisites
+
+XOR and parity of set-bit counts.
+
+## Worked Example
+
+For `a = [1, 3]`, `b = [1]` and `c = [3]`, the two XOR results are 3 and 1. Only 3 has an even number of set bits, so the answer is 1.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -525,6 +535,15 @@ class Solution {
 
 ## 3. Bit Manipulation
 
+### Intuition
+
+At each bit, XOR cancels pairs of ones. Removing two ones preserves parity, so only the parity of each input's set-bit count matters.
+
+### Algorithm
+
+1. Count the values with even and odd set-bit counts separately in each array.
+2. A valid triplet has zero or two odd counts. Multiply the group sizes for each of the four valid patterns and add the products.
+
 ::tabs-start
 
 ```python
@@ -757,3 +776,9 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $n$ is the maximum length of the arrays $a$, $b$, $c$ and $m$ is the maximum value in them.
+
+---
+
+## Common Pitfalls
+
+Even numeric value and even bit count are different. The number 3 is odd, yet its binary form `11` has two ones.

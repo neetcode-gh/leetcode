@@ -1,3 +1,13 @@
+## Prerequisites
+
+Hexadecimal place values and rounding.
+
+## Worked Example
+
+For `#09f166`, the channel values are 9, 241 and 102. Their nearest multiples of 17 are 17, 238 and 102. Converting back gives `#11ee66`.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -795,6 +805,15 @@ class Solution {
 
 ## 4. Math
 
+### Intuition
+
+A repeated hexadecimal digit `d` represents `16d + d = 17d`. The squared color error adds the independent channel errors, so each channel can choose its closest multiple separately.
+
+### Algorithm
+
+1. Read each pair as a hexadecimal integer `v`. Compute the nearest digit with integer division `(v + 8) // 17`.
+2. Write that hexadecimal digit twice for each channel, in order, after the leading hash.
+
 ::tabs-start
 
 ```python
@@ -952,3 +971,9 @@ class Solution {
 
 - Time complexity: $O(1)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+Rounding down always picks the smaller multiple. For 9 the distance to 17 is only 8, so the higher multiple is closer.

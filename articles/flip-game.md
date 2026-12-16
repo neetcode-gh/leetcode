@@ -1,3 +1,13 @@
+## Prerequisites
+
+Adjacent pairs and string slicing.
+
+## Worked Example
+
+The string `"+++"` has a legal move at index 0 and another at index 1. The resulting strings are `"--+"` and `"+--"`.
+
+---
+
 ## 1. Built-In Function
 
 ::tabs-start
@@ -166,6 +176,15 @@ class Solution {
 ---
 
 ## 2. Iteration
+
+### Intuition
+
+A move is determined by its starting index. Adjacent starting indices can share a plus sign because each move begins with the original board.
+
+### Algorithm
+
+1. Check every index that has a right neighbor.
+2. When both characters are plus signs, join the unchanged prefix, `"--"` and the suffix after the pair. Record that board.
 
 ::tabs-start
 
@@ -529,3 +548,9 @@ class Solution {
     - $O(n ^ 2)$ space for the output list.
 
 > Where $n$ is the length of the string $currentState$.
+
+---
+
+## Common Pitfalls
+
+Jumping two positions after a match skips overlapping moves. Applying multiple flips to the same board explores a different turn.

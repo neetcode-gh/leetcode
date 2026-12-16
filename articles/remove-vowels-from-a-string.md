@@ -1,3 +1,13 @@
+## Prerequisites
+
+Set membership and string construction.
+
+## Worked Example
+
+Read `"leetcode"` from left to right. Keep `l`, skip both `e` characters, keep `t` and `c`, skip `o`, keep `d` and skip the final `e`. The result is `"ltcd"`.
+
+---
+
 ## 1. Built-In Functions
 
 ::tabs-start
@@ -99,6 +109,15 @@ class Solution {
 ---
 
 ## 2. Hash Set
+
+### Intuition
+
+Each decision depends only on the current letter. Reading in input order automatically preserves the order of the surviving characters.
+
+### Algorithm
+
+1. Store the five lowercase vowels in a set.
+2. Append each character outside the set to a buffer. Join the buffer once after the scan.
 
 ::tabs-start
 
@@ -648,3 +667,9 @@ class Solution {
 - Space complexity: $O(n)$ for the character array.
 
 > Where $n$ is the length of the string $s$.
+
+---
+
+## Common Pitfalls
+
+A set works for testing vowels. Using a set for the output would lose repeated consonants and their order.

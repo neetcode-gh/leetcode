@@ -1,3 +1,13 @@
+## Prerequisites
+
+Palindrome symmetry and interval scheduling.
+
+## Worked Example
+
+For `"abacc"` with `k = 2`, take `"aba"` and then `"cc"`. These two disjoint palindromes use all five characters. Checking only pairs would miss the first one.
+
+---
+
 ## 1. Recursion
 
 ::tabs-start
@@ -1866,6 +1876,15 @@ class Solution {
 
 ## 6. Greedy
 
+### Intuition
+
+Removing the two ends of a palindrome preserves its symmetry. Any length above `k + 1` can therefore shrink to `k` or `k + 1` inside the same interval. Taking the earliest available finish leaves the most room for later matches.
+
+### Algorithm
+
+1. Scan possible end positions in order. Check the length-`k` and length-`k + 1` substrings ending there if they start after the previous selection.
+2. On the first valid palindrome, increase the count and move the next allowed start past that end. Continue scanning for the next finish.
+
 ::tabs-start
 
 ```python
@@ -2207,3 +2226,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the string $s$ and $k$ is the minimum length of a selected palindrome.
+
+---
+
+## Common Pitfalls
+
+Shrinking preserves parity. Testing just one of the two lengths discards every palindrome of the other parity that has no suitable shorter match.

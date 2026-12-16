@@ -1,3 +1,13 @@
+## Prerequisites
+
+Base conversion and remainders.
+
+## Worked Example
+
+Decimal `257` equals `1 * 16² + 0 * 16 + 1`. Its hexadecimal form `101` becomes `"IOI"`. Decimal `2` instead gives `"ERROR"`.
+
+---
+
 ## 1. Built-In Function
 
 ::tabs-start
@@ -228,6 +238,15 @@ class Solution {
 ---
 
 ## 2. Math (Repeated Division)
+
+### Intuition
+
+Repeated division by sixteen reveals the hexadecimal digits from right to left. Each remainder tells us immediately whether that digit has a legal replacement.
+
+### Algorithm
+
+1. Take the remainder modulo 16. Map 0 to O, 1 to I and 10 through 15 to A through F. Reject any remainder from 2 through 9.
+2. Divide by 16 using integer division and repeat until the quotient is zero. Reverse the collected letters.
 
 ::tabs-start
 
@@ -732,3 +751,9 @@ class Solution {
 - Space complexity: $O(\log n)$
 
 > Where $n$ is the integer value of $num$.
+
+---
+
+## Common Pitfalls
+
+Convert the number before substituting letters. Reading the decimal digits as hexadecimal would change the value.

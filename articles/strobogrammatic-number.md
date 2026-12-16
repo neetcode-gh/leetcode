@@ -1,3 +1,13 @@
+## Prerequisites
+
+Mirrored indices and digit mappings.
+
+## Worked Example
+
+Rotate `"619"` by 180 degrees. The 6 moves to the right and becomes 9, the 9 moves left and becomes 6, and the middle 1 stays a 1.
+
+---
+
 ## 1. Reverse String
 
 ::tabs-start
@@ -435,6 +445,15 @@ class Solution {
 
 ## 3. Two Pointers
 
+### Intuition
+
+Rotation both reverses the order and changes certain digits. Compare each left digit's rotated form directly with the corresponding right digit.
+
+### Algorithm
+
+1. Map 0, 1 and 8 to themselves, and swap 6 with 9.
+2. Walk inward from both ends. Reject any unmapped digit or mismatched pair. Check the middle digit too when the length is odd.
+
 ::tabs-start
 
 ```python
@@ -642,3 +661,9 @@ class Solution {
 - Space complexity: $O(1)$
 
 > Where $n$ is the length of the string $num$.
+
+---
+
+## Common Pitfalls
+
+A single 6 has a valid rotation but changes into 9. Skipping the center would accept it.

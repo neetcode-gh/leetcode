@@ -1,3 +1,13 @@
+## Prerequisites
+
+Window minima and monotonic stacks.
+
+## Worked Example
+
+For `[4, 2, 3]`, the best one-element minimum is 4. Both length-two windows have minimum 2, and the whole array also has minimum 2. The result is `[4, 2, 2]`.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -1660,6 +1670,15 @@ class Solution {
 
 ## 5. Monotonic Stack (One Pass)
 
+### Intuition
+
+Instead of scanning all window sizes separately, ask how wide a window each value can represent as its minimum. A good minimum in a wide window also guarantees at least that much in shorter windows.
+
+### Algorithm
+
+1. Scan left to right. While the top index holds a value at least as large as the incoming one, pop it. Its width is `current - left - 1`, where `left` is the new top index or `-1` for an empty stack. Keep the largest popped value for each width. Push the current index after the loop.
+2. At the end, pop the remaining indices using `n` as the right boundary. Sweep from longer widths to shorter widths, carrying the larger answer backward.
+
 ::tabs-start
 
 ```python
@@ -1928,3 +1947,9 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the array $nums$.
+
+---
+
+## Common Pitfalls
+
+The slot for width one is index zero. Equal values can share responsibility for a span, so the pop rule must leave one of them able to cover the full run.

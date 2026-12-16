@@ -1,4 +1,23 @@
+## Prerequisites
+
+Absolute differences and priority queues.
+
+## Worked Example
+
+For `[1, 1]` and `[5, 3]`, the gaps are 4 and 2. With one move available, reducing 4 to 3 lowers the score from 20 to 13. Reducing 2 instead would only lower it to 17.
+
+---
+
 ## 1. Brute Force (Max-Heap)
+
+### Intuition
+
+Shrinking a positive gap `d` by one saves `d² - (d - 1)² = 2d - 1`. This saving grows with the gap. Either array can supply the move, so their budgets can be combined.
+
+### Algorithm
+
+1. Put the absolute gaps into a max-heap. Use at most `k1 + k2` moves, each time reducing a largest positive gap by one and reinserting it.
+2. Stop early if the largest gap is zero. Sum the squares of the remaining gaps. The later approaches group reductions to handle large budgets.
 
 ::tabs-start
 
@@ -2242,3 +2261,9 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of `nums1` and `nums2`, and $V$ is the maximum possible value of $|nums1[i] - nums2[i]|$ (up to $10^5$).
+
+---
+
+## Common Pitfalls
+
+The moves are optional. Once every gap is zero, extra moves cannot improve the score.

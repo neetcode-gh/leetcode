@@ -1,3 +1,13 @@
+## Prerequisites
+
+Runs of equal digits and remainders.
+
+## Worked Example
+
+In `"11111222"`, the five ones split into `111` and `11`. The three twos form `222`. Exactly one group has length two.
+
+---
+
 ## 1. Recursion
 
 ::tabs-start
@@ -1379,6 +1389,15 @@ class Solution {
 
 ## 5. Two Pointers
 
+### Intuition
+
+A group cannot cross a change of digit. Within each run, triples use a multiple of three positions. Only one run may have two positions left over for the required pair.
+
+### Algorithm
+
+1. Walk to the end of each run and compute its length modulo three.
+2. Reject a remainder of one. Count runs with remainder two and accept only when that count is one.
+
 ::tabs-start
 
 ```python
@@ -1642,3 +1661,9 @@ class Solution {
 - Space complexity: $O(1)$ extra space.
 
 > Where $n$ is the length of the string $s$.
+
+---
+
+## Common Pitfalls
+
+A string of triples alone fails. Two separate pairs also fail, even if the overall length looks promising.

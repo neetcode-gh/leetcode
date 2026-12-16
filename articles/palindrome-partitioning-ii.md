@@ -1,3 +1,13 @@
+## Prerequisites
+
+Palindrome centers and prefix dynamic programming.
+
+## Worked Example
+
+For `"aab"`, the first two characters form `"aa"`. Appending the final `"b"` gives two palindrome pieces, so just one cut is needed.
+
+---
+
 ## 1. Recursion
 
 ::tabs-start
@@ -1362,6 +1372,15 @@ class Solution {
 
 ## 5. Expand Around Center
 
+### Intuition
+
+Every palindrome has a character or a gap at its center. Whenever expansion finds a palindrome, it offers one more piece after the best partition of the prefix to its left.
+
+### Algorithm
+
+1. Let `dp[i]` count the fewest pieces for the first `i` characters. Initialize it to `i` by using single letters.
+2. Visit each position from left to right. At each position, expand around the character and the gap just before it. This order processes the prefix to the left of each palindrome first. For a palindrome from `l` through `r`, minimize `dp[r + 1]` with `dp[l] + 1`. Subtract one from the final piece count.
+
 ::tabs-start
 
 ```python
@@ -1636,3 +1655,9 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the string $s$.
+
+---
+
+## Common Pitfalls
+
+A string that is already a palindrome has one piece and zero cuts. Expanding only around characters misses even-length pieces such as `"aa"`.

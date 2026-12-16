@@ -1,3 +1,13 @@
+## Prerequisites
+
+Trie prefixes and inclusive indices.
+
+## Worked Example
+
+For `"aba"` and words `["a", "ab", "ba"]`, index 0 starts both `"a"` and `"ab"`. Index 1 starts `"ba"` and index 2 starts `"a"`. The pairs are `[[0, 0], [0, 1], [1, 2], [2, 2]]`.
+
+---
+
 ## 1. Brute Force
 
 ::tabs-start
@@ -416,6 +426,15 @@ class Solution {
 ---
 
 ## 3. Trie
+
+### Intuition
+
+Words with a common prefix share a path in a trie. A terminal node tells us we have a match, even when longer words continue along that path.
+
+### Algorithm
+
+1. Insert the words into a trie. Start at the root for every possible starting index in the text.
+2. Follow characters until an edge is missing. At every terminal node append the start and current index. Scanning both indices upward gives the requested order.
 
 ::tabs-start
 
@@ -970,3 +989,9 @@ class Solution {
 - Space complexity: $O(m * k)$
 
 > Where $n$ is the length of the string $text$, $m$ is the number of words, and $k$ is the average length of a word.
+
+---
+
+## Common Pitfalls
+
+Stopping at the first word loses longer matches. Jumping the outer loop past its end loses overlapping matches.

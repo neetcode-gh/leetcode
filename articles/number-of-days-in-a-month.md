@@ -1,3 +1,13 @@
+## Prerequisites
+
+Array indexing and divisibility.
+
+## Worked Example
+
+February 1900 has 28 days. February 2000 has 29. Both years are divisible by 100, but only 2000 is also divisible by 400.
+
+---
+
 ## 1. Simulation
 
 ::tabs-start
@@ -186,6 +196,15 @@ class Solution {
 ---
 
 ## 2. Array
+
+### Intuition
+
+All month lengths are fixed except February. A table handles the ordinary case, leaving a single calendar rule to check.
+
+### Algorithm
+
+1. Store the twelve ordinary month lengths in calendar order. Read the entry at `month - 1`.
+2. For February, allow a leap day when the year is divisible by 400 or is divisible by 4 without being divisible by 100.
 
 ::tabs-start
 
@@ -488,3 +507,9 @@ class Solution {
 
 - Time complexity: $O(1)$
 - Space complexity: $O(1)$
+
+---
+
+## Common Pitfalls
+
+Divisibility by four alone misclassifies 1900. Also remember that January is month 1 but occupies table index 0.

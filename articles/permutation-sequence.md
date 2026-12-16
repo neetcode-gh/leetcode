@@ -1,3 +1,13 @@
+## Prerequisites
+
+Factorials and zero-based indexing.
+
+## Worked Example
+
+For `n = 3` and `k = 4`, two permutations begin with each digit. The fourth lies in the second block, starting with 2. Within that block it is the second choice, `231`.
+
+---
+
 ## 1. Brute Force (Backtracking)
 
 ::tabs-start
@@ -830,6 +840,15 @@ class Solution {
 
 ## 4. Factorial Number System
 
+### Intuition
+
+Each possible next digit fixes one position and leaves the same number of arrangements of the other digits. Whole blocks of permutations can be skipped at once.
+
+### Algorithm
+
+1. Convert `k` to a zero-based rank. With `m` digits remaining, divide the rank by `(m - 1)!` to get the index in the sorted list of available digits.
+2. Remove and append that digit. Use the remainder as the new rank and repeat until the list is empty.
+
 ::tabs-start
 
 ```python
@@ -1071,3 +1090,9 @@ class Solution {
 - Space complexity: $O(n)$
 
 > Where $n$ is the number of digits.
+
+---
+
+## Common Pitfalls
+
+Subtract one from the original rank only once. The remainder after each division is already zero-based.
