@@ -1993,4 +1993,4 @@ The k-th smallest element is at index k-1 in a zero-indexed array or corresponds
 
 ### Not Stopping Early
 
-When counting nodes during traversal, there is no need to visit the entire tree once the k-th element is found. Failing to return early means wasted computation, especially in large trees where k is small. Use a flag or check the counter after each visit to terminate as soon as possible.
+When counting nodes during standard recursive or stack-based in-order traversal, there is no need to visit the entire tree once the k-th element is found. Failing to return early means wasted computation, especially in large trees where k is small. Use a flag or check the counter after each visit to terminate as soon as possible. (Note: **Morris Traversal** is an exception—returning immediately leaves temporary `pred.right` threads in the tree, so record the answer and let the loop finish unlinking threads before returning.)
