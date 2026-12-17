@@ -1502,11 +1502,11 @@ This works because we simulate the inorder order without extra memory.
 
 ### Algorithm
 
-1. Set `curr = root`.
+1. Set `curr = root` and `res = -1`.
 2. While `curr` is not null:
     - **Case 1: No left child**
         - Visit `curr` (decrement `k`).
-        - If `k == 0`, return `curr.val`.
+        - If `k == 0`, set `res = curr.val`.
         - Move to `curr.right`.
     - **Case 2: Has a left child**
         - Find the inorder predecessor (`pred` = rightmost node in left subtree).
@@ -1516,9 +1516,9 @@ This works because we simulate the inorder order without extra memory.
         - Else (thread already exists):
             - Remove the thread: `pred.right = null`.
             - Visit `curr` (decrement `k`).
-            - If `k == 0`, return `curr.val`.
+            - If `k == 0`, set `res = curr.val`.
             - Move to `curr.right`.
-3. If traversal ends without finding `k` nodes, return `-1`.
+3. Continue until traversal completes so all temporary threads are removed, then return `res`.
 
 ::tabs-start
 
@@ -1533,12 +1533,13 @@ This works because we simulate the inorder order without extra memory.
 class Solution:
     def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
         curr = root
+        res = -1
 
         while curr:
             if not curr.left:
                 k -= 1
                 if k == 0:
-                    return curr.val
+                    res = curr.val
                 curr = curr.right
             else:
                 pred = curr.left
@@ -1552,10 +1553,10 @@ class Solution:
                     pred.right = None
                     k -= 1
                     if k == 0:
-                        return curr.val
+                        res = curr.val
                     curr = curr.right
 
-        return -1
+        return res
 ```
 
 ```java
@@ -1578,11 +1579,12 @@ class Solution:
 public class Solution {
     public int kthSmallest(TreeNode root, int k) {
         TreeNode curr = root;
+        int res = -1;
 
         while (curr != null) {
             if (curr.left == null) {
                 k--;
-                if (k == 0) return curr.val;
+                if (k == 0) res = curr.val;
                 curr = curr.right;
             } else {
                 TreeNode pred = curr.left;
@@ -1595,12 +1597,12 @@ public class Solution {
                 } else {
                     pred.right = null;
                     k--;
-                    if (k == 0) return curr.val;
+                    if (k == 0) res = curr.val;
                     curr = curr.right;
                 }
             }
         }
-        return -1;
+        return res;
     }
 }
 ```
@@ -1622,11 +1624,12 @@ class Solution {
 public:
     int kthSmallest(TreeNode* root, int k) {
         TreeNode* curr = root;
+        int res = -1;
 
         while (curr) {
             if (!curr->left) {
                 k--;
-                if (k == 0) return curr->val;
+                if (k == 0) res = curr->val;
                 curr = curr->right;
             } else {
                 TreeNode* pred = curr->left;
@@ -1639,12 +1642,12 @@ public:
                 } else {
                     pred->right = nullptr;
                     k--;
-                    if (k == 0) return curr->val;
+                    if (k == 0) res = curr->val;
                     curr = curr->right;
                 }
             }
         }
-        return -1;
+        return res;
     }
 };
 ```
@@ -1669,11 +1672,12 @@ class Solution {
      */
     kthSmallest(root, k) {
         let curr = root;
+        let res = -1;
 
         while (curr) {
             if (!curr.left) {
                 k--;
-                if (k === 0) return curr.val;
+                if (k === 0) res = curr.val;
                 curr = curr.right;
             } else {
                 let pred = curr.left;
@@ -1685,12 +1689,12 @@ class Solution {
                 } else {
                     pred.right = null;
                     k--;
-                    if (k === 0) return curr.val;
+                    if (k === 0) res = curr.val;
                     curr = curr.right;
                 }
             }
         }
-        return -1;
+        return res;
     }
 }
 ```
@@ -1713,11 +1717,12 @@ class Solution {
 public class Solution {
     public int KthSmallest(TreeNode root, int k) {
         TreeNode curr = root;
+        int res = -1;
 
         while (curr != null) {
             if (curr.left == null) {
                 k--;
-                if (k == 0) return curr.val;
+                if (k == 0) res = curr.val;
                 curr = curr.right;
             } else {
                 TreeNode pred = curr.left;
@@ -1730,12 +1735,12 @@ public class Solution {
                 } else {
                     pred.right = null;
                     k--;
-                    if (k == 0) return curr.val;
+                    if (k == 0) res = curr.val;
                     curr = curr.right;
                 }
             }
         }
-        return -1;
+        return res;
     }
 }
 ```
@@ -1751,11 +1756,12 @@ public class Solution {
  */
 func kthSmallest(root *TreeNode, k int) int {
     curr := root
-    for {
+    res := -1
+    for curr != nil {
         if curr.Left == nil {
             k--
             if k == 0 {
-                return curr.Val
+                res = curr.Val
             }
             curr = curr.Right
         } else {
@@ -1770,12 +1776,13 @@ func kthSmallest(root *TreeNode, k int) int {
                 pred.Right = nil
                 k--
                 if k == 0 {
-                    return curr.Val
+                    res = curr.Val
                 }
                 curr = curr.Right
             }
         }
     }
+    return res
 }
 ```
 
@@ -1794,11 +1801,12 @@ class Solution {
     fun kthSmallest(root: TreeNode?, k: Int): Int {
         var curr = root
         var k = k
+        var res = -1
         while (curr != null) {
             if (curr.left == null) {
                 k--
                 if (k == 0) {
-                    return curr.`val`
+                    res = curr.`val`
                 }
                 curr = curr.right
             } else {
@@ -1813,13 +1821,13 @@ class Solution {
                     pred.right = null
                     k--
                     if (k == 0) {
-                        return curr.`val`
+                        res = curr.`val`
                     }
                     curr = curr.right
                 }
             }
         }
-        return -1
+        return res
     }
 }
 ```
@@ -1844,12 +1852,13 @@ class Solution {
     func kthSmallest(_ root: TreeNode?, _ k: Int) -> Int {
         var curr = root
         var k = k
+        var res = -1
 
         while curr != nil {
             if curr?.left == nil {
                 k -= 1
                 if k == 0 {
-                    return curr!.val
+                    res = curr!.val
                 }
                 curr = curr?.right
             } else {
@@ -1865,13 +1874,13 @@ class Solution {
                     pred?.right = nil
                     k -= 1
                     if k == 0 {
-                        return curr!.val
+                        res = curr!.val
                     }
                     curr = curr?.right
                 }
             }
         }
-        return -1
+        return res
     }
 }
 ```
@@ -1881,12 +1890,13 @@ impl Solution {
     pub fn kth_smallest(root: Option<Rc<RefCell<TreeNode>>>, k: i32) -> i32 {
         let mut curr = root;
         let mut k = k;
+        let mut res = -1;
 
         while let Some(curr_node) = curr.clone() {
             if curr_node.borrow().left.is_none() {
                 k -= 1;
                 if k == 0 {
-                    return curr_node.borrow().val;
+                    res = curr_node.borrow().val;
                 }
                 let right = curr_node.borrow().right.clone();
                 curr = right;
@@ -1914,14 +1924,14 @@ impl Solution {
                     pred_node.borrow_mut().right = None;
                     k -= 1;
                     if k == 0 {
-                        return curr_node.borrow().val;
+                        res = curr_node.borrow().val;
                     }
                     let right = curr_node.borrow().right.clone();
                     curr = right;
                 }
             }
         }
-        -1
+        res
     }
 }
 ```
@@ -1935,11 +1945,12 @@ class Solution {
      */
     kthSmallest(root: TreeNode | null, k: number): number {
         let curr = root;
+        let res = -1;
 
         while (curr) {
             if (!curr.left) {
                 k--;
-                if (k === 0) return curr.val;
+                if (k === 0) res = curr.val;
                 curr = curr.right;
             } else {
                 let pred = curr.left;
@@ -1951,12 +1962,12 @@ class Solution {
                 } else {
                     pred.right = null;
                     k--;
-                    if (k === 0) return curr.val;
+                    if (k === 0) res = curr.val;
                     curr = curr.right;
                 }
             }
         }
-        return -1;
+        return res;
     }
 }
 ```
@@ -1982,4 +1993,4 @@ The k-th smallest element is at index k-1 in a zero-indexed array or corresponds
 
 ### Not Stopping Early
 
-When counting nodes during traversal, there is no need to visit the entire tree once the k-th element is found. Failing to return early means wasted computation, especially in large trees where k is small. Use a flag or check the counter after each visit to terminate as soon as possible.
+When counting nodes during standard recursive or stack-based in-order traversal, there is no need to visit the entire tree once the k-th element is found. Failing to return early means wasted computation, especially in large trees where k is small. Use a flag or check the counter after each visit to terminate as soon as possible. (Note: **Morris Traversal** is an exception—returning immediately leaves temporary `pred.right` threads in the tree, so record the answer and let the loop finish unlinking threads before returning.)

@@ -709,25 +709,25 @@ public:
         auto compare = [](const vector<int>& a, const vector<int>& b) {
             return a[0] < b[0];
         };
-        priority_queue<vector<int>, vector<vector<int>>, decltype(compare)> minHeap(compare);
+        priority_queue<vector<int>, vector<vector<int>>, decltype(compare)> maxHeap(compare);
 
         followMap[userId].insert(userId);
         for (int followeeId : followMap[userId]) {
             if (tweetMap.count(followeeId)) {
                 const vector<vector<int>>& tweets = tweetMap[followeeId];
                 int index = tweets.size() - 1;
-                minHeap.push({tweets[index][0], tweets[index][1], followeeId, index});
+                maxHeap.push({tweets[index][0], tweets[index][1], followeeId, index});
             }
         }
 
-        while (!minHeap.empty() && res.size() < 10) {
-            vector<int> curr = minHeap.top();
-            minHeap.pop();
+        while (!maxHeap.empty() && res.size() < 10) {
+            vector<int> curr = maxHeap.top();
+            maxHeap.pop();
             res.push_back(curr[1]);
             int index = curr[3];
             if (index > 0) {
                 const vector<int>& tweet = tweetMap[curr[2]][index - 1];
-                minHeap.push({tweet[0], tweet[1], curr[2], index - 1});
+                maxHeap.push({tweet[0], tweet[1], curr[2], index - 1});
             }
         }
         return res;
@@ -2152,25 +2152,25 @@ impl Twitter {
             BinaryHeap::new();
 
         if followees.len() >= 10 {
-            // Use a max-heap (BinaryHeap default) limited to size 10
-            let mut max_heap: BinaryHeap<std::cmp::Reverse<(i32, i32, i32, i32)>> =
+            // Min-heap on non-negative timestamps (-t[0]) to keep the 10 most recent
+            let mut recent_heap: BinaryHeap<std::cmp::Reverse<(i32, i32, i32, i32)>> =
                 BinaryHeap::new();
             for &f_id in &followees {
                 if let Some(tweets) = self.tweet_map.get(&f_id) {
                     if !tweets.is_empty() {
                         let idx = tweets.len() - 1;
                         let t = tweets[idx];
-                        max_heap
+                        recent_heap
                             .push(std::cmp::Reverse((-t[0], t[1], f_id, idx as i32 - 1)));
-                        if max_heap.len() > 10 {
-                            max_heap.pop();
+                        if recent_heap.len() > 10 {
+                            recent_heap.pop();
                         }
                     }
                 }
             }
-            while let Some(std::cmp::Reverse((neg_count, t_id, f_id, idx))) = max_heap.pop()
+            while let Some(std::cmp::Reverse((pos_count, t_id, f_id, idx))) = recent_heap.pop()
             {
-                min_heap.push(std::cmp::Reverse((-neg_count, t_id, f_id, idx)));
+                min_heap.push(std::cmp::Reverse((-pos_count, t_id, f_id, idx)));
             }
         } else {
             for &f_id in &followees {

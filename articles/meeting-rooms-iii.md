@@ -924,7 +924,7 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(m\log m + m \log n)$
+- Time complexity: $O(n \log n + m \log m + m \log n)$
 - Space complexity: $O(n)$
 
 > Where $n$ is the number of rooms and $m$ is the number of meetings.
