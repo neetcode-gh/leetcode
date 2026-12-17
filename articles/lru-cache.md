@@ -699,6 +699,7 @@ public:
     void put(int key, int value) {
         if (cache.find(key) != cache.end()) {
             remove(cache[key]);
+            delete cache[key];
         }
         Node* newNode = new Node(key, value);
         cache[key] = newNode;

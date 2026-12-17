@@ -80,7 +80,7 @@ Given $X = [[1, 2], [3, 4]]$, $Y = [5, 11]$, `initial_weights = [0, 0]`, `learni
 | Update $w_0$ | $0 - 0.01 \times (-38)$ | $0.38$ |
 | Update $w_1$ | $0 - 0.01 \times (-54)$ | $0.54$ |
 
-After more iterations, the weights converge toward the true relationship $y = 1x_1 + 2x_2 + 1$.
+After more iterations, the weights converge toward the true relationship $y = 1x_1 + 2x_2$.
 
 ### Time & Space Complexity
 
