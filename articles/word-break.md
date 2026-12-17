@@ -1102,7 +1102,7 @@ public:
             return memo[i] == 1;
         }
 
-        for (int j = i; j < (i + t, s.size()); j++) {
+        for (int j = i; j < min(i + t, (int)s.size()); j++) {
             if (wordSet.count(s.substr(i, j - i + 1))) {
                 if (dfs(s, j + 1)) {
                     memo[i] = 1;
