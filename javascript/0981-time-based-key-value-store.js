@@ -6,7 +6,7 @@
  */
 class TimeMap {
     constructor() {
-        this.map = {};
+        this.map = Object.create(null);
     }
 
     /**
