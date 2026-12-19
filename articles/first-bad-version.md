@@ -69,23 +69,23 @@ public:
 ```
 
 ```javascript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n) {
+    return function (n) {
         for (let i = 1; i < n; i++) {
-            if (this.isBadVersion(i)) {
+            if (isBadVersion(i)) {
                 return i;
             }
         }
         return n;
-    }
-}
+    };
+};
 ```
 
 ```csharp
@@ -141,7 +141,7 @@ class Solution: VersionControl() {
 
 ```swift
 /**
- * The knows API is defined in the parent class VersionControl.
+ * The isBadVersion API is defined in the parent class VersionControl.
  *     func isBadVersion(_ version: Int) -> Bool {}
  */
 
@@ -174,23 +174,23 @@ impl Solution {
 ```
 
 ```typescript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion: (version: number) => boolean) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n: number): number {
+    return function (n: number): number {
         for (let i = 1; i < n; i++) {
-            if (this.isBadVersion(i)) {
+            if (isBadVersion(i)) {
                 return i;
             }
         }
         return n;
-    }
-}
+    };
+};
 ```
 
 ::tabs-end
@@ -286,29 +286,29 @@ private:
 ```
 
 ```javascript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n) {
+    return function (n) {
         const helper = (l, r) => {
             if (l > r) {
                 return l;
             }
             const m = Math.floor(l + (r - l) / 2);
-            if (this.isBadVersion(m)) {
+            if (isBadVersion(m)) {
                 return helper(l, m - 1);
             } else {
                 return helper(m + 1, r);
             }
         };
         return helper(1, n);
-    }
-}
+    };
+};
 ```
 
 ```csharp
@@ -385,7 +385,7 @@ class Solution: VersionControl() {
 
 ```swift
 /**
- * The knows API is defined in the parent class VersionControl.
+ * The isBadVersion API is defined in the parent class VersionControl.
  *     func isBadVersion(_ version: Int) -> Bool {}
  */
 
@@ -431,29 +431,29 @@ impl Solution {
 ```
 
 ```typescript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion: (version: number) => boolean) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n: number): number {
+    return function (n: number): number {
         const helper = (l: number, r: number): number => {
             if (l > r) {
                 return l;
             }
             const m = Math.floor(l + (r - l) / 2);
-            if (this.isBadVersion(m)) {
+            if (isBadVersion(m)) {
                 return helper(l, m - 1);
             } else {
                 return helper(m + 1, r);
             }
         };
         return helper(1, n);
-    }
-}
+    };
+};
 ```
 
 ::tabs-end
@@ -544,21 +544,21 @@ public:
 ```
 
 ```javascript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n) {
+    return function (n) {
         let l = 1,
             r = n,
             res = -1;
         while (l <= r) {
             const m = Math.floor(l + (r - l) / 2);
-            if (this.isBadVersion(m)) {
+            if (isBadVersion(m)) {
                 res = m;
                 r = m - 1;
             } else {
@@ -566,8 +566,8 @@ class Solution extends VersionControl {
             }
         }
         return res;
-    }
-}
+    };
+};
 ```
 
 ```csharp
@@ -640,7 +640,7 @@ class Solution: VersionControl() {
 
 ```swift
 /**
- * The knows API is defined in the parent class VersionControl.
+ * The isBadVersion API is defined in the parent class VersionControl.
  *     func isBadVersion(_ version: Int) -> Bool {}
  */
 
@@ -685,21 +685,21 @@ impl Solution {
 ```
 
 ```typescript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion: (version: number) => boolean) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n: number): number {
+    return function (n: number): number {
         let l = 1,
             r = n,
             res = -1;
         while (l <= r) {
             const m = Math.floor(l + (r - l) / 2);
-            if (this.isBadVersion(m)) {
+            if (isBadVersion(m)) {
                 res = m;
                 r = m - 1;
             } else {
@@ -707,8 +707,8 @@ class Solution extends VersionControl {
             }
         }
         return res;
-    }
-}
+    };
+};
 ```
 
 ::tabs-end
@@ -795,28 +795,28 @@ public:
 ```
 
 ```javascript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n) {
+    return function (n) {
         let l = 1,
             r = n;
         while (l < r) {
             const m = Math.floor(l + (r - l) / 2);
-            if (this.isBadVersion(m)) {
+            if (isBadVersion(m)) {
                 r = m;
             } else {
                 l = m + 1;
             }
         }
         return r;
-    }
-}
+    };
+};
 ```
 
 ```csharp
@@ -885,7 +885,7 @@ class Solution: VersionControl() {
 
 ```swift
 /**
- * The knows API is defined in the parent class VersionControl.
+ * The isBadVersion API is defined in the parent class VersionControl.
  *     func isBadVersion(_ version: Int) -> Bool {}
  */
 
@@ -927,28 +927,28 @@ impl Solution {
 ```
 
 ```typescript
-// The isBadVersion API is already defined in the VersionControl class.
-// isBadVersion(version: number): boolean
-
-class Solution extends VersionControl {
+/**
+ * @param {function} isBadVersion
+ */
+const solution = function (isBadVersion: (version: number) => boolean) {
     /**
      * @param {number} n Total versions
      * @return {number} The first bad version
      */
-    firstBadVersion(n: number): number {
+    return function (n: number): number {
         let l = 1,
             r = n;
         while (l < r) {
             const m = Math.floor(l + (r - l) / 2);
-            if (this.isBadVersion(m)) {
+            if (isBadVersion(m)) {
                 r = m;
             } else {
                 l = m + 1;
             }
         }
         return r;
-    }
-}
+    };
+};
 ```
 
 ::tabs-end
