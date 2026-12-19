@@ -267,7 +267,7 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(n + k \log n)$
+- Time complexity: $O(n + k \log n)$ with linear-time heap construction, or $O((n + k) \log n)$ when inserting the piles one by one
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of `piles` and $k$ is the number of moves.

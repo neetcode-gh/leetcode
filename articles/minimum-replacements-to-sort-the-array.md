@@ -466,7 +466,7 @@ Each element's allowed size depends on the elements after it, and the last eleme
 
 ### Splitting Into Unequal Pieces
 
-After choosing the number of parts, make the pieces as equal as possible. The smallest piece is then `nums[i] // parts`, the largest value it can have, which leaves the most room for the elements on the left. For example, `9` into `3` parts under limit `4` should be `3, 3, 3` rather than `4, 4, 1`, because the leading `1` would force more splits further left.
+After choosing the number of parts, make the pieces as equal as possible. The smallest piece is then `nums[i] // parts`, the largest value it can have, which leaves the most room for the elements on the left. For example, `9` into `3` parts under limit `4` should be `3, 3, 3`. Splitting it into `1, 4, 4` instead leaves a limit of `1` for the next element to the left, which can force more splits.
 
 ### Overflow in the Loop or the Ceiling Formula
 

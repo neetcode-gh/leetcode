@@ -916,7 +916,7 @@ class Solution {
 
 ### Counting a User's Request to Themselves
 
-A user of age `a` always falls inside their own allowed range, so a plain range or pair count includes the user. Forgetting to subtract that self-pair overcounts by `count[a]` for every age of at least `15`, even when no other user is in range. For `ages = [15]` the answer is `0`, but skipping the subtraction gives `1`. The same issue appears in the age-pair loop when `a == b`, where the count must be `count[a] * (count[a] - 1)`.
+A user of age `a >= 15` falls inside their own allowed range, so a plain range or pair count includes the user. Forgetting to subtract that self-pair overcounts by `count[a]` for every age of at least `15`, even when no other user is in range. For `ages = [15]` the answer is `0`, but skipping the subtraction gives `1`. The same issue appears in the age-pair loop when `a == b`, where the count must be `count[a] * (count[a] - 1)`.
 
 ### Treating Requests as Mutual
 

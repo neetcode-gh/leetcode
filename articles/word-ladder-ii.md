@@ -479,10 +479,10 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(P \cdot (m^2 + d))$
-- Space complexity: $O(P \cdot d)$
+- Time complexity: $O(n \cdot m + P \cdot (m^2 + d))$
+- Space complexity: $O(n \cdot m + P \cdot d)$
 
-> Where $m$ is the length of each word, $d$ is the length of a shortest ladder, and $P$ is the total number of partial paths created across all levels. Each path is extended by trying $26 \cdot m$ candidate words, building each costs $O(m)$, and copying a path to extend it costs $O(d)$. $P$ can grow quickly because paths that lead to dead ends are kept until their level ends.
+> Where $n$ is the number of words in `wordList`, $m$ is the length of each word, $d$ is the maximum number of words in any path explored, and $P$ is the number of partial paths created across all levels. Building the word set takes $O(n \cdot m)$ time and space. Each partial path tries $26 \cdot m$ candidate words, each costing $O(m)$ to build and hash. Copying a path of word references costs $O(d)$. In implementations that copy the strings too, replace the $d$ term in both bounds with $d \cdot m$. $P$ can grow quickly because paths that lead to dead ends are kept until their level ends.
 
 ---
 

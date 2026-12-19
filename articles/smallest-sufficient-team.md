@@ -1623,9 +1623,9 @@ class Solution {
 ### Time & Space Complexity
 
 - Time complexity: $O(2^m \cdot n)$
-- Space complexity: $O(2^m)$
+- Space complexity: $O(2^m + n)$
 
-> Where $m$ is the number of required skills and $n$ is the number of people.
+> Where $m$ is the number of required skills and $n$ is the number of people. The algorithm stores one mask per person in addition to the tables indexed by skill mask.
 
 ---
 

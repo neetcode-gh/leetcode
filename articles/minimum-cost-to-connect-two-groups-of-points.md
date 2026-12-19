@@ -367,7 +367,7 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(n^m \cdot n)$
+- Time complexity: $O(m \cdot n + n^m \cdot n)$
 - Space complexity: $O(m)$
 
 > Where $m$ is the number of points in the first group and $n$ is the number of points in the second group.
@@ -383,8 +383,8 @@ The recursion repeats work: after the first `i` points have chosen their links, 
 ### Algorithm
 
 1. Compute `minCol` as before and create `memo[i][mask]` filled with `-1` (not computed).
-2. In `dfs(i, mask)`, if `memo[i][mask]` is set, return it.
-3. Base case `i == m`: return the sum of `minCol[j]` for every column `j` not in `mask`.
+2. In `dfs(i, mask)`, if `i == m`, return the sum of `minCol[j]` for every column `j` missing from `mask`.
+3. If `memo[i][mask]` is set, return it.
 4. Otherwise take the minimum over `j` of `cost[i][j] + dfs(i + 1, mask | (1 << j))`, store it in `memo[i][mask]`, and return it.
 5. Return `dfs(0, 0)`.
 

@@ -1274,7 +1274,7 @@ class Solution {
 - Time complexity: $O(n)$
 - Space complexity: $O(n)$
 
-> Where $n$ is the length of `nums`. Each stack holds one entry per copy of its value in the window, so all stacks together hold at most `k` entries. Emptied stacks stay in the map, so the map can grow to the number of distinct values in `nums`.
+> Where $n$ is the length of `nums`. Each stack holds one entry per copy of its value in the window, so all stacks together hold at most `k` entries after each slide. Adding the next value before removing the outgoing value briefly raises the count to `k + 1`. Emptied stacks stay in the map, so the map can grow to the number of distinct values in `nums`.
 
 ---
 
