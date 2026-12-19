@@ -12,9 +12,9 @@ Before attempting this problem, you should be comfortable with:
 
 ### Intuition
 
-An event with an early end day has the fewest choices, so it should be handled first. Sort the events by end day. For each event in that order, give it the earliest day in `[start, end]` that no earlier event has taken. If every day in its range is already taken, we have to skip it.
+Sort the events by end day so we handle the earliest deadline first. Give each event the earliest free day in its range `[start, end]`. If every day in the range is already taken, skip the event. A boolean array tracks which days are taken.
 
-Taking the earliest free day keeps later days open for the events that come after, which is why this choice never hurts. A boolean array marks which days are used, and we scan forward from `start` until we find an open day.
+To see why this works, consider an optimal schedule that agrees with the choices so far. Suppose it puts the current event on a later day. We can move it to the earliest free day. If another event occupies that day in the optimal schedule, swap the two events. The other event has already started and its deadline is at least as late as the current event's, so it can use the later day. If the schedule omits the current event entirely, putting it on the chosen day displaces at most one event. Either way, we can keep the greedy choice without reducing the number of events attended.
 
 ### Algorithm
 
@@ -259,9 +259,9 @@ class Solution {
 ### Time & Space Complexity
 
 - Time complexity: $O(n \log n + n \cdot D)$
-- Space complexity: $O(D)$
+- Space complexity: $O(D + n)$
 
-> Where $n$ is the number of events and $D$ is the largest end day (at most $10^5$). Space is $O(D)$ for the `used` array, plus the stack space of the sort.
+> Where $n$ is the number of events and $D = 10^5$ is the maximum allowed day. The `used` array covers the full calendar even when all events end early. Sorting can use another $O(n)$ space, for example when Swift creates a sorted copy.
 
 ---
 

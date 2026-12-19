@@ -260,7 +260,7 @@ class Solution {
 - Time complexity: $O(q * (l + n))$
 - Space complexity: $O(n)$ extra space, ignoring the output array.
 
-> Where $n$ is the number of servers, $l$ is the length of `logs` and $q$ is the length of `queries`.
+> Where $n$ is the number of servers, $l$ is the length of `logs` and $q$ is the length of `queries`. The array versions initialize $n + 1$ entries for each query. The hash set versions take $O(q \cdot l)$ expected time and use $O(\min(n, l))$ extra space.
 
 ---
 
@@ -659,10 +659,10 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(l \log l + q \log q)$
+- Time complexity: $O(n + l \log l + q \log q)$
 - Space complexity: $O(n + q + l)$
 
-> Where $n$ is the number of servers, $l$ is the length of `logs` and $q$ is the length of `queries`.
+> Where $n$ is the number of servers, $l$ is the length of `logs` and $q$ is the length of `queries`. Initializing the request counters takes $O(n)$ time. After sorting, each log enters and leaves the window at most once.
 
 ---
 
@@ -670,7 +670,7 @@ class Solution {
 
 ### Treating the Interval as Half-Open
 
-Both ends of `[q - x, q]` are included. A log with time exactly `q - x` or exactly `q` makes the server busy. In the window, add logs with `time <= q` and remove only logs with `time < q - x`. Using a strict comparison on either side miscounts servers whose logs sit on the boundary.
+Both ends of `[q - x, q]` are included. Add logs with `time <= q` and remove only logs with `time < q - x`. For example, when `q = 15` and `x = 5`, logs at both `10` and `15` count. Using `time < q` to add logs would miss the one at `15`. Using `time <= q - x` to remove logs would discard the one at `10`.
 
 ### Answering Queries in the Given Order
 
