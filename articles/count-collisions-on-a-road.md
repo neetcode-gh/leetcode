@@ -403,7 +403,9 @@ class Solution {
 
 Look at which cars can never collide. Any `'L'` car at the very start has nothing on its left, so it drives off forever. Any `'R'` car at the very end has nothing on its right, so it also drives off. Once those are removed, the first remaining car is `'R'` or `'S'`, and the last is `'L'` or `'S'`.
 
-Every moving car in what is left will eventually be involved in a collision (a stationary car may never be hit, as in `"SS"`, but it never adds to the count). A moving car in the middle has something to its left that either blocks it or comes toward it, and something to its right that does the same. Collisions are counted per moving car (a head-on crash adds `2` for two moving cars, and a hit on a stationary car adds `1` for one moving car), while a stationary car never adds anything by itself. So the answer is simply the number of cars in the trimmed range that are not `'S'`.
+Every remaining `'R'` has an `'L'` or `'S'` somewhere to its right. It will hit an oncoming car or reach a stopped car, possibly one that stopped in an earlier collision. The same reasoning applies to each remaining `'L'` looking to its left.
+
+A head-on collision adds `2` for two moving cars. Hitting a stopped car adds `1` for one moving car. Each moving car stops at its first collision, so it contributes exactly once. Stationary cars contribute nothing, even when they are never hit, as in `"SS"`. We can therefore count the moving cars in the trimmed range.
 
 ### Algorithm
 
