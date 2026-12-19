@@ -794,4 +794,4 @@ If you keep adding values when a deeper level appears without clearing the sum c
 
 ### Forgetting That the Tree Can Be a Chain
 
-With up to $10^4$ nodes the tree can be a single path, so recursive DFS may go $10^4$ levels deep. That is fine for the limits here, but it is the reason BFS is the safer choice in languages with a small default stack.
+With up to $10^4$ nodes the tree can be a single path, so recursive DFS may go $10^4$ levels deep. That is past CPython's default recursion limit of `1000`, so the recursive version needs a raised limit (NeetCode's Python runner raises it for this problem), and deep recursion can also overflow a small default stack in other languages. BFS has no such limit.

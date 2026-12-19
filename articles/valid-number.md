@@ -3,7 +3,7 @@
 Before attempting this problem, you should be comfortable with:
 
 - **String Parsing** - Walking through a string character by character and classifying each one
-- **Edge Case Analysis** - Spotting inputs such as `"."`, `"4."` and `"7e"` that look valid but are not
+- **Edge Case Analysis** - Spotting inputs such as `"."`, `".e3"` and `"7e"` that look valid but are not
 - **Finite State Machines** - Modeling a pattern as states and transitions, which is how the last approach is built
 
 ---

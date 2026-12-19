@@ -494,7 +494,7 @@ Copying whole paths during the search wastes work on branches that never reach `
 
 First, run a BFS that only records, for each word, the list of **parents**: the words in the previous level that can step to it. A word reached from two different parents in the same level keeps both, which is exactly what represents multiple shortest routes. As before, the words of the current level are removed from the available set before the next level begins, so parent links only ever point exactly one level back. The BFS stops after the level that reaches `endWord`.
 
-Second, walk backward from `endWord` through the parent lists with backtracking. Every walk that reaches `beginWord` is one shortest ladder, and since parent lists only contain words that lie on valid shortest routes, nothing is wasted. Walking backward builds each path reversed, so we reverse it before saving.
+Second, walk backward from `endWord` through the parent lists with backtracking. Every walk that reaches `beginWord` is one shortest ladder. The parent lists can also hold words on branches that never reach `endWord`, but the walk starts at `endWord`, so it never visits them, and every parent it follows leads back to `beginWord`. Nothing is wasted. Walking backward builds each path reversed, so we reverse it before saving.
 
 ### Algorithm
 

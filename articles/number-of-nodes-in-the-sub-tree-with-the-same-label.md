@@ -3,7 +3,7 @@
 Before attempting this problem, you should be comfortable with:
 
 - **Trees as Graphs** - The tree arrives as an undirected edge list, so we build adjacency lists and treat node `0` as the root
-- **Depth First and Breadth First Search** - Visiting nodes in an order where every child is handled before its parent
+- **Depth First and Breadth First Search** - Traversing the tree, and handling every child before its parent (postorder in DFS, or BFS order reversed)
 - **Frequency Counting** - Tracking how many nodes of each of the 26 letters appear in a group of nodes
 
 ---

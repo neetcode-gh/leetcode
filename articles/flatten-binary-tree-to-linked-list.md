@@ -795,7 +795,7 @@ class Solution {
 
 To use only constant extra space, we need to avoid both a list and a recursion stack. Process the tree from the top, one node at a time, and rewire as we go.
 
-Suppose we are at a node `current` that has a left subtree. In preorder the entire left subtree comes right after `current`, and then `current`'s old right subtree comes after the last node of the left subtree. The last node of the left subtree in preorder is its rightmost node, so we find it by walking right from `current.left` as far as possible; call it `tail`.
+Suppose we are at a node `current` that has a left subtree. In preorder the entire left subtree comes right after `current`, and then `current`'s old right subtree comes after all of it. Walk right from `current.left` as far as possible and call the node we stop at `tail`. It has no right child, so the old right subtree can hang there. If `tail` still has a left child, that child is not lost: when the walk later reaches `tail`, the same step moves `tail`'s left subtree in between `tail` and the old right subtree, so the old right subtree still ends up after the whole left subtree.
 
 We then hang the old right subtree off `tail.right`, move the left subtree to `current.right`, and set `current.left` to null. Now `current` is correctly followed by the start of its left subtree, and we step to `current.right` and repeat. Each node is rewired exactly when we reach it, so after the loop the whole tree is a right-leaning list.
 

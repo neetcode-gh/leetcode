@@ -13,7 +13,7 @@ Before attempting this problem, you should be comfortable with:
 
 ### Intuition
 
-Coordinates go up to $10^9$, so we cannot look at every possible window start. But the total inside a window of fixed length $k$ only changes shape when an edge of the window crosses an edge of a segment. That means some best window either **starts exactly at the left end of a segment** or **ends exactly at the right end of a segment**. Sliding the window any other way can only lose coins or break even, so those two kinds of windows are the only candidates.
+Coordinates go up to $10^9$, so we cannot look at every possible window start. But the total inside a window of fixed length $k$ only changes shape when an edge of the window crosses an edge of a segment. Between two such crossings, sliding the window by one position adds one cell on the right and drops one on the left, so the total changes by the same amount at every step: it moves steadily up, down or not at all. A best window can therefore be slid in the non-decreasing direction until an edge meets a segment edge, which means some best window either **starts exactly at the left end of a segment** or **ends exactly at the right end of a segment**. Those two kinds of windows are the only candidates.
 
 To score a candidate quickly, sort the segments by left end and store `prefix[i]`, the coins held by the first `i` segments. Then define `upto(x)` as the number of coins at coordinates `<= x`: binary search for the last segment whose left end is `<= x`, take the prefix before it, and add the covered part of that segment, `min(x, r) - l + 1` bags times `c`. The coins in the window `[a, b]` are `upto(b) - upto(a - 1)`.
 

@@ -559,6 +559,7 @@ The answer is the largest candidate seen.
 
 class Solution:
     def amountOfTime(self, root: Optional[TreeNode], start: int) -> int:
+        sys.setrecursionlimit(200000)
         res = 0
 
         def dfs(node):
@@ -1004,3 +1005,7 @@ The `start` node is infected at minute `0`, so the first BFS level should not co
 ### Mixing Up the Heights When Merging at an Ancestor
 
 In the one-pass DFS, add the two sides with `abs(left) + abs(right)` only when one child holds `start`. If neither does, the node is just an ordinary subtree root and you must return its height instead of updating the answer.
+
+### Recursing Through a Deep Tree
+
+The tree can have up to `10^5` nodes in a single path, so the one-pass DFS can recurse `10^5` levels deep. That is far past CPython's default recursion limit of `1000`, so the Python solution raises the limit first. In other languages a recursion that deep can overflow a small default call stack, and the BFS approach avoids recursion entirely.

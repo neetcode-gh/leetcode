@@ -360,7 +360,7 @@ Comparing every pair of stones is wasteful. A stone is really just a link betwee
 
 The x-coordinates and y-coordinates both go from `0` to $10^4$, so we shift every column by `10001` to keep them from colliding with row numbers. Then one array of size `20002` covers all nodes.
 
-After all unions, each group contains at least one stone, and the answer is still `n - (number of groups)`. We count the groups by collecting the root of each stone's row node in a set.
+The array also holds a node for every row and column that has no stone, and each of those stays a group of its own. Only the groups that contain a stone count, and the answer is still `n - (number of those groups)`. We count them by collecting the root of each stone's row node in a set.
 
 ### Algorithm
 

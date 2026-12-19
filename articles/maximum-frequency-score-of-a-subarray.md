@@ -895,9 +895,9 @@ class Solution {
 ### Time & Space Complexity
 
 - Time complexity: $O(n \log k)$
-- Space complexity: $O(k)$
+- Space complexity: $O(n)$
 
-> Where $n$ is the length of `nums` and $k$ is the window size.
+> Where $n$ is the length of `nums` and $k$ is the window size. Counts that drop to zero stay in the map, so it can grow to the number of distinct values in `nums`.
 
 ---
 
@@ -1167,19 +1167,16 @@ class Solution {
 
         for i in 0..<nums.count {
             let x = nums[i]
-            var stack = powers[x, default: []]
-            let prev = stack.last ?? 0
-            let cur = stack.isEmpty ? x : prev * x % MOD
-            stack.append(cur)
-            powers[x] = stack
+            let last = powers[x]?.last
+            let prev = last ?? 0
+            let cur = last.map { $0 * x % MOD } ?? x
+            powers[x, default: []].append(cur)
             score = ((score - prev + cur) % MOD + MOD) % MOD
 
             if i >= k {
                 let y = nums[i - k]
-                var old = powers[y, default: []]
-                let top = old.removeLast()
-                powers[y] = old
-                let below = old.last ?? 0
+                let top = powers[y]!.removeLast()
+                let below = powers[y]!.last ?? 0
                 score = ((score - top + below) % MOD + MOD) % MOD
             }
 

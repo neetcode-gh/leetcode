@@ -84,9 +84,10 @@ class Solution:
  */
 
 class Solution {
-    private List<Integer> vals = new ArrayList<>();
+    private List<Integer> vals;
 
     public TreeNode sortedListToBST(ListNode head) {
+        vals = new ArrayList<>();
         while (head != null) {
             vals.add(head.val);
             head = head.next;
@@ -224,9 +225,10 @@ class Solution {
  */
 
 public class Solution {
-    private List<int> vals = new List<int>();
+    private List<int> vals;
 
     public TreeNode SortedListToBST(ListNode head) {
+        vals = new List<int>();
         while (head != null) {
             vals.Add(head.val);
             head = head.next;

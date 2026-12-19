@@ -4,7 +4,7 @@ Before attempting this problem, you should be comfortable with:
 
 - **Greedy Algorithms** - Building a lexicographically smallest answer by choosing the best letter available at each position
 - **Hash Maps / Frequency Arrays** - Counting letters and recording the last index of each one
-- **Monotonic Stack** - Keeping a stack in increasing order and popping larger letters that can be placed again later
+- **Monotonic Stack** - Popping a larger letter off the stack when a smaller one arrives, as long as the larger one appears again later
 
 ---
 
