@@ -1099,6 +1099,10 @@ class Solution {
 
 ## Common Pitfalls
 
+### Hitting Python's Recursion Limit
+
+Even a path of 1,000 zeros has 1,000 levels. The first two approaches can exceed Python's default recursion limit on that path. The NeetCode driver calls `sys.setrecursionlimit(20000)` before running the solution. When running locally, import `sys` and make the same call, or use the iterative DFS in approach 3.
+
 ### Counting Non-Leaf Nodes
 
 A node with one child is not a leaf. Returning `cur` whenever either child is `null` adds partial paths to the answer. Only add the value when both children are `null`, as in `[0,0,1,null,1,1]` where the root's left child has a single child.

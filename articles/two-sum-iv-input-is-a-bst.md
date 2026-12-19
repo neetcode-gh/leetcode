@@ -1312,6 +1312,10 @@ class Solution {
 
 ## Common Pitfalls
 
+### Assuming the Tree Is Balanced
+
+A BST can be a chain of 10,000 nodes. All three Python approaches use a recursive traversal, even though the complement search in approach 3 is iterative. The NeetCode driver calls `sys.setrecursionlimit(20000)` to handle this depth. If you run the code locally, import `sys` and make the same call before traversing the tree, or use an explicit stack.
+
 ### Pairing a Node With Itself
 
 If `k` is twice a node's value, a lookup for `k - val` finds that very node. The two nodes must be different, so either check before inserting into the set, or confirm the found node is not the current one. The third example, `[1,0,3]` with `k = 6`, has to return `false`.

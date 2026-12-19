@@ -632,6 +632,10 @@ class PeekingIterator {
 
 ## Common Pitfalls
 
+### Skipping the First Element in C#
+
+The C# driver calls `MoveNext()` once before it passes the nonempty iterator to the constructor. Both approaches can read `Current` immediately. Calling `MoveNext()` again in the constructor would skip the first value. If you create your own enumerator with `GetEnumerator()`, call `MoveNext()` and check that it returns `true` before passing it in.
+
 ### Calling `next()` on the Wrapped Iterator When `peek()` Is Called Twice
 
 If `peek()` is implemented by taking a value from the wrapped iterator each time, the second `peek()` skips an element. Take the value once, store it, and return the stored value on every later `peek()`.

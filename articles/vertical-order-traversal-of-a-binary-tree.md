@@ -967,6 +967,10 @@ class Solution {
 
 ## Common Pitfalls
 
+### Hitting Python's Recursion Limit
+
+A chain of 1,000 nodes can exceed Python's default recursion limit in the DFS approach. The NeetCode driver calls `sys.setrecursionlimit(10000)` before the traversal. To run DFS locally, import `sys` and make the same call. The BFS approach uses a queue and needs no recursion.
+
 ### Ordering Ties by Visit Order Instead of by Value
 
 Two nodes in the same row and column must appear in increasing order of value, regardless of whether a DFS or BFS reached them first. In `[8,4,12,2,9,6,14]`, both `9` and `6` sit at `(2, 0)` and `6` must come first even though `9` is found first. Always include the value in the sort key.

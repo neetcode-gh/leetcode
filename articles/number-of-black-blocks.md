@@ -208,12 +208,15 @@ public class Solution {
 
 ```go
 func countBlackBlocks(m int, n int, coordinates [][]int) []int64 {
-    black := make(map[int]bool)
+    key := func(row, col int) int64 {
+        return int64(row)*int64(n) + int64(col)
+    }
+    black := make(map[int64]bool)
     for _, c := range coordinates {
-        black[c[0]*n+c[1]] = true
+        black[key(c[0], c[1])] = true
     }
 
-    seen := make(map[int]bool)
+    seen := make(map[int64]bool)
     res := make([]int64, 5)
 
     for _, c := range coordinates {
@@ -222,15 +225,15 @@ func countBlackBlocks(m int, n int, coordinates [][]int) []int64 {
                 if a < 0 || b < 0 || a >= m-1 || b >= n-1 {
                     continue
                 }
-                key := a*n + b
-                if seen[key] {
+                block := key(a, b)
+                if seen[block] {
                     continue
                 }
-                seen[key] = true
+                seen[block] = true
                 cnt := 0
                 for da := 0; da < 2; da++ {
                     for db := 0; db < 2; db++ {
-                        if black[(a+da)*n+(b+db)] {
+                        if black[key(a+da, b+db)] {
                             cnt++
                         }
                     }
@@ -557,12 +560,12 @@ public class Solution {
 
 ```go
 func countBlackBlocks(m int, n int, coordinates [][]int) []int64 {
-    blocks := make(map[int]int)
+    blocks := make(map[int64]int)
     for _, c := range coordinates {
         for a := c[0] - 1; a <= c[0]; a++ {
             for b := c[1] - 1; b <= c[1]; b++ {
                 if a >= 0 && b >= 0 && a < m-1 && b < n-1 {
-                    blocks[a*n+b]++
+                    blocks[int64(a)*int64(n)+int64(b)]++
                 }
             }
         }
