@@ -686,4 +686,4 @@ When an `'R'` meets an `'L'`, both cars are moving, so the collision adds `2`. O
 
 ### Forgetting That Crashed Cars Become Walls
 
-After two cars collide they stay where they are, and any later car that reaches that spot also collides. In `"RRL"` the second `'R'` crashes into the pair, so the total is `3`, not `2`. A solution that only matches adjacent `"RL"` pairs misses these chain reactions.
+After two cars collide they stay where they are, and any later car that reaches that spot also collides. In `"RRL"` the first `'R'` crashes into the stopped pair, so the total is `3`, not `2`. A solution that only matches adjacent `"RL"` pairs misses these chain reactions.

@@ -21,9 +21,9 @@ Doing this independently for every query is the most direct solution: scan all l
 
 1. Create the result array `res` with one entry per query.
 2. For each query `q`:
-    - Create a `busy` array of size `n + 1` filled with `false`, and set `count = 0`.
-    - For each log `[server, time]`, if `q - x <= time <= q` and the server is not yet marked, mark it and increase `count`.
-    - Store `n - count` in `res`.
+    - Start with no server marked busy (a set, or a boolean array of size `n + 1` with a counter).
+    - For each log `[server, time]` with `q - x <= time <= q`, mark the server as busy if it is not already.
+    - Store `n` minus the number of busy servers in `res`.
 3. Return `res`.
 
 ::tabs-start
@@ -660,7 +660,7 @@ class Solution {
 ### Time & Space Complexity
 
 - Time complexity: $O(l \log l + q \log q)$
-- Space complexity: $O(n + q)$
+- Space complexity: $O(n + q + l)$
 
 > Where $n$ is the number of servers, $l$ is the length of `logs` and $q$ is the length of `queries`.
 

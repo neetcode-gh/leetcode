@@ -1006,7 +1006,7 @@ class Solution {
 - Time complexity: $O(n \log n)$
 - Space complexity: $O(\log n)$
 
-> Where $n$ is the number of nodes in the list. The recursion is $O(\log n)$ deep because each call halves the list, and every level of the recursion scans $n$ nodes in total.
+> Where $n$ is the number of nodes in the list. The recursion is $O(\log n)$ deep because each call halves the list, and every level of the recursion scans $n$ nodes in total. The Rust version finds the same middle node by counting the list's length and walking halfway, since two pointers into one owned list are awkward in Rust.
 
 ---
 

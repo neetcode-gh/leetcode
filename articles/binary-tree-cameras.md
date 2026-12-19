@@ -948,7 +948,7 @@ After the DFS, the root can still be `NOT_MONITORED` because it has no parent to
 
 ### Placing Cameras on Leaves
 
-A camera on a leaf covers only the leaf and its parent. A camera on the leaf's parent covers strictly more, so the greedy approach places cameras one level above the leaves. Starting from the leaves and putting cameras on them gives a larger count than necessary.
+A camera on a leaf covers only the leaf and its parent. A camera on the leaf's parent covers at least as much, so the greedy approach places cameras one level above the leaves. Starting from the leaves and putting cameras on them can give a larger count than necessary.
 
 ### Treating Empty Children as Unmonitored
 

@@ -12,7 +12,7 @@ Before attempting this problem, you should be comfortable with:
 
 ### Intuition
 
-Every tower wants to be as tall as possible. If we handle the towers from the largest limit to the smallest, each tower can take the tallest height not above its limit that no earlier tower has used. A tower with a smaller limit can only compete for heights that are also available to it, so serving the larger limits first never blocks a tower that could not have been blocked anyway.
+Every tower wants to be as tall as possible. If we handle the towers from the largest limit to the smallest, each tower can take the tallest height not above its limit that no earlier tower has used. Any height a tower with a smaller limit can use is also open to a tower with a larger limit. If a solution gave a smaller-limit tower a taller height than a larger-limit tower, swapping the two heights would keep both within their limits and keep the total the same, so letting the larger limits pick first loses nothing.
 
 To find that height, we start at the limit and walk down one unit at a time while the height is in a hash set of used heights. If we walk down to `0`, the tower has no valid height and the answer is `-1`.
 

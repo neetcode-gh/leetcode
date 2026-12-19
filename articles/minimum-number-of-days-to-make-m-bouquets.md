@@ -24,7 +24,7 @@ If the garden has fewer than `m * k` flowers, no day works. We compare `m > n / 
 2. Sort the bloom days in increasing order (repeated days can be skipped).
 3. For each day `d` in that order:
     - Set `bouquets = 0` and `run = 0`.
-    - For each flower, if `bloomDay[i] <= d`, increment `run`. If `run == k`, increment `bouquets` and reset `run = 0`. Otherwise reset `run = 0`.
+    - For each flower, if `bloomDay[i] <= d`, increment `run`. If `run == k`, increment `bouquets` and reset `run = 0`. If `bloomDay[i] > d`, reset `run = 0`.
     - If `bouquets >= m`, return `d`.
 4. Return `-1`.
 

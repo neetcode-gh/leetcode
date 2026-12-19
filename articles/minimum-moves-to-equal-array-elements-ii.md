@@ -238,7 +238,7 @@ So we sort `nums`, take the middle element, and add up the distances to it. For 
 
 1. Sort `nums`.
 2. Let `median = nums[n / 2]`.
-3. Sum `|num - median|` over every `num` in `nums`, using a 64-bit integer for differences.
+3. Sum `|num - median|` over every `num` in `nums`.
 4. Return the sum.
 
 ::tabs-start
@@ -428,7 +428,7 @@ Splitting out the values equal to the pivot keeps the algorithm fast when the ar
     - Partition `nums[lo..hi]` into `< pivot`, `== pivot` and `> pivot`, with the equal block at indices `lt` to `gt`.
     - If `k < lt`, set `hi = lt - 1`. If `k > gt`, set `lo = gt + 1`. Otherwise stop.
 3. Let `median = nums[k]`.
-4. Sum `|num - median|` over every `num` in `nums`, using a 64-bit integer for differences, and return the sum.
+4. Sum `|num - median|` over every `num` in `nums`, and return the sum.
 
 ::tabs-start
 
@@ -877,13 +877,13 @@ class Solution {
 
 ## Common Pitfalls
 
-### Integer Overflow in the Difference
+### Integer Overflow in the Total
 
-Values range from `-10^9` to `10^9`, so `num - median` can reach `2 * 10^9`, which does not fit in a signed 32-bit integer. Convert to a 64-bit type before subtracting, and accumulate the total in 64 bits as well.
+Values range from `-10^9` to `10^9`, so a single difference reaches at most `2 * 10^9`, which still fits in a signed 32-bit integer, and the answer itself fits as well. But the brute force also totals the cost of targets far from the median, and those sums can reach about `2 * 10^14`. Accumulate them in a 64-bit type.
 
 ### Using the Mean Instead of the Median
 
-The mean minimizes the sum of squared distances, not the sum of absolute distances. For `[1, 2, 3, 100]` the mean is `26.5`, which costs `147` moves, while the median `3` costs only `100`. A single huge outlier drags the mean far from where most elements sit, while the median ignores it.
+The mean minimizes the sum of squared distances, not the sum of absolute distances. For `[1, 2, 3, 102]` the mean is `27`, which costs `150` moves, while the median `3` costs only `102`. A single huge outlier drags the mean far from where most elements sit, while the median ignores it.
 
 ### Worrying About Even-Length Arrays
 

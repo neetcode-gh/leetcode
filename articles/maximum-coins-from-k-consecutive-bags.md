@@ -862,7 +862,7 @@ class Solution {
 
 ### Overflowing 32-Bit Integers
 
-A single segment can hold up to $10^9 \cdot 1000 = 10^{12}$ coins, and the total over many segments is larger still. Prefix sums, window totals and the multiplication `(r - l + 1) * c` must all use 64-bit integers, including the coordinate `l + k - 1`, which can exceed $2^{31} - 1$.
+A single segment can hold up to $10^9 \cdot 1000 = 10^{12}$ coins, and the total over many segments is larger still. Prefix sums, window totals and the multiplication `(r - l + 1) * c` must all use 64-bit integers. The coordinates themselves, such as `l + k - 1`, stay below $2 \cdot 10^9$ and fit in a 32-bit integer.
 
 ### Counting a Partially Covered Segment Fully
 
@@ -870,4 +870,4 @@ A window edge usually lands in the middle of a segment. Only the bags inside the
 
 ### Only Trying Windows That Start at a Segment
 
-Checking just the windows that begin at some `l_i` misses cases where the best window ends exactly at a right edge, such as a short, rich segment preceded by a long empty gap. You need both kinds of candidates, either explicitly or by running the scan on the mirrored coordinates.
+Checking just the windows that begin at some `l_i` misses cases where the best window ends exactly at a right edge, such as a short, rich segment preceded by other coins and followed by an empty gap. For `coins = [[1,10,1],[11,11,100]]` and `k = 5`, the best window is `[7, 11]` with `104` coins, but the windows that start at a segment give at most `100`. You need both kinds of candidates, either explicitly or by running the scan on the mirrored coordinates.

@@ -435,4 +435,4 @@ If you add a letter to the set before testing whether it is already there, every
 
 ### Wrong Type for the Return Value
 
-The function returns a single letter, not a count or an index. In languages with a character type, such as Java, C++, Kotlin and Rust, return that character. In JavaScript and TypeScript it is a one-character string.
+The function returns a single letter, not a count or an index. In languages with a character type (Java, C++, C#, Kotlin, Swift and Rust) return that character, and in Go return it as a `byte`. In JavaScript and TypeScript it is a one-character string.

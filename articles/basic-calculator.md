@@ -435,7 +435,7 @@ class Solution:
 ```java
 public class Solution {
     public int calculate(String s) {
-        int res = 0;
+        long res = 0;
         int num = 0;
         int sign = 1;
         Deque<Integer> stack = new ArrayDeque<>();
@@ -457,7 +457,7 @@ public class Solution {
             }
         }
 
-        return res + sign * num;
+        return (int) (res + sign * num);
     }
 }
 ```
@@ -466,7 +466,7 @@ public class Solution {
 class Solution {
 public:
     int calculate(string s) {
-        int res = 0;
+        long long res = 0;
         int num = 0;
         int sign = 1;
         stack<int> st;
@@ -488,7 +488,7 @@ public:
             }
         }
 
-        return res + sign * num;
+        return (int) (res + sign * num);
     }
 };
 ```
@@ -530,7 +530,7 @@ class Solution {
 ```csharp
 public class Solution {
     public int Calculate(string s) {
-        int res = 0;
+        long res = 0;
         int num = 0;
         int sign = 1;
         Stack<int> stack = new Stack<int>();
@@ -552,7 +552,7 @@ public class Solution {
             }
         }
 
-        return res + sign * num;
+        return (int) (res + sign * num);
     }
 }
 ```
@@ -592,7 +592,7 @@ func calculate(s string) int {
 ```kotlin
 class Solution {
     fun calculate(s: String): Int {
-        var res = 0
+        var res = 0L
         var num = 0
         var sign = 1
         val stack = IntArray(s.length + 2)
@@ -615,7 +615,7 @@ class Solution {
             }
         }
 
-        return res + sign * num
+        return (res + sign * num).toInt()
     }
 }
 ```
@@ -653,7 +653,7 @@ class Solution {
 ```rust
 impl Solution {
     pub fn calculate(s: String) -> i32 {
-        let mut res = 0;
+        let mut res: i64 = 0;
         let mut num = 0;
         let mut sign = 1;
         let mut stack: Vec<i32> = vec![1];
@@ -662,14 +662,14 @@ impl Solution {
             match c {
                 b'0'..=b'9' => num = num * 10 + (c - b'0') as i32,
                 b'+' | b'-' => {
-                    res += sign * num;
+                    res += (sign * num) as i64;
                     num = 0;
                     let outer = *stack.last().unwrap();
                     sign = if c == b'+' { outer } else { -outer };
                 }
                 b'(' => stack.push(sign),
                 b')' => {
-                    res += sign * num;
+                    res += (sign * num) as i64;
                     num = 0;
                     stack.pop();
                 }
@@ -677,7 +677,7 @@ impl Solution {
             }
         }
 
-        res + sign * num
+        (res + (sign * num) as i64) as i32
     }
 }
 ```

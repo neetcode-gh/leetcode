@@ -4,7 +4,7 @@ Before attempting this problem, you should be comfortable with:
 
 - **Greedy Algorithms** - Processing the array from right to left and making the best local choice for each element
 - **Ceiling Division** - Computing $\lceil x / y \rceil$ with integer arithmetic
-- **Integer Overflow** - Keeping products and operation counts in 64-bit types
+- **Integer Overflow** - Keeping a large operation count in a 64-bit type
 
 ---
 
@@ -464,10 +464,10 @@ class Solution {
 
 Each element's allowed size depends on the elements after it, and the last element never needs to change. Processing from the right fixes the bound `limit` before the current element is split. A left-to-right pass has no such bound and can't decide how to split.
 
-### Splitting into Unequal Pieces
+### Splitting Into Unequal Pieces
 
 After choosing the number of parts, make the pieces as equal as possible. The smallest piece is then `nums[i] // parts`, the largest value it can have, which leaves the most room for the elements on the left. For example, `9` into `3` parts under limit `4` should be `3, 3, 3` rather than `4, 4, 1`, because the leading `1` would force more splits further left.
 
 ### Overflow in the Loop or the Ceiling Formula
 
-Values go up to `10^9`, so `nums[i] + limit - 1` and `parts * limit` can exceed the 32-bit range, and the total operation count can reach about `10^14`. Keep `limit`, `parts` and the result in 64-bit variables. The starters return a 64-bit type for this reason.
+Values go up to `10^9`, so `nums[i] + limit - 1` and `parts * limit` stay below `2 * 10^9` and fit in a 32-bit integer, but the total operation count can reach about `10^14`. Keep the result in a 64-bit variable. The starters return a 64-bit type for this reason.

@@ -403,11 +403,11 @@ class Solution {
 
 ---
 
-## 2. Reverse Postorder
+## 2. Reverse Preorder
 
 ### Intuition
 
-We can avoid the extra list by building the linked list from the back. The last node in preorder is the rightmost-deepest node, and every node's `right` pointer must end up at the node that follows it in preorder.
+We can avoid the extra list by building the linked list from the back. The last node in preorder is the leaf reached by always following the right child when there is one and the left child otherwise, and every node's `right` pointer must end up at the node that follows it in preorder.
 
 If we visit the nodes in the exact reverse of preorder (right subtree, then left subtree, then the node), then when we reach a node, the node that should come after it has just been processed. Keep a pointer `prev` to the most recently processed node. For the current node, set `right = prev`, `left = null`, and then move `prev` to the current node.
 

@@ -14,7 +14,7 @@ Before attempting this problem, you should be comfortable with:
 
 Every consecutive subarray is either a single element, or it keeps the same step (`+1` everywhere or `-1` everywhere). So for each starting index `i`, we can start with the single element `[nums[i]]`, then look at `nums[i + 1] - nums[i]`. If it is `1` or `-1`, that step is locked in, and we keep extending to the right for as long as the next difference equals the same step. Each extension is a new consecutive subarray, and we add its running sum to the answer.
 
-The running sum of one start index can reach about `10^10`, so it needs a 64-bit integer. The answer is reduced modulo `10^9 + 7` as we go.
+The running sum of one start index can reach about `5 * 10^9`, so it needs a 64-bit integer. The answer is reduced modulo `10^9 + 7` as we go.
 
 ### Algorithm
 
@@ -685,4 +685,4 @@ A consecutive subarray must keep the same step all the way through. `[1, 2, 1]` 
 
 ### Integer Overflow
 
-The sum of a long run is as large as about `10^10`, and `upCount * nums[i]` is too large for a 32-bit integer. Use 64-bit integers for the counts and sums in Java, C++, C#, Kotlin and Rust, and reduce modulo `10^9 + 7` while accumulating.
+The sum of a long run is as large as about `5 * 10^9`, and `upCount * nums[i]` is too large for a 32-bit integer. Use 64-bit integers for the counts and sums in Java, C++, C#, Kotlin and Rust, and reduce modulo `10^9 + 7` while accumulating.

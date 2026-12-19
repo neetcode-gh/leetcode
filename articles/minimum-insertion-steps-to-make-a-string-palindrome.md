@@ -593,7 +593,7 @@ class Solution {
 
 ## Common Pitfalls
 
-### Inserting into the Wrong Place
+### Inserting Into the Wrong Place
 
 When the ends differ, the inserted character must mirror one end on the opposite side: add a copy of `s[r]` before `s[l]`, or a copy of `s[l]` after `s[r]`. Adding characters anywhere else cannot pair the mismatched end, so only the two recursive options `(l + 1, r)` and `(l, r - 1)` need to be considered.
 
@@ -601,6 +601,6 @@ When the ends differ, the inserted character must mirror one end on the opposite
 
 A substring of length `0` or `1` is already a palindrome and costs `0`. Using `l == r` as the only base case misses the empty range reached when `s[l] == s[r]` for adjacent characters, giving `l > r`. Use `l >= r`.
 
-### Taking the Minimum Even when the Ends Match
+### Taking the Minimum Even When the Ends Match
 
 If `s[l] == s[r]`, pairing them is always at least as good as inserting a character. Also trying the two insertion options there is unnecessary, and forgetting the matching case entirely would overcount insertions.

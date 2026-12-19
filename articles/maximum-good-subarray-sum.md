@@ -598,4 +598,4 @@ If you start `res` at a very small number and forget to convert it when nothing 
 
 ### Overflowing 32-Bit Integers
 
-A sum of up to $10^5$ values of magnitude $10^9$ reaches about $10^{14}$, and `nums[j] + k` can reach $2 \cdot 10^9$. Use a 64-bit type for the prefix sum and for the target values in languages with fixed-width integers.
+A sum of up to $10^5$ values of magnitude $10^9$ reaches about $10^{14}$. Use a 64-bit type for the prefix sums and the answer in languages with fixed-width integers. The targets `nums[j] - k` and `nums[j] + k` stay within $\pm 2 \cdot 10^9$ and fit in a 32-bit integer.

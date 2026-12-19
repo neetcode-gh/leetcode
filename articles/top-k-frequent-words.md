@@ -637,4 +637,4 @@ A min-heap that keeps the best `k` words pops its worst entry first. If you appe
 
 ### Sorting by Count Alone
 
-A sort or heap that looks only at the count leaves equal-count words in whatever order the hash map happens to iterate, so the answer changes from run to run. Always include the word itself as the second sort key.
+A sort or heap that looks only at the count leaves equal-count words in hash-map order instead of alphabetical order, which gives a wrong answer. In Example 2, `"dog"` and `"cat"` both appear twice, and a stable count-only sort in Python returns `["dog","cat","bird"]` instead of `["cat","dog","bird"]`. Always include the word itself as the second sort key.

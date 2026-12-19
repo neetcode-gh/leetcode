@@ -436,12 +436,12 @@ The fix is to discard the group after its first use. Once we take `groups[arr[i]
 ### Algorithm
 
 1. Build `groups`, mapping each value to the list of indices holding it.
-2. Mark index `0` as visited, set `frontier = [0]` and `steps = 0`.
-3. While `frontier` is not empty:
-    - For each index `i` in it, if `i` is the last index, return `steps`.
-    - Remove `groups[arr[i]]` from the map (use an empty list if it was already removed).
-    - Look at `i - 1`, `i + 1` and every index from the removed group. Each one that is in range and not visited gets marked visited and added to the next frontier.
-    - Replace `frontier` with the next frontier and increase `steps`.
+2. Mark index `0` as visited, put it in a queue `q` (some languages keep a list per level instead) and set `steps = 0`.
+3. While `q` is not empty, process the indices currently in it (one BFS level):
+    - For each index `i`, if `i` is the last index, return `steps`.
+    - Remove `groups[arr[i]]` from the map, or clear its list (use an empty list if it was already removed).
+    - Look at `i - 1`, `i + 1` and every index from the removed group. Each one that is in range and not visited gets marked visited and added to `q`.
+    - After the level, increase `steps`.
 4. Return `-1` if the loop ends.
 
 ::tabs-start
@@ -450,9 +450,9 @@ The fix is to discard the group after its first use. Once we take `groups[arr[i]
 class Solution:
     def minJumps(self, arr: List[int]) -> int:
         n = len(arr)
-        indices = defaultdict(list)
+        groups = defaultdict(list)
         for i, value in enumerate(arr):
-            indices[value].append(i)
+            groups[value].append(i)
 
         visited = [False] * n
         visited[0] = True
@@ -463,7 +463,7 @@ class Solution:
                 i = q.popleft()
                 if i == n - 1:
                     return steps
-                for j in [i - 1, i + 1] + indices.pop(arr[i], []):
+                for j in [i - 1, i + 1] + groups.pop(arr[i], []):
                     if 0 <= j < n and not visited[j]:
                         visited[j] = True
                         q.append(j)

@@ -942,7 +942,7 @@ class Solution {
 
 ### Breaking Ties in the Wrong Order
 
-When the two greater-counts match, the element goes to the array with fewer elements, and only if the lengths are also equal does it go to `arr1`. Checking `arr1` first, or comparing lengths with the wrong direction, produces a different split on inputs like `[3,3,3,3]`.
+When the two greater-counts match, the element goes to the array with fewer elements, and only if the lengths are also equal does it go to `arr1`. Checking `arr1` first, or comparing lengths with the wrong direction, produces a different split. In Example 1, `[2,1,3,3]`, the correct result is `[2,3,1,3]`, but sending ties to `arr1` first gives `[2,3,3,1]`.
 
 ### Forgetting to Compress Values
 

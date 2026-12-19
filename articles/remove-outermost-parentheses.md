@@ -601,7 +601,7 @@ class Solution {
 
 ### Updating the Depth at the Wrong Time
 
-For `'('` the check must happen before incrementing the depth, and for `')'` it must happen after decrementing. Mixing the order either keeps the outer `'('` or drops an inner `')'`. Checking `depth > 0` at the right moment is what separates the outer pair from the rest.
+For `'('` the check must happen before incrementing the depth, and for `')'` it must happen after decrementing. Mixing the order keeps the outer `'('` or the outer `')'`. Checking `depth > 0` at the right moment is what separates the outer pair from the rest.
 
 ### Removing the First and Last Characters of the Whole String
 

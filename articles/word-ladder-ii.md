@@ -479,10 +479,10 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(P \cdot m^2)$
+- Time complexity: $O(P \cdot (m^2 + d))$
 - Space complexity: $O(P \cdot d)$
 
-> Where $m$ is the length of each word, $d$ is the length of a shortest ladder, and $P$ is the total number of partial paths created across all levels. Each path is extended by trying $26 \cdot m$ candidate words, and building each costs $O(m)$. $P$ can grow quickly because paths that lead to dead ends are kept until their level ends.
+> Where $m$ is the length of each word, $d$ is the length of a shortest ladder, and $P$ is the total number of partial paths created across all levels. Each path is extended by trying $26 \cdot m$ candidate words, building each costs $O(m)$, and copying a path to extend it costs $O(d)$. $P$ can grow quickly because paths that lead to dead ends are kept until their level ends.
 
 ---
 
@@ -1175,7 +1175,7 @@ class Solution {
 - Time complexity: $O(n \cdot m^2 + W)$
 - Space complexity: $O(n \cdot m + W)$
 
-> Where $n$ is the number of words in `wordList`, $m$ is the length of each word, and $W$ is the total number of words across all returned ladders. The BFS visits each word once and tries $26 \cdot m$ candidates, each costing $O(m)$ to build and hash. The parent lists hold $O(n)$ edges per level boundary, and the backtracking only walks paths that reach `beginWord`, so its cost is proportional to the output.
+> Where $n$ is the number of words in `wordList`, $m$ is the length of each word, and $W$ is the total number of words across all returned ladders. The BFS visits each word once and tries $26 \cdot m$ candidates, each costing $O(m)$ to build and hash. The parent lists hold $O(n \cdot m)$ edges in total, since each word has at most $25 \cdot m$ neighbors, and the backtracking only walks paths that reach `beginWord`, so its cost is proportional to the output.
 
 ---
 

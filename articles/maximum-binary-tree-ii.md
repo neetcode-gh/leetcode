@@ -632,11 +632,11 @@ class Solution {
 
 ### Putting the New Node on the Wrong Side
 
-The new value is appended to the end of the array, so it can never be placed to the left of an existing node's value unless it becomes the root. When `val` is the new maximum, the old tree goes in its **left** child, never its right.
+The new value is appended to the end of the array, so it can never be placed to the left of an existing node's value. When `val` is the new maximum, the old tree goes in its **left** child, never its right.
 
 ### Dropping the Smaller Subtree
 
-When `val` lands in the middle of the right spine, the subtree that used to hang there must not be discarded. In `[8,null,4,2]` with `val = 3`, node `4` keeps `2` as its left child and gets `3` on its right.
+When `val` lands in the middle of the right spine, the subtree that used to hang there must not be discarded. In Example 1, inserting `5` into `[9,1,7,null,null,3,2]` replaces `7`'s right child `2` with the new node, and `2` must become the new node's left child, giving `[9,1,7,null,null,3,5,null,null,2]`.
 
 ### Using the Wrong Comparison
 

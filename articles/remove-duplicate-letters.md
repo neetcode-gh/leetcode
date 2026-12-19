@@ -365,7 +365,7 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(26 * n)$
+- Time complexity: $O(26 \cdot n)$
 - Space complexity: $O(n)$
 
 > Where $n$ is the length of the string `s`.
@@ -739,6 +739,6 @@ When a letter is already in the result, the earlier copy is already in the best 
 
 When a letter is popped from the stack it has to be marked as not seen, because it will be pushed again at a later copy. If `seen` keeps the old mark, that later copy gets skipped and the letter vanishes from the answer.
 
-### Comparing Letters Instead of Counting Choices
+### Ignoring the Original Order of the Letters
 
 Simply sorting the distinct letters ignores the original order, and picking the smallest letter anywhere in the string can strand letters that only appear before it. The first letter you pick must have every remaining distinct letter at or after it.

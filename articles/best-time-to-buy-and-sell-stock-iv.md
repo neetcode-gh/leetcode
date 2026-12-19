@@ -483,6 +483,6 @@ A transaction is a buy followed by a sell. If you spend a unit of `t` on both th
 
 Buying costs money, so a buy state that starts at `0` would claim a free share and produce profit out of nothing. Initialize the buy values to `-prices[0]` (or negative infinity) so only real purchases count.
 
-### Mixing up the Transaction Index in the Transition
+### Mixing Up the Transaction Index in the Transition
 
 The `t`-th purchase must build on the profit after `t - 1` completed transactions, `sell[t - 1]`, not `sell[t]`. Using the wrong index lets a purchase reuse a transaction that was already spent, which overstates the answer when `k` is small.

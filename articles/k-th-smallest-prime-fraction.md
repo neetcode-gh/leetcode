@@ -898,7 +898,7 @@ class Solution {
 - Time complexity: $O(n \log m)$
 - Space complexity: $O(1)$
 
-> Where $n$ is the length of `arr` and $m$ is the precision of the search, that is, the number of halvings needed before `mid` separates two neighboring fractions. The smallest gap between two distinct fractions is about $1 / (3 \cdot 10^4)^2$, so $\log m$ is roughly $30$.
+> Where $n$ is the length of `arr` and $m$ is the inverse of the search precision. The smallest gap between two distinct fractions is about $1 / (3 \cdot 10^4)^2$, so $m$ is about $9 \cdot 10^8$ and the search needs roughly $\log m \approx 30$ halvings before `mid` separates two neighboring fractions.
 
 ---
 

@@ -612,14 +612,14 @@ class Solution {
 
 ## Common Pitfalls
 
-### Forgetting That Not Modifying is Allowed
+### Forgetting That Not Modifying Is Allowed
 
 Modifying a window can make the profit worse, as in `prices = [5,4,3]` with `strategy = [1,1,0]`. Start the best change at `0` instead of at the first window's change, so an unhelpful modification is never forced.
 
 ### Integer Overflow
 
-With up to $10^5$ days and prices up to $10^5$, the profit can reach $10^{10}$, which does not fit in a 32-bit integer. Use `long` (or the 64-bit type in your language) for the totals and prefix sums, and widen before multiplying `strategy[i] * prices[i]`.
+With up to $10^5$ days and prices up to $10^5$, the profit can reach $10^{10}$, which does not fit in a 32-bit integer. Use `long` (or the 64-bit type in your language) for the totals and prefix sums. A single product `strategy[i] * prices[i]` is at most $10^5$ in absolute value, so only the sums need the wider type.
 
-### Mixing up Which Half Becomes Sells
+### Mixing Up Which Half Becomes Sells
 
 Only the last `k / 2` days of the window become `1` (sell), while the first `k / 2` days become `0` (hold) and contribute nothing. Summing prices over the whole window, or over the first half, gives the wrong new contribution.

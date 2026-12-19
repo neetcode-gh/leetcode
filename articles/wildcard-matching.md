@@ -662,7 +662,7 @@ class Solution {
 
 In this problem `'*'` is a standalone wildcard that matches any sequence on its own, not "zero or more of the previous character". Reusing the logic for `x*` patterns gives wrong answers.
 
-### Forgetting Trailing Stars when `s` is Exhausted
+### Forgetting Trailing Stars When `s` Is Exhausted
 
 An empty string (or a fully consumed one) still matches a pattern that ends in `'*'` characters, since each can match the empty sequence. Both the DP base row and the final loop in the greedy solution must handle this, for example for `s = ""` and `p = "**"`.
 

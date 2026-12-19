@@ -1150,10 +1150,10 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(2^m \cdot n)$
+- Time complexity: $O(2^m \cdot (n + m))$
 - Space complexity: $O(2^m + n \cdot m)$
 
-> Where $m$ is the number of required skills and $n$ is the number of people.
+> Where $m$ is the number of required skills and $n$ is the number of people. Each state tries the holders of one skill and spends $O(m)$ finding the lowest uncovered skill.
 
 ---
 
@@ -1163,7 +1163,7 @@ class Solution {
 
 We can also build up from the empty skill set. Let `dp[mask]` be the fewest people whose combined skills are exactly `mask`, with `parentMask[mask]` and `parentPerson[mask]` recording how that value was reached. Start with `dp[0] = 0`.
 
-For each person in turn, look at every mask we can already reach. Adding this person turns it into `mask | masks[person]`; if that uses fewer people than the best known way to reach the new mask, update it. Since the new mask is always numerically larger than the old one, following the parent links from `full` strictly decreases the mask and ends at `0`, giving the team.
+For each person in turn, look at every mask we can already reach. Adding this person turns it into `mask | masks[person]`; if that uses fewer people than the best known way to reach the new mask, update it. An update only happens when the person adds a new skill (otherwise the mask stays the same and the count only grows), so the new mask is always numerically larger than the old one. Following the parent links therefore from `full` strictly decreases the mask and ends at `0`, giving the team.
 
 ### Algorithm
 
@@ -1631,13 +1631,9 @@ class Solution {
 
 ## Common Pitfalls
 
-### Branching on Every Person at Every State
-
-If the DP tries all `n` people from every `covered` state, the same team is built in many different orders, which wastes work and obscures the recurrence. Branching only on people who have the lowest uncovered skill still reaches every minimal team, because some member of any sufficient team must supply that skill.
-
 ### Returning the Size Instead of the Members
 
-The answer is the list of indices, not a count. Keep a record of which person produced the best value at each state (a `pick` or parent array) and walk it from the empty set to `full`. Reconstructing from the final count alone cannot tell you who is on the team.
+The answer is the list of indices, not a count. Keep a record of which person produced the best value at each state (a `pick` or parent array) and walk `pick` forward from the empty set, or the parent links backward from `full`. Reconstructing from the final count alone cannot tell you who is on the team.
 
 ### Mapping Skills to Bits Incorrectly
 

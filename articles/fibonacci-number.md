@@ -144,6 +144,8 @@ class Solution {
 - Time complexity: $O(2^n)$
 - Space complexity: $O(n)$
 
+> Where $n$ is the input number.
+
 ---
 
 ## 2. Dynamic Programming (Space Optimized)
@@ -369,6 +371,8 @@ class Solution {
 - Time complexity: $O(n)$
 - Space complexity: $O(1)$
 
+> Where $n$ is the input number.
+
 ---
 
 ## Common Pitfalls
@@ -379,7 +383,7 @@ class Solution {
 
 ### Recomputing Overlapping Subproblems
 
-The plain recursion calls `fib(n - 2)` from both `fib(n)` and `fib(n - 1)`, and the duplication compounds at every level. It passes for `n <= 30`, but the call count doubles roughly with each increase of `n`. Store results or iterate upward so each value is computed once.
+The plain recursion calls `fib(n - 2)` from both `fib(n)` and `fib(n - 1)`, and the duplication compounds at every level. It passes for `n <= 30`, but the call count grows by a factor of about $1.6$ (the golden ratio) with each increase of `n`, reaching about $2.7$ million calls for `n = 30`. Store results or iterate upward so each value is computed once.
 
 ### Overwriting a Value Before Using It
 

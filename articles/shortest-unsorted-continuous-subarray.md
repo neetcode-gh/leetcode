@@ -259,7 +259,7 @@ We can find the two ends without sorting. Scan from the left while keeping the l
 
 The same idea works from the other side. Scan from the right while keeping the smallest value seen so far. If `nums[i]` is larger than that minimum, something smaller sits after it, so `nums[i]` is out of place. The last such index we meet, which is the leftmost one, is the left end.
 
-For `[2,6,4,8,10,9,15]`, the left-to-right pass flags index `5` (`9 < 10`), and the right-to-left pass flags index `1` (`6 > 4`). The subarray covers indices `1` through `5`, which has length `5`.
+For `[2,6,4,8,10,9,15]`, the left-to-right pass flags indices `2` (`4 < 6`) and `5` (`9 < 10`), so the right end is `5`. The right-to-left pass flags indices `4` (`10 > 9`) and `1` (`6 > 4`), so the left end is `1`. The subarray covers indices `1` through `5`, which has length `5`.
 
 ### Algorithm
 

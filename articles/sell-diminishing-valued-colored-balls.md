@@ -1130,7 +1130,7 @@ class Solution {
 
 ### Overflow in the Arithmetic Series
 
-A single run's earnings can reach about $10^{18}$ before the modulus, and multiplying that by `width` overflows a 64-bit integer. Reduce the series sum modulo $10^9 + 7$ first and only then multiply by `width`. In JavaScript and TypeScript, numbers lose precision past $2^{53}$, so use `BigInt` for these sums.
+One stage's earnings can reach about $10^{18}$ before the modulus: a color's series sum is at most about $5 \cdot 10^{17}$, and `width * (hi - lo)` never exceeds `orders`. That fits in a 64-bit integer but not in a 32-bit one, so do this arithmetic in 64 bits. Reducing the series sum modulo $10^9 + 7$ before multiplying by `width` keeps every product small. In JavaScript and TypeScript, numbers lose precision past $2^{53}$, so use `BigInt` for these sums.
 
 ### Dividing Before the Product Is Even
 

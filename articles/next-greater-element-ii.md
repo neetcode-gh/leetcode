@@ -803,7 +803,3 @@ A single left-to-right pass leaves every element that has no greater value to it
 ### Treating Equal Values as Greater
 
 The next greater number must be strictly greater. In `[3,3,1]`, neither `3` has an answer. Using `<=` when popping in the forward pass, or `<` in the backward pass, lets equal values resolve each other and produces wrong results.
-
-### Pushing Indices During the Second Lap
-
-If you push indices on both laps, the same element can sit on the stack twice and be resolved by a different value later, overwriting a correct answer. Push only during the first `n` positions, and let the second lap only resolve what is already waiting.

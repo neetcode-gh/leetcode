@@ -169,7 +169,7 @@ Compare a middle element with its right neighbor to learn which side of the moun
 
 So we keep a range `[l, r]` that always contains the peak. In the first case we move `l` to `mid + 1`. In the second case we move `r` to `mid`, keeping `mid` because it might be the peak. When `l == r`, one index remains and it is the peak.
 
-For `arr = [0,10,5,2]`: `mid = 1`, and `10 > 5`, so `r = 1`. Then `l == r == 1`, and the answer is `1`.
+For `arr = [0,10,5,2]`: `mid = 1`, and `10 > 5`, so `r = 1`. Next `mid = 0`, and `0 < 10`, so `l = 1`. Now `l == r == 1`, and the answer is `1`.
 
 ### Algorithm
 

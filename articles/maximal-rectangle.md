@@ -694,4 +694,4 @@ The width of a popped bar depends on the new stack top after the pop, not the on
 
 ### Treating Characters as Numbers
 
-The matrix holds the characters `'0'` and `'1'`, not integers. Comparing a cell to the integer `1` (or to the string `"1"` in a typed language) never matches in some languages, so every height stays `0`.
+The matrix holds the characters `'0'` and `'1'`, not integers. Compare each cell to the character `'1'` (or the string `"1"` where cells are strings), not to the integer `1`. Comparing a character or string to an integer never matches in many languages, so every height stays `0`.

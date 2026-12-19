@@ -439,7 +439,7 @@ class Solution {
 
 ### Returning the Citation Value Instead of the Count
 
-The h-index is a count of papers, not a citation number. When the condition holds at index `i`, the answer is `n - i`, not `citations[i]`. For `[1,2,100]` the answer is `2`, even though `100` is in the array.
+The h-index is a count of papers, not a citation number. When the condition holds at index `i`, the answer is `n - i`, not `citations[i]`. For `[0,5,6]` the condition first holds at `i = 1`, so the answer is `3 - 1 = 2`, not `citations[1] = 5`.
 
 ### Comparing Against the Wrong Count
 

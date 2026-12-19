@@ -353,7 +353,7 @@ class Solution {
 
 ### Intuition
 
-The `up` and `down` arrays are only ever read at the current index and its immediate predecessor, so two running counters are enough. Walk through the array comparing each element with the one before it. A rise grows `up`, a fall grows `down`, and whenever both are positive we are standing on the way down a valid mountain, so we record `up + down + 1`.
+A single left-to-right pass can track a mountain with two counters instead of arrays: `up`, the length of the current rise, and `down`, the number of falls since its peak. Walk through the array comparing each element with the one before it. A rise grows `up`, a fall grows `down`, and whenever both are positive we are standing on the way down a valid mountain, so we record `up + down + 1`.
 
 The counters must be reset in two situations. Two equal neighbors end any mountain. A rise that comes after a fall (`down > 0`) means the previous mountain is over and a new rise is starting from the valley, so the old counts no longer apply. After the reset, the current comparison is counted into the fresh counters.
 

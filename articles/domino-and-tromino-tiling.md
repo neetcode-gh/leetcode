@@ -26,7 +26,7 @@ The answer is `full[n]`.
 
 ### Algorithm
 
-1. Let `MOD = 10^9 + 7`. Create arrays `full` and `part` of size `n + 1`.
+1. Let `MOD = 10^9 + 7`. Create arrays `full` and `part` of size `n + 2`.
 2. Set `full[0] = 1`, `full[1] = 1`, `part[0] = 0` and `part[1] = 1`.
 3. For each `i` from `2` to `n`:
     - `full[i] = (full[i - 1] + full[i - 2] + 2 * part[i - 2]) % MOD`
@@ -245,6 +245,8 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(n)$
+
+> Where $n$ is the number of columns of the `2 x n` board.
 
 ---
 
@@ -491,6 +493,8 @@ class Solution {
 
 - Time complexity: $O(n)$
 - Space complexity: $O(1)$
+
+> Where $n$ is the number of columns of the `2 x n` board.
 
 ---
 

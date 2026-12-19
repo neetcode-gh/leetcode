@@ -1283,10 +1283,6 @@ class Solution {
 
 Connecting each point of the first group to its cheapest partner is not enough: some points of the second group may be left without any link. The leftover points must be linked too, and the cheapest way is `minCol[j]` for each uncovered column `j`. Skipping this final step returns a cost that is too small.
 
-### Choosing the Wrong Group for the Bitmask
-
-The mask should index the smaller group (`n <= m`), since the table size is $2^n$. Putting the larger group in the mask would make the state space far larger and can exceed the time limit, so always iterate rows over the first group and keep the mask over the second.
-
 ### Using a Plain Infinity That Overflows
 
 When adding a transition cost to an unreachable state, `Integer.MAX_VALUE + x` overflows in languages with fixed-width integers. Either skip unreachable states before extending them or use a sentinel such as `MAX_VALUE / 2` so that sums remain valid.

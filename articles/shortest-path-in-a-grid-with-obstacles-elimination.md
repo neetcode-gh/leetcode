@@ -927,9 +927,9 @@ class Solution {
 
 Marking a cell as visited the first time it is reached ignores how many removals were left. A later arrival with more removals left may be the only one that can break through a wall ahead. The search state must include `remain`, or at least keep the best `remain` per cell.
 
-### Counting the Obstacle Check After the Move
+### Checking for a Negative `remain` Too Late
 
-The cost of a move depends on the cell being entered, not the one being left. Subtract `grid[nr][nc]` from `remain` before deciding whether the move is legal, and skip it when the result is negative. Because the start cell is empty, `remain` begins at exactly `k`.
+The cost of a move depends on the cell being entered. Compute `left = remain - grid[nr][nc]` and skip the move when `left` is negative before reading `visited[nr][nc][left]`. Checking afterward indexes the table with `-1`, which crashes or reads the wrong entry depending on the language (Python silently reads the entry for `k` removals). Because the start cell is empty, `remain` begins at exactly `k`.
 
 ### Forgetting the Trivial Cases
 

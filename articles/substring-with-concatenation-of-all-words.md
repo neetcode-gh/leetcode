@@ -867,10 +867,10 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(n \cdot L)$
+- Time complexity: $O((n + m) \cdot L)$
 - Space complexity: $O(m \cdot L)$
 
-> Where $n$ is the length of `s`, $m$ is the number of words and $L$ is the length of each word. Each of the $L$ offsets visits about $n / L$ pieces, and slicing and hashing a piece costs $O(L)$.
+> Where $n$ is the length of `s`, $m$ is the number of words and $L$ is the length of each word. Counting the words costs $O(m \cdot L)$. Each of the $L$ offsets visits about $n / L$ pieces, and slicing and hashing a piece costs $O(L)$.
 
 ---
 

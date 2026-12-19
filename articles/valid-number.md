@@ -8,7 +8,7 @@ Before attempting this problem, you should be comfortable with:
 
 ---
 
-## 1. Split into Mantissa and Exponent
+## 1. Split Into Mantissa and Exponent
 
 ### Intuition
 

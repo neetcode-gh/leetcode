@@ -645,6 +645,6 @@ In most languages `-3 % 5` is `-3`, not `2`. Using it as an array index crashes,
 
 Elements with remainder `0` pair with each other, and so do elements with remainder `k / 2` when `k` is even. Requiring `cnt[r] == cnt[k - r]` is trivially true for them, so it proves nothing. They need an **even** count instead; with an odd count, one element is always left over.
 
-### Overflow in the Sum Check
+### Checking Only the Total Sum
 
-In the brute force approach, `arr[i] + arr[j]` can reach $2 \cdot 10^9$, which overflows a 32-bit integer. Widen to a 64-bit type before adding, or work with the remainders instead of the raw values.
+If every pair sums to a multiple of `k`, the whole array does too, but the reverse is false. For `arr = [1,1,1,3]` and `k = 3`, the total `6` is divisible by `3`, yet no pairing works: the remainders are `1, 1, 1, 0`, and a remainder `1` needs a partner with remainder `2`. Count the remainders and match them instead.

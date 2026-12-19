@@ -30,8 +30,6 @@ To combine children before parents without recursion, we first run a BFS from no
 ::tabs-start
 
 ```python
-
-
 class Solution:
     def countSubTrees(self, n: int, edges: List[List[int]], labels: str) -> List[int]:
         adj = [[] for _ in range(n)]
@@ -541,8 +539,6 @@ To make the enter and exit moments explicit without recursion, we push `~node` o
 ::tabs-start
 
 ```python
-
-
 class Solution:
     def countSubTrees(self, n: int, edges: List[List[int]], labels: str) -> List[int]:
         adj = [[] for _ in range(n)]
