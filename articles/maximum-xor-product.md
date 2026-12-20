@@ -100,8 +100,11 @@ class Solution {
      * @return {number}
      */
     maximumXorProduct(a, b, n) {
-        const u = BigInt(a), v = BigInt(b), bits = BigInt(n);
-        let left = u >> bits << bits, right = v >> bits << bits;
+        const u = BigInt(a),
+            v = BigInt(b),
+            bits = BigInt(n);
+        let left = (u >> bits) << bits,
+            right = (v >> bits) << bits;
         for (let i = n - 1; i >= 0; --i) {
             const bit = BigInt(1) << BigInt(i);
             if (((u ^ v) & bit) === BigInt(0)) {
@@ -233,8 +236,11 @@ class Solution {
      * @return {number}
      */
     maximumXorProduct(a: number, b: number, n: number): number {
-        const u = BigInt(a), v = BigInt(b), bits = BigInt(n);
-        let left = u >> bits << bits, right = v >> bits << bits;
+        const u = BigInt(a),
+            v = BigInt(b),
+            bits = BigInt(n);
+        let left = (u >> bits) << bits,
+            right = (v >> bits) << bits;
         for (let i = n - 1; i >= 0; --i) {
             const bit = BigInt(1) << BigInt(i);
             if (((u ^ v) & bit) === BigInt(0)) {

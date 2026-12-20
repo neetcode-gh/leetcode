@@ -120,19 +120,29 @@ class Solution {
      * @return {number}
      */
     nearestExit(maze, entrance) {
-        const m = maze.length, n = maze[0].length;
-        const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        const m = maze.length,
+            n = maze[0].length;
+        const directions = [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
+        ];
         const queue = [[entrance[0], entrance[1], 0]];
         maze[entrance[0]][entrance[1]] = '+';
 
         for (let head = 0; head < queue.length; head++) {
             const [row, col, steps] = queue[head];
-            if (steps > 0 && (row === 0 || row === m - 1 || col === 0 || col === n - 1)) {
+            if (
+                steps > 0 &&
+                (row === 0 || row === m - 1 || col === 0 || col === n - 1)
+            ) {
                 return steps;
             }
 
             for (const [dr, dc] of directions) {
-                const r = row + dr, c = col + dc;
+                const r = row + dr,
+                    c = col + dc;
                 if (r >= 0 && r < m && c >= 0 && c < n && maze[r][c] === '.') {
                     maze[r][c] = '+';
                     queue.push([r, c, steps + 1]);
@@ -294,19 +304,29 @@ class Solution {
      * @return {number}
      */
     nearestExit(maze: string[][], entrance: number[]): number {
-        const m = maze.length, n = maze[0].length;
-        const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        const m = maze.length,
+            n = maze[0].length;
+        const directions = [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
+        ];
         const queue = [[entrance[0], entrance[1], 0]];
         maze[entrance[0]][entrance[1]] = '+';
 
         for (let head = 0; head < queue.length; head++) {
             const [row, col, steps] = queue[head];
-            if (steps > 0 && (row === 0 || row === m - 1 || col === 0 || col === n - 1)) {
+            if (
+                steps > 0 &&
+                (row === 0 || row === m - 1 || col === 0 || col === n - 1)
+            ) {
                 return steps;
             }
 
             for (const [dr, dc] of directions) {
-                const r = row + dr, c = col + dc;
+                const r = row + dr,
+                    c = col + dc;
                 if (r >= 0 && r < m && c >= 0 && c < n && maze[r][c] === '.') {
                     maze[r][c] = '+';
                     queue.push([r, c, steps + 1]);

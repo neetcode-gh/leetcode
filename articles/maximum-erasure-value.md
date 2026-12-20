@@ -87,7 +87,9 @@ class Solution {
      */
     maximumUniqueSubarray(nums) {
         const seen = new Set();
-        let left = 0, total = 0, best = 0;
+        let left = 0,
+            total = 0,
+            best = 0;
         for (const v of nums) {
             while (seen.has(v)) {
                 seen.delete(nums[left]);
@@ -210,7 +212,9 @@ class Solution {
      */
     maximumUniqueSubarray(nums: number[]): number {
         const seen = new Set();
-        let left = 0, total = 0, best = 0;
+        let left = 0,
+            total = 0,
+            best = 0;
         for (const v of nums) {
             while (seen.has(v)) {
                 seen.delete(nums[left]);

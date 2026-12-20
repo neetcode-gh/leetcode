@@ -81,7 +81,8 @@ class Solution {
      * @return {number}
      */
     maxBalancedShipments(weight) {
-        let count = 0, i = 0;
+        let count = 0,
+            i = 0;
         while (i + 1 < weight.length) {
             if (weight[i] > weight[i + 1]) {
                 ++count;
@@ -187,7 +188,8 @@ class Solution {
      * @return {number}
      */
     maxBalancedShipments(weight: number[]): number {
-        let count = 0, i = 0;
+        let count = 0,
+            i = 0;
         while (i + 1 < weight.length) {
             if (weight[i] > weight[i + 1]) {
                 ++count;

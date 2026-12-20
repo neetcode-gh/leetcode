@@ -114,7 +114,8 @@ class Solution {
      * @return {number}
      */
     minimumMoves(grid) {
-        const extras = [], holes = [];
+        const extras = [],
+            holes = [];
         for (let i = 0; i < 9; i++) {
             const stones = grid[Math.floor(i / 3)][i % 3];
             if (stones === 0) holes.push(i);
@@ -130,7 +131,9 @@ class Solution {
             for (let j = 0; j < holes.length; j++) {
                 if (mask & (1 << j)) continue;
                 const b = holes[j];
-                const dist = Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) + Math.abs(a % 3 - b % 3);
+                const dist =
+                    Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) +
+                    Math.abs((a % 3) - (b % 3));
                 const next = mask | (1 << j);
                 dp[next] = Math.min(dp[next], dp[mask] + dist);
             }
@@ -291,7 +294,8 @@ class Solution {
      * @return {number}
      */
     minimumMoves(grid: number[][]): number {
-        const extras: number[] = [], holes: number[] = [];
+        const extras: number[] = [],
+            holes: number[] = [];
         for (let i = 0; i < 9; i++) {
             const stones = grid[Math.floor(i / 3)][i % 3];
             if (stones === 0) holes.push(i);
@@ -307,7 +311,9 @@ class Solution {
             for (let j = 0; j < holes.length; j++) {
                 if (mask & (1 << j)) continue;
                 const b = holes[j];
-                const dist = Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) + Math.abs(a % 3 - b % 3);
+                const dist =
+                    Math.abs(Math.floor(a / 3) - Math.floor(b / 3)) +
+                    Math.abs((a % 3) - (b % 3));
                 const next = mask | (1 << j);
                 dp[next] = Math.min(dp[next], dp[mask] + dist);
             }

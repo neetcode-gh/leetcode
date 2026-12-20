@@ -119,7 +119,8 @@ class Solution {
      * @return {number}
      */
     countIslands(grid, k) {
-        const m = grid.length, n = grid[0].length;
+        const m = grid.length,
+            n = grid[0].length;
         const dirs = [-1, 0, 1, 0, -1];
         let count = 0;
         for (let i = 0; i < m; ++i) {
@@ -131,8 +132,10 @@ class Solution {
                 while (stack.length) {
                     const pos = stack.pop();
                     for (let d = 0; d < 4; d++) {
-                        const x = Math.floor(pos / n) + dirs[d], y = pos % n + dirs[d + 1];
-                        if (x < 0 || x >= m || y < 0 || y >= n || !grid[x][y]) continue;
+                        const x = Math.floor(pos / n) + dirs[d],
+                            y = (pos % n) + dirs[d + 1];
+                        if (x < 0 || x >= m || y < 0 || y >= n || !grid[x][y])
+                            continue;
                         total += grid[x][y];
                         grid[x][y] = 0;
                         stack.push(x * n + y);
@@ -304,7 +307,8 @@ class Solution {
      * @return {number}
      */
     countIslands(grid: number[][], k: number): number {
-        const m = grid.length, n = grid[0].length;
+        const m = grid.length,
+            n = grid[0].length;
         const dirs = [-1, 0, 1, 0, -1];
         let count = 0;
         for (let i = 0; i < m; ++i) {
@@ -316,8 +320,10 @@ class Solution {
                 while (stack.length) {
                     const pos = stack.pop()!;
                     for (let d = 0; d < 4; d++) {
-                        const x = Math.floor(pos / n) + dirs[d], y = pos % n + dirs[d + 1];
-                        if (x < 0 || x >= m || y < 0 || y >= n || !grid[x][y]) continue;
+                        const x = Math.floor(pos / n) + dirs[d],
+                            y = (pos % n) + dirs[d + 1];
+                        if (x < 0 || x >= m || y < 0 || y >= n || !grid[x][y])
+                            continue;
                         total += grid[x][y];
                         grid[x][y] = 0;
                         stack.push(x * n + y);

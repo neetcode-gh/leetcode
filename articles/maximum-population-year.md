@@ -96,7 +96,9 @@ class Solution {
             delta[birth - 1950]++;
             delta[death - 1950]--;
         }
-        let alive = 0, peak = 0, first = 1950;
+        let alive = 0,
+            peak = 0,
+            first = 1950;
         for (let i = 0; i < delta.length; i++) {
             alive += delta[i];
             if (alive > peak) {
@@ -226,7 +228,9 @@ class Solution {
             delta[birth - 1950]++;
             delta[death - 1950]--;
         }
-        let alive = 0, peak = 0, first = 1950;
+        let alive = 0,
+            peak = 0,
+            first = 1950;
         for (let i = 0; i < delta.length; i++) {
             alive += delta[i];
             if (alive > peak) {
