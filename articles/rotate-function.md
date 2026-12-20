@@ -217,7 +217,7 @@ class Solution {
 
 ### Time & Space Complexity
 
-- **Time complexity:** $O(n)$ for two scans of the array.
+- **Time complexity:** $O(n)$ for a constant number of scans. Each new rotation takes one constant-time update.
 - **Space complexity:** $O(1)$ beyond the input.
 
 ---
