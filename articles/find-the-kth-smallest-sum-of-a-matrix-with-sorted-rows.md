@@ -25,6 +25,8 @@ For `mat = [[2,5],[1,4]]` and `k = 3`, the first row gives `sums = [2,5]`. Choos
 4. Repeat step 3 until we have collected $k$ totals or the heap is empty. Replace `sums` with the new list and continue with the next row.
 5. Return `sums[k - 1]` after the last row.
 
+NeetCode provides Swift’s `Heap` through Swift Collections and loads `MinPriorityQueue` for JavaScript and TypeScript. In a standalone TypeScript project using the queue package’s generic types, declare `new MinPriorityQueue<number[]>(x => x[0])` and use `heap.dequeue()!` after checking the queue is nonempty.
+
 ::tabs-start
 
 ```python

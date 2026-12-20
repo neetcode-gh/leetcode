@@ -79,7 +79,8 @@ class Solution {
      */
     maxScore(nums) {
         nums.sort((a, b) => b - a);
-        let sum = 0, score = 0;
+        let sum = 0,
+            score = 0;
         for (const x of nums) {
             sum += x;
             if (sum <= 0) break;
@@ -175,7 +176,8 @@ class Solution {
      */
     maxScore(nums: number[]): number {
         nums.sort((a, b) => b - a);
-        let sum = 0, score = 0;
+        let sum = 0,
+            score = 0;
         for (const x of nums) {
             sum += x;
             if (sum <= 0) break;
@@ -191,7 +193,7 @@ class Solution {
 ### Time & Space Complexity
 
 - Sorting $n$ numbers takes $O(n \log n)$ time. The scan takes $O(n)$ time.
-- The sorted copy uses $O(n)$ space. The scan itself uses $O(1)$ space.
+- Python and Swift allocate $O(n)$ space for a sorted copy. The other implementations sort the supplied array in place, with auxiliary space determined by the sorting routine. The scan itself uses $O(1)$ space.
 
 ---
 

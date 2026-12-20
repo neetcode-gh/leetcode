@@ -269,4 +269,4 @@ With a descending loop, `pal[l + 1]` already describes a substring ending at `r`
 
 ### Counting an Empty Piece
 
-A palindrome covering the entire string proves that one piece works. It says nothing about a three-piece split. Keep `one[0]` and `two[0]` false so a new piece can only extend a valid, nonempty prefix.
+The string `"abab"` can split into `"a"` and `"bab"`. A three-piece split would leave a two-letter piece, either `"ab"` or `"ba"`, which fails the palindrome test. If `one[0]` were true, the algorithm could incorrectly accept the two-piece split by counting an empty first piece. Keep both `one[0]` and `two[0]` false.

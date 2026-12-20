@@ -367,3 +367,5 @@ class Solution {
 ## Common Pitfalls
 
 Storing the same mutable list at each leaf causes later backtracking to change earlier results. Save a snapshot. Keep identical sequences when they come from distinct leaves.
+
+A chain can be 5,000 nodes deep. The NeetCode Python runner sets the recursion limit to 10,000. When running locally with a smaller limit, use an explicit stack with entry and exit events so each exit removes the corresponding value from the path.

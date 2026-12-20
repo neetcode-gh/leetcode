@@ -12,7 +12,7 @@ Think of each allowed gene as a vertex. Two genes are neighbors when they differ
 
 ### Walkthrough
 
-For `GATTACAG`, the bank contains two immediate neighbors, `GCTTACAG` and `GATTACAT`. Both take one step. Only the first differs from `GCTTACCG` in a single position, so we reach the target in two steps.
+Start at `GATTACAG` with target `GCTTACCG` and bank `["GCTTACAG", "GATTACAT", "GCTTACCG"]`. The first two genes in the bank are one mutation from the start. Only `GCTTACAG` differs from the target in a single position, so the shortest route takes two mutations.
 
 ### Algorithm
 

@@ -27,9 +27,11 @@ Remove `7` next. Popping from `[1, 0]` frees slot `0`. We move the other copy of
 
 1. Start with an empty array `items` and an empty map `positions`.
 2. To insert `v`, get or create its list of positions. Append `(v, list length)` to `items` and append the new array index to the list. Return whether the list had been empty.
-3. To remove `v`, return `false` if its list is missing. Otherwise pop one index from its list and erase the map entry if that list becomes empty.
+3. To remove `v`, return `false` if its list is missing. Otherwise pop the last index from its list so every remaining offset stays valid. Erase the map entry if the list becomes empty.
 4. If the freed index is before the last slot, copy the last pair `(w, j)` there and set `positions[w][j]` to the freed index. Pop the last slot and return `true`.
 5. To sample, choose a uniform integer from `0` through `items.length - 1` and return the value at that index.
+
+The Rust version uses `HashMap` from `std::collections` and `Rng` from the `rand` crate. NeetCode supplies both imports.
 
 ::tabs-start
 
@@ -422,7 +424,7 @@ class RandomizedCollection {
 ### Time & Space Complexity
 
 - **Time complexity:** $O(1)$ on average per operation. Hash lookups take expected constant time and dynamic array appends take amortized constant time.
-- **Space complexity:** $O(n)$ for $n$ stored copies. Each copy has one array entry and one index in a positions list.
+- **Space complexity:** The $n$ live copies use $O(n)$ entries. Each copy has one array entry and one index in a positions list. After removals, dynamic arrays can retain unused capacity. Over $m$ operations the total allocated space is bounded by $O(m)$.
 
 ---
 

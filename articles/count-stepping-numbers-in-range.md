@@ -147,7 +147,8 @@ class Solution {
                     const limit = tight ? Number(ch) : 9;
                     for (let last = 0; last <= 10; last++) {
                         for (let d = 0; d <= limit; d++) {
-                            if (last !== 10 && Math.abs(last - d) !== 1) continue;
+                            if (last !== 10 && Math.abs(last - d) !== 1)
+                                continue;
                             const t = tight && d === limit ? 1 : 0;
                             const k = last === 10 && d === 0 ? 10 : d;
                             next[t][k] = (next[t][k] + dp[tight][last]) % mod;
@@ -358,7 +359,8 @@ class Solution {
                     const limit = tight ? Number(ch) : 9;
                     for (let last = 0; last <= 10; last++) {
                         for (let d = 0; d <= limit; d++) {
-                            if (last !== 10 && Math.abs(last - d) !== 1) continue;
+                            if (last !== 10 && Math.abs(last - d) !== 1)
+                                continue;
                             const t = tight && d === limit ? 1 : 0;
                             const k = last === 10 && d === 0 ? 10 : d;
                             next[t][k] = (next[t][k] + dp[tight][last]) % mod;
@@ -384,7 +386,7 @@ class Solution {
 ### Time & Space Complexity
 
 - Each digit has 22 states and at most 10 transitions per state. For $d$ digits in the longer bound, the running time is $O(d)$.
-- The two rolling tables use $O(1)$ extra space.
+- The two rolling tables use $O(1)$ extra space. Java also allocates an $O(d)$ character array when it calls `toCharArray()`.
 
 ---
 
