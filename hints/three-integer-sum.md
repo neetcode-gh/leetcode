@@ -45,6 +45,6 @@
 <details class="hint-accordion">  
     <summary>Hint 5</summary>
     <p>
-     When <code>nums[j] + nums[k] == target</code>, add the triplet <code>[nums[i], nums[j], nums[k]]</code> to the result. Increment <code>j</code> once, then keep incrementing it while <code>j < k</code> and <code>nums[j] == nums[j - 1]</code> to skip duplicates.
+     When <code>nums[j] + nums[k] == target</code>, add the triplet <code>[nums[i], nums[j], nums[k]]</code> to the result. Increment <code>j</code> and decrement <code>k</code> once. Then keep incrementing <code>j</code> while <code>j < k</code> and <code>nums[j] == nums[j - 1]</code> to skip duplicates.
     </p>
 </details>
