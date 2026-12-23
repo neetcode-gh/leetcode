@@ -45,6 +45,6 @@
 <details class="hint-accordion">  
     <summary>Hint 5</summary>
     <p>
-     When the current sum <code>nums[j] + nums[k] == target</code> add this pair to the result. We can move <code>j</code> or <code>k</code> pointer until <code>j < k</code> and the pairs are repeated. This ensures that no duplicate pairs are added to the result.
+     When the current sum <code>nums[j] + nums[k] == target</code> add this pair to the result. We can move <code>j</code> or <code>k</code> pointer while <code>j < k</code> and the pairs are repeated. This ensures that no duplicate pairs are added to the result.
     </p>
 </details>
