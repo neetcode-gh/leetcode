@@ -37,7 +37,7 @@
 <details class="hint-accordion">  
     <summary>Hint 4</summary>
     <p>
-    To efficiently find the <code>j</code> and <code>k</code> pairs, we run the two pointer approach on the elements to the right of index <code>i</code> as the array is sorted. When we run two pointer algorithm, consider <code>j</code> and <code>k</code> as pointers (<code>j</code> is at left, <code>k</code> is at right) and <code>target = -nums[i]</code>, if the current sum <code>num[j] + nums[k] < target</code> then we need to increase the value of current sum by incrementing <code>j</code> pointer. Else if the current sum <code>num[j] + nums[k] > target</code> then we should decrease the value of current sum by decrementing <code>k</code> pointer. How do you deal with duplicates? 
+    To efficiently find the <code>j</code> and <code>k</code> pairs, we run the two pointer approach on the elements to the right of index <code>i</code> as the array is sorted. When we run two pointer algorithm, consider <code>j</code> and <code>k</code> as pointers (<code>j</code> is at left, <code>k</code> is at right) and <code>target = -nums[i]</code>, if the current sum <code>nums[j] + nums[k] < target</code> then we need to increase the value of current sum by incrementing <code>j</code> pointer. Else if the current sum <code>nums[j] + nums[k] > target</code> then we should decrease the value of current sum by decrementing <code>k</code> pointer. How do you deal with duplicates?
     </p>
 </details>
 
@@ -45,6 +45,6 @@
 <details class="hint-accordion">  
     <summary>Hint 5</summary>
     <p>
-     When the current sum <code>nums[j] + nums[k] == target</code> add this pair to the result. We can move <code>j</code> or <code>k</code> pointer until <code>j < k</code> and the pairs are repeated. This ensures that no duplicate pairs are added to the result.
+     When the current sum <code>nums[j] + nums[k] == target</code>, add the triplet <code>[nums[i], nums[j], nums[k]]</code> to the result, increment <code>j</code> and decrement <code>k</code>, and then keep incrementing <code>j</code> while <code>j < k</code> and <code>nums[j] == nums[j - 1]</code>. Combined with skipping duplicate values of <code>nums[i]</code> in the outer loop, this ensures that no duplicate triplets are added to the result.
     </p>
 </details>
