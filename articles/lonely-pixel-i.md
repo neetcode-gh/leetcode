@@ -934,8 +934,8 @@ class Solution {
         for i in 1..<n {
             for j in 1..<m {
                 if picture[i][j] == "B" {
-                    picture[i][0] = Character(UnicodeScalar(picture[i][0].asciiValue! + 1))
-                    picture[0][j] = Character(UnicodeScalar(picture[0][j].asciiValue! + 1))
+                    picture[i][0] = picture[i][0] == "0" ? "1" : "2" // "2" means two or more
+                    picture[0][j] = picture[0][j] == "0" ? "1" : "2"
                 }
             }
         }

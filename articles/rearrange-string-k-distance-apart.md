@@ -385,9 +385,9 @@ class Solution {
         var ans = ""
         var busy = [(index: Int, char: Character)]()
 
-        while ans.count != s.count {
-            let index = ans.count
-
+        let n = s.count
+        for index in 0..<n {
+            // Release the character whose cooldown has ended
             if !busy.isEmpty && (index - busy[0].index) >= k {
                 let q = busy.removeFirst()
                 free.append((freq[q.char]!, q.char))

@@ -558,31 +558,40 @@ class Solution {
 ```swift
 class Solution {
     func longestSubarray(_ nums: [Int], _ limit: Int) -> Int {
-        var maxHeap = [(Int, Int)]()
-        var minHeap = [(Int, Int)]()
+        var maxHeap = Heap<Item>()
+        var minHeap = Heap<Item>()
 
         var j = 0
         var res = 0
         for i in 0..<nums.count {
             let v = nums[i]
-            maxHeap.append((v, i))
-            maxHeap.sort { $0.0 > $1.0 }
-            minHeap.append((v, i))
-            minHeap.sort { $0.0 < $1.0 }
+            maxHeap.insert(Item(num: v, index: i))
+            minHeap.insert(Item(num: v, index: i))
 
-            while maxHeap[0].0 - minHeap[0].0 > limit {
+            // Shrink the window until it is within the limit,
+            // dropping values that have left it
+            while maxHeap.max!.num - minHeap.min!.num > limit {
                 j += 1
-                while !maxHeap.isEmpty && maxHeap[0].1 < j {
-                    maxHeap.removeFirst()
+                while let top = maxHeap.max, top.index < j {
+                    maxHeap.removeMax()
                 }
-                while !minHeap.isEmpty && minHeap[0].1 < j {
-                    minHeap.removeFirst()
+                while let top = minHeap.min, top.index < j {
+                    minHeap.removeMin()
                 }
             }
 
             res = max(res, i - j + 1)
         }
         return res
+    }
+}
+
+struct Item: Comparable {
+    let num: Int
+    let index: Int
+
+    static func < (lhs: Item, rhs: Item) -> Bool {
+        return lhs.num < rhs.num
     }
 }
 ```
