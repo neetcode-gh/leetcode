@@ -286,7 +286,7 @@ class Solution {
 
 The key optimization is recognizing that we should always try to divide rather than subtract one repeatedly. Instead of exploring `n - 1` recursively (which creates exponentially many states), we can directly compute how many subtractions are needed to reach a divisible number.
 
-To reach a number divisible by `2`, we need `n % 2` subtractions. To reach a number divisible by `3`, we need `n % 3` subtractions. By adding these remainder costs upfront, we only need to recurse on `n / 2` and `n / 3`, drastically reducing the state space to O(log `n`).
+To reach a number divisible by `2`, we need `n % 2` subtractions. To reach a number divisible by `3`, we need `n % 3` subtractions. By adding these remainder costs upfront, we only need to recurse on `n / 2` and `n / 3`, drastically reducing the state space to $O(\log^2 n)$.
 
 ### Algorithm
 
@@ -528,8 +528,8 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(\log n)$
-- Space complexity: $O(\log n)$
+- Time complexity: $O(\log^2 n)$
+- Space complexity: $O(\log^2 n)$
 
 ---
 
@@ -905,8 +905,8 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(\log n)$
-- Space complexity: $O(\log n)$
+- Time complexity: $O(\log^3 n)$
+- Space complexity: $O(\log^3 n)$
 
 ---
 
@@ -914,7 +914,7 @@ class Solution {
 
 ### Recursing on n-1 Directly Causes TLE
 
-The naive approach of recursively calling `dfs(n-1)` for the "eat one orange" option explores O(n) states, causing Time Limit Exceeded for large inputs. The key optimization is to never recurse on `n-1` directly. Instead, compute the cost to reach the nearest divisible number: `(n % 2) + 1 + dfs(n // 2)` or `(n % 3) + 1 + dfs(n // 3)`. This reduces the state space from O(n) to O(log n).
+The naive approach of recursively calling `dfs(n-1)` for the "eat one orange" option explores $O(n)$ states, causing Time Limit Exceeded for large inputs. The key optimization is to never recurse on `n-1` directly. Instead, compute the cost to reach the nearest divisible number: `(n % 2) + 1 + dfs(n // 2)` or `(n % 3) + 1 + dfs(n // 3)`. This reduces the state space from $O(n)$ to $O(\log^2 n)$.
 
 ### Missing Base Cases in Memoization
 
