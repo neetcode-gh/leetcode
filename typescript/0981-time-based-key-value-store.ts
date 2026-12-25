@@ -1,9 +1,9 @@
 //use an hashmap for keys, then each key will have an array (increasing order because of problem rules) of timestamps with values (represented as javascript objects {key, value})
 class TimeMap {
-    public hash: {};
+    public hash: Record<string, { timestamp: number; value: string }[]>;
 
     constructor() {
-        this.hash = {};
+        this.hash = Object.create(null);
     }
 
     set(key: string, value: string, timestamp: number): void {
