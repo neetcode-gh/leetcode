@@ -8,7 +8,7 @@ class Solution {
         nums.forEach { hashSet.add(it) }
         var longestSize = 0
         var isNumberStartOfSequence: Boolean
-        for (num in nums) {
+        for (num in hashSet) {
             isNumberStartOfSequence = !hashSet.contains(num - 1)
             if (isNumberStartOfSequence) {
                 var nextConsecutiveNumber = num + 1

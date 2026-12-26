@@ -6,7 +6,7 @@ func longestConsecutive(nums []int) int {
 		set[n] = true
 	}
 
-	for _, n := range nums {
+	for n := range set {
 		if !set[n - 1] {
 			length := 1
 			for set[n + length] {
