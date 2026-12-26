@@ -500,26 +500,26 @@ class Solution {
 
 ### Intuition
 
-Treat each course as a **node** and each prerequisite as a **directed edge**.
-If a course has no prerequisites, it can be taken immediately.
+Treat each course as a **node** and each prerequisite pair `[src, dst]` as a **directed edge** `src -> dst` (from a course to its prerequisite).
+Because a directed graph has a cycle if and only if its reversed graph has a cycle, we can run Kahn's Algorithm in reverse topological order.
 
-Kahn's Algorithm repeatedly takes courses that have **zero prerequisites**.
-When we finish a course, we remove its dependency effect from other courses.
+Here, `indegree[x]` counts how many courses require `x` as a prerequisite.
+Kahn's Algorithm repeatedly removes courses with **zero indegree** (courses that no remaining course depends on) and decreases the `indegree` of their prerequisites.
 
-- If all courses can be taken this way - **no cycle**, return `true`
-- If some courses are never taken - **cycle exists**, return `false`
+- If all courses can be processed this way - **no cycle**, return `true`
+- If some courses are never processed - **cycle exists**, return `false`
 
 ### Algorithm
 
-1. Build a graph and compute `indegree` (number of prerequisites) for each course.
+1. Build a graph with edges `src -> dst` (from each course to its prerequisite) and compute `indegree[dst]` (the number of courses that depend on `dst`).
 2. Add all courses with `indegree = 0` into a queue.
 3. While the queue is not empty:
     - Remove a course from the queue.
-    - Mark it as finished.
-    - Reduce the `indegree` of its dependent courses.
-    - If any dependent course reaches `indegree = 0`, add it to the queue.
+    - Increment the count of processed (`finish`) courses.
+    - Reduce the `indegree` of each of its prerequisites (`adj[node]`).
+    - If any prerequisite reaches `indegree = 0`, add it to the queue.
 4. After processing:
-    - If finished courses == total courses - return `true`
+    - If `finish == numCourses` - return `true`
     - Else - return `false`
 
 ::tabs-start
@@ -948,4 +948,4 @@ return True
 
 ### Incorrectly Building the Adjacency List
 
-The prerequisite `[a, b]` means "to take course `a`, you must first take course `b`". Mixing up which course maps to which leads to checking the wrong dependencies and missing or falsely reporting cycles.
+The prerequisite `[a, b]` means "to take course `a`, you must first take course `b`". Consistently directing every edge the same way (`a -> b` or `b -> a`) preserves cycles, so both directions work for cycle detection. However, in Kahn's Algorithm you must keep `adj` and `indegree` consistent with the same edge direction (for example, adding `b` to `adj[a]` requires incrementing `indegree[b]`, not `indegree[a]`), and in follow-up problems like Course Schedule II that return an actual order, reversing the edges reverses the resulting schedule.

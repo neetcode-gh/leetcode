@@ -21,8 +21,7 @@ Hash *NewHash(int key) {
 }
 
 int HashKey(int key) {
-    while(key < 0) key += INIT_HASH_SIZE;
-    return (key % INIT_HASH_SIZE);
+    return ((key % INIT_HASH_SIZE) + INIT_HASH_SIZE) % INIT_HASH_SIZE;
 }
 
 void AddHash(Hash **hash, int key) {
@@ -66,15 +65,17 @@ int longestConsecutive(int* nums, int numsSize){
     for (i = 0; i < numsSize; i++) {
         AddHash(hash, nums[i]);
     }
-    for (i = 0; i < numsSize; i++) {
-        n = nums[i];
-        len = 1;
-        if (GetHash(hash, n - 1) == 0) {
-            while(GetHash(hash, ++n) == 1) {
-                len++;
+    for (i = 0; i < INIT_HASH_SIZE; i++) {
+        for (Hash *h = hash[i]; h != NULL; h = h->next) {
+            n = h->key;
+            len = 1;
+            if (GetHash(hash, n - 1) == 0) {
+                while(GetHash(hash, ++n) == 1) {
+                    len++;
+                }
             }
+            maxLen = (len > maxLen) ? len : maxLen;
         }
-        maxLen = (len > maxLen) ? len : maxLen;
     }
 
     return maxLen;
