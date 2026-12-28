@@ -212,8 +212,8 @@ class Solution {
 
 ### Time & Space Complexity
 
-- Time complexity: $O(n * m)$
-- Space complexity: $O(n)$
+- Time complexity: $O(n + m)$
+- Space complexity: $O(m)$
 
 > Where $n$ is the length of the string $s$ and $m$ is the length of the string $t$.
 
@@ -223,7 +223,7 @@ class Solution {
 
 ### Intuition
 
-The recursive solution may recompute the same subproblems multiple times. By adding memoization, we cache the result for each `(i, j)` state so that each pair is computed at most once. This transforms the exponential worst case into a polynomial time solution while keeping the recursive structure intact.
+Although the recursive solution above never visits the same `(i, j)` state more than once, we can still frame this problem using top-down dynamic programming with memoization. Caching the result for each `(i, j)` state in a 2D table illustrates the standard DP structure that generalizes to related subsequence problems where subproblems do overlap, though here allocating the memo table increases time and space complexity to $O(n * m)$.
 
 ### Algorithm
 
