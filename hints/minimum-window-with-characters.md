@@ -18,7 +18,7 @@
 <details class="hint-accordion">  
     <summary>Hint 2</summary>
     <p>
-    We need to find substrings in <code>s</code> in which every character occurs at least as many times as it does in <code>t</code>. We can use hash maps to maintain the frequencies of characters. It will be <code>O(1)</code> for lookups. Can you think of an algorithm now?
+    We need to find substrings in <code>s</code> that contain every character in <code>t</code> at least as many times as it appears in <code>t</code>. We can use hash maps to maintain the frequencies of characters. It will be <code>O(1)</code> for lookups. Can you think of an algorithm now?
     </p>
 </details>
 
