@@ -18,7 +18,7 @@
 <details class="hint-accordion">  
     <summary>Hint 2</summary>
     <p>
-    We need to find substrings in <code>s</code> that should have atleast the characters of <code>t</code>. We can use hash maps to maintain the frequencies of characters. It will be <code>O(1)</code> for lookups. Can you think of an algorithm now?
+    We need to find substrings in <code>s</code> in which every character occurs at least as many times as it does in <code>t</code>. We can use hash maps to maintain the frequencies of characters. It will be <code>O(1)</code> for lookups. Can you think of an algorithm now?
     </p>
 </details>
 
@@ -26,7 +26,7 @@
 <details class="hint-accordion">  
     <summary>Hint 3</summary>
     <p>
-    We can use a dynamically sized sliding window approach on <code>s</code>. We iterate through <code>s</code> while maintaining a window. If the current window contains at least the frequency of characters from <code>t</code>, we update the result and shrink the window until it is valid. 
+    We can use a dynamically sized sliding window approach on <code>s</code>. We iterate through <code>s</code> while maintaining a window. While the current window contains every character from <code>t</code> with at least its required frequency, update the result if the window is shorter, then shrink it from the left. Once the window becomes invalid, resume expanding it.
     </p>
 </details>
 
