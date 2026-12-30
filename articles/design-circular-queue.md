@@ -1603,16 +1603,38 @@ class MyCircularQueue {
 ```
 
 ```rust
+use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+struct ListNode {
+    val: i32,
+    next: Option<Rc<RefCell<ListNode>>>,
+    prev: Option<Weak<RefCell<ListNode>>>,
+}
+
 struct MyCircularQueue {
-    q: VecDeque<i32>,
-    capacity: usize,
+    space: usize,
+    left: Rc<RefCell<ListNode>>,
+    right: Rc<RefCell<ListNode>>,
 }
 
 impl MyCircularQueue {
     fn new(k: i32) -> Self {
+        let left = Rc::new(RefCell::new(ListNode {
+            val: 0,
+            next: None,
+            prev: None,
+        }));
+        let right = Rc::new(RefCell::new(ListNode {
+            val: 0,
+            next: None,
+            prev: Some(Rc::downgrade(&left)),
+        }));
+        left.borrow_mut().next = Some(Rc::clone(&right));
         Self {
-            q: VecDeque::new(),
-            capacity: k as usize,
+            space: k as usize,
+            left,
+            right,
         }
     }
 
@@ -1620,7 +1642,15 @@ impl MyCircularQueue {
         if self.is_full() {
             return false;
         }
-        self.q.push_back(value);
+        let prev = self.right.borrow().prev.as_ref().unwrap().upgrade().unwrap();
+        let cur = Rc::new(RefCell::new(ListNode {
+            val: value,
+            next: Some(Rc::clone(&self.right)),
+            prev: Some(Rc::downgrade(&prev)),
+        }));
+        prev.borrow_mut().next = Some(Rc::clone(&cur));
+        self.right.borrow_mut().prev = Some(Rc::downgrade(&cur));
+        self.space -= 1;
         true
     }
 
@@ -1628,24 +1658,35 @@ impl MyCircularQueue {
         if self.is_empty() {
             return false;
         }
-        self.q.pop_front();
+        let next = self.left.borrow().next.as_ref().unwrap().borrow().next.clone();
+        if let Some(ref next_node) = next {
+            next_node.borrow_mut().prev = Some(Rc::downgrade(&self.left));
+        }
+        self.left.borrow_mut().next = next;
+        self.space += 1;
         true
     }
 
     fn front(&self) -> i32 {
-        if self.is_empty() { -1 } else { *self.q.front().unwrap() }
+        if self.is_empty() {
+            return -1;
+        }
+        self.left.borrow().next.as_ref().unwrap().borrow().val
     }
 
     fn rear(&self) -> i32 {
-        if self.is_empty() { -1 } else { *self.q.back().unwrap() }
+        if self.is_empty() {
+            return -1;
+        }
+        self.right.borrow().prev.as_ref().unwrap().upgrade().unwrap().borrow().val
     }
 
     fn is_empty(&self) -> bool {
-        self.q.is_empty()
+        Rc::ptr_eq(self.left.borrow().next.as_ref().unwrap(), &self.right)
     }
 
     fn is_full(&self) -> bool {
-        self.q.len() == self.capacity
+        self.space == 0
     }
 }
 ```
@@ -2313,16 +2354,31 @@ class MyCircularQueue {
 ```
 
 ```rust
+use std::cell::RefCell;
+use std::rc::Rc;
+
+struct ListNode {
+    val: i32,
+    next: Option<Rc<RefCell<ListNode>>>,
+}
+
 struct MyCircularQueue {
-    q: VecDeque<i32>,
-    capacity: usize,
+    space: usize,
+    left: Rc<RefCell<ListNode>>,
+    right: Rc<RefCell<ListNode>>,
 }
 
 impl MyCircularQueue {
     fn new(k: i32) -> Self {
+        let left = Rc::new(RefCell::new(ListNode {
+            val: 0,
+            next: None,
+        }));
+        let right = Rc::clone(&left);
         Self {
-            q: VecDeque::new(),
-            capacity: k as usize,
+            space: k as usize,
+            left,
+            right,
         }
     }
 
@@ -2330,7 +2386,18 @@ impl MyCircularQueue {
         if self.is_full() {
             return false;
         }
-        self.q.push_back(value);
+        let cur = Rc::new(RefCell::new(ListNode {
+            val: value,
+            next: None,
+        }));
+        if self.is_empty() {
+            self.left.borrow_mut().next = Some(Rc::clone(&cur));
+            self.right = cur;
+        } else {
+            self.right.borrow_mut().next = Some(Rc::clone(&cur));
+            self.right = cur;
+        }
+        self.space -= 1;
         true
     }
 
@@ -2338,24 +2405,35 @@ impl MyCircularQueue {
         if self.is_empty() {
             return false;
         }
-        self.q.pop_front();
+        let next = self.left.borrow().next.as_ref().unwrap().borrow().next.clone();
+        self.left.borrow_mut().next = next;
+        if self.left.borrow().next.is_none() {
+            self.right = Rc::clone(&self.left);
+        }
+        self.space += 1;
         true
     }
 
     fn front(&self) -> i32 {
-        if self.is_empty() { -1 } else { *self.q.front().unwrap() }
+        if self.is_empty() {
+            return -1;
+        }
+        self.left.borrow().next.as_ref().unwrap().borrow().val
     }
 
     fn rear(&self) -> i32 {
-        if self.is_empty() { -1 } else { *self.q.back().unwrap() }
+        if self.is_empty() {
+            return -1;
+        }
+        self.right.borrow().val
     }
 
     fn is_empty(&self) -> bool {
-        self.q.is_empty()
+        self.left.borrow().next.is_none()
     }
 
     fn is_full(&self) -> bool {
-        self.q.len() == self.capacity
+        self.space == 0
     }
 }
 ```
