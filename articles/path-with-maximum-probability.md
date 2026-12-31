@@ -19,9 +19,9 @@ This problem asks for the path with maximum probability, which is similar to fin
 
 1. Build an adjacency list where each node maps to its neighbors and the corresponding edge probabilities.
 2. Use a max-heap (priority queue) to always process the node with the highest probability first. Start with probability `1.0` at the source node.
-3. Avoid redundant work by either marking nodes as visited once processed, or by keeping the best known probability for each node and skipping stale heap entries.
+3. Maintain a visited set to track finalized nodes and avoid pushing already-visited neighbors onto the heap.
 4. For each node popped from the heap, if it is the destination, return the current probability.
-5. Otherwise, for each eligible neighbor, compute the new probability by multiplying the current probability with the edge probability, and push it to the heap.
+5. Otherwise, for each unvisited neighbor, compute the new probability by multiplying the current probability with the edge probability, and push it to the heap.
 6. If the destination is never reached, return `0`.
 
 ::tabs-start
@@ -64,24 +64,22 @@ public class Solution {
             adj[dst].add(new Pair(src, succProb[i]));
         }
 
-        double[] maxProb = new double[n];
-        maxProb[start_node] = 1.0;
         PriorityQueue<Pair> pq = new PriorityQueue<>((a, b) -> Double.compare(b.prob, a.prob));
         pq.offer(new Pair(start_node, 1.0));
+        Set<Integer> visited = new HashSet<>();
 
         while (!pq.isEmpty()) {
             Pair top = pq.poll();
-            int node = top.node;
-            double curr_prob = top.prob;
+            int cur = top.node;
+            double prob = top.prob;
+            if (visited.contains(cur)) continue;
+            visited.add(cur);
 
-            if (node == end_node) return curr_prob;
-            if (curr_prob < maxProb[node]) continue;
+            if (cur == end_node) return prob;
 
-            for (Pair nei : adj[node]) {
-                double new_prob = curr_prob * nei.prob;
-                if (new_prob > maxProb[nei.node]) {
-                    maxProb[nei.node] = new_prob;
-                    pq.offer(new Pair(nei.node, new_prob));
+            for (Pair nei : adj[cur]) {
+                if (!visited.contains(nei.node)) {
+                    pq.offer(new Pair(nei.node, prob * nei.prob));
                 }
             }
         }
@@ -112,22 +110,21 @@ public:
             adj[dst].emplace_back(src, succProb[i]);
         }
 
-        vector<double> maxProb(n, 0.0);
-        maxProb[start_node] = 1.0;
         priority_queue<pair<double, int>> pq;
         pq.emplace(1.0, start_node);
+        unordered_set<int> visited;
 
         while (!pq.empty()) {
-            auto [curr_prob, node] = pq.top(); pq.pop();
+            auto [prob, cur] = pq.top();
+            pq.pop();
+            if (visited.count(cur)) continue;
+            visited.insert(cur);
 
-            if (node == end_node) return curr_prob;
-            if (curr_prob < maxProb[node]) continue;
+            if (cur == end_node) return prob;
 
-            for (auto& [nei, edge_prob] : adj[node]) {
-                double new_prob = curr_prob * edge_prob;
-                if (new_prob > maxProb[nei]) {
-                    maxProb[nei] = new_prob;
-                    pq.emplace(new_prob, nei);
+            for (auto& [nei, edgeProb] : adj[cur]) {
+                if (!visited.count(nei)) {
+                    pq.emplace(prob * edgeProb, nei);
                 }
             }
         }
@@ -191,24 +188,22 @@ public class Solution {
             adj[dst].Add(new Pair(src, succProb[i]));
         }
 
-        double[] maxProb = new double[n];
-        maxProb[start_node] = 1.0;
-
         var pq = new PriorityQueue<Pair, double>();
         pq.Enqueue(new Pair(start_node, 1.0), -1.0); // negative to simulate max-heap
+        var visited = new HashSet<int>();
 
         while (pq.Count > 0) {
             var top = pq.Dequeue();
-            int node = top.Node;
-            double currProb = top.Prob;
+            int cur = top.Node;
+            double prob = top.Prob;
+            if (visited.Contains(cur)) continue;
+            visited.Add(cur);
 
-            if (node == end_node) return currProb;
-            if (currProb < maxProb[node]) continue;
+            if (cur == end_node) return prob;
 
-            foreach (var nei in adj[node]) {
-                double newProb = currProb * nei.Prob;
-                if (newProb > maxProb[nei.Node]) {
-                    maxProb[nei.Node] = newProb;
+            foreach (var nei in adj[cur]) {
+                if (!visited.Contains(nei.Node)) {
+                    double newProb = prob * nei.Prob;
                     pq.Enqueue(new Pair(nei.Node, newProb), -newProb);
                 }
             }
@@ -261,28 +256,25 @@ func maxProbability(n int, edges [][]int, succProb []float64, start_node int, en
         adj[dst] = append(adj[dst], Pair{src, succProb[i]})
     }
 
-    maxProb := make([]float64, n)
-    maxProb[start_node] = 1.0
-
     pq := &MaxHeap{Pair{start_node, 1.0}}
     heap.Init(pq)
+    visited := make(map[int]bool)
 
     for pq.Len() > 0 {
         top := heap.Pop(pq).(Pair)
-        node, currProb := top.node, top.prob
-
-        if node == end_node {
-            return currProb
-        }
-        if currProb < maxProb[node] {
+        cur, prob := top.node, top.prob
+        if visited[cur] {
             continue
         }
+        visited[cur] = true
 
-        for _, nei := range adj[node] {
-            newProb := currProb * nei.prob
-            if newProb > maxProb[nei.node] {
-                maxProb[nei.node] = newProb
-                heap.Push(pq, Pair{nei.node, newProb})
+        if cur == end_node {
+            return prob
+        }
+
+        for _, nei := range adj[cur] {
+            if !visited[nei.node] {
+                heap.Push(pq, Pair{nei.node, prob * nei.prob})
             }
         }
     }
@@ -302,23 +294,20 @@ class Solution {
             adj[dst].add(Pair(src, succProb[i]))
         }
 
-        val maxProb = DoubleArray(n)
-        maxProb[start_node] = 1.0
-
         val pq = PriorityQueue<Pair<Int, Double>>(compareByDescending { it.second })
         pq.offer(Pair(start_node, 1.0))
+        val visited = HashSet<Int>()
 
         while (pq.isNotEmpty()) {
-            val (node, currProb) = pq.poll()
+            val (cur, prob) = pq.poll()
+            if (cur in visited) continue
+            visited.add(cur)
 
-            if (node == end_node) return currProb
-            if (currProb < maxProb[node]) continue
+            if (cur == end_node) return prob
 
-            for ((nei, edgeProb) in adj[node]) {
-                val newProb = currProb * edgeProb
-                if (newProb > maxProb[nei]) {
-                    maxProb[nei] = newProb
-                    pq.offer(Pair(nei, newProb))
+            for ((nei, edgeProb) in adj[cur]) {
+                if (nei !in visited) {
+                    pq.offer(Pair(nei, prob * edgeProb))
                 }
             }
         }
@@ -329,6 +318,15 @@ class Solution {
 ```
 
 ```swift
+struct Item: Comparable {
+    let prob: Double
+    let node: Int
+
+    static func < (lhs: Item, rhs: Item) -> Bool {
+        return lhs.prob < rhs.prob
+    }
+}
+
 class Solution {
     func maxProbability(_ n: Int, _ edges: [[Int]], _ succProb: [Double], _ start_node: Int, _ end_node: Int) -> Double {
         var adj = [[(Int, Double)]](repeating: [], count: n)
@@ -339,28 +337,24 @@ class Solution {
             adj[dst].append((src, succProb[i]))
         }
 
-        var maxProb = [Double](repeating: 0.0, count: n)
-        maxProb[start_node] = 1.0
-
-        var pq = [(Double, Int)]() // (prob, node)
-        pq.append((1.0, start_node))
+        var pq = Heap<Item>()
+        pq.insert(Item(prob: 1.0, node: start_node))
+        var visited = Set<Int>()
 
         while !pq.isEmpty {
-            pq.sort { $0.0 > $1.0 }
-            let (currProb, node) = pq.removeFirst()
+            let item = pq.removeMax()
+            let cur = item.node
+            let prob = item.prob
+            if visited.contains(cur) { continue }
+            visited.insert(cur)
 
-            if node == end_node {
-                return currProb
-            }
-            if currProb < maxProb[node] {
-                continue
+            if cur == end_node {
+                return prob
             }
 
-            for (nei, edgeProb) in adj[node] {
-                let newProb = currProb * edgeProb
-                if newProb > maxProb[nei] {
-                    maxProb[nei] = newProb
-                    pq.append((newProb, nei))
+            for (nei, edgeProb) in adj[cur] {
+                if !visited.contains(nei) {
+                    pq.insert(Item(prob: prob * edgeProb, node: nei))
                 }
             }
         }
@@ -386,24 +380,24 @@ impl Solution {
             adj[dst].push((src, succ_prob[i]));
         }
 
-        let mut max_prob = vec![0.0f64; n];
-        max_prob[start] = 1.0;
         let mut pq = BinaryHeap::new();
         pq.push((1.0f64.to_bits(), start));
+        let mut visited = HashSet::new();
 
-        while let Some((bits, node)) = pq.pop() {
-            let curr_prob = f64::from_bits(bits);
-            if node == end {
-                return curr_prob;
-            }
-            if curr_prob < max_prob[node] {
+        while let Some((bits, cur)) = pq.pop() {
+            let prob = f64::from_bits(bits);
+            if visited.contains(&cur) {
                 continue;
             }
-            for &(nei, edge_prob) in &adj[node] {
-                let new_prob = curr_prob * edge_prob;
-                if new_prob > max_prob[nei] {
-                    max_prob[nei] = new_prob;
-                    pq.push((new_prob.to_bits(), nei));
+            visited.insert(cur);
+
+            if cur == end {
+                return prob;
+            }
+
+            for &(nei, edge_prob) in &adj[cur] {
+                if !visited.contains(&nei) {
+                    pq.push(((prob * edge_prob).to_bits(), nei));
                 }
             }
         }
