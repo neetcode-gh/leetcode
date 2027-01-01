@@ -1155,7 +1155,7 @@ This works because each state only depends on the previous row.
     - `dp[0] = true` (sum `0` is always possible).
 4. For each number `num` in `nums`:
     - Create a new array `nextDp`.
-    - For each sum `j` from `1` to `target`:
+    - For each sum `j` from `0` to `target`:
         - If `j >= num`:
             - `nextDp[j] = dp[j] OR dp[j - num]`
         - Else:
@@ -1177,7 +1177,7 @@ class Solution:
 
         dp[0] = True
         for i in range(len(nums)):
-            for j in range(1, target + 1):
+            for j in range(target + 1):
                 if j >= nums[i]:
                     nextDp[j] = dp[j] or dp[j - nums[i]]
                 else:
@@ -1200,7 +1200,7 @@ public class Solution {
 
         dp[0] = true;
         for (int i = 0; i < nums.length; i++) {
-            for (int j = 1; j <= target; j++) {
+            for (int j = 0; j <= target; j++) {
                 if (j >= nums[i]) {
                     nextDp[j] = dp[j] || dp[j - nums[i]];
                 } else {
@@ -1239,7 +1239,7 @@ public:
 
         dp[0] = true;
         for (int i = 0; i < nums.size(); i++) {
-            for (int j = 1; j <= target; j++) {
+            for (int j = 0; j <= target; j++) {
                 if (j >= nums[i]) {
                     nextDp[j] = dp[j] || dp[j - nums[i]];
                 } else {
@@ -1280,7 +1280,7 @@ class Solution {
 
         dp[0] = true;
         for (let i = 0; i < nums.length; i++) {
-            for (let j = 1; j <= target; j++) {
+            for (let j = 0; j <= target; j++) {
                 if (j >= nums[i]) {
                     nextDp[j] = dp[j] || dp[j - nums[i]];
                 } else {
@@ -1308,7 +1308,7 @@ public class Solution {
 
         dp[0] = true;
         for (int i = 0; i < nums.Length; i++) {
-            for (int j = 1; j <= target; j++) {
+            for (int j = 0; j <= target; j++) {
                 if (j >= nums[i]) {
                     nextDp[j] = dp[j] || dp[j - nums[i]];
                 } else {
@@ -1349,7 +1349,7 @@ func canPartition(nums []int) bool {
     dp[0] = true
 
     for i := 0; i < len(nums); i++ {
-        for j := 1; j <= target; j++ {
+        for j := 0; j <= target; j++ {
             if j >= nums[i] {
                 nextDp[j] = dp[j] || dp[j-nums[i]]
             } else {
@@ -1375,7 +1375,7 @@ class Solution {
         dp[0] = true
 
         for (i in nums.indices) {
-            for (j in 1..target) {
+            for (j in 0..target) {
                 nextDp[j] = if (j >= nums[i]) dp[j] || dp[j - nums[i]] else dp[j]
             }
             val temp = dp
@@ -1401,7 +1401,7 @@ class Solution {
 
         dp[0] = true
         for num in nums {
-            for j in stride(from: target, through: 1, by: -1) {
+            for j in stride(from: target, through: 0, by: -1) {
                 if j >= num {
                     nextDp[j] = dp[j] || dp[j - num]
                 } else {
@@ -1431,7 +1431,7 @@ impl Solution {
 
         for &num in &nums {
             let num = num as usize;
-            for j in 1..=target {
+            for j in 0..=target {
                 if j >= num {
                     next_dp[j] = dp[j] || dp[j - num];
                 } else {
@@ -1463,7 +1463,7 @@ class Solution {
 
         dp[0] = true;
         for (let i = 0; i < nums.length; i++) {
-            for (let j = 1; j <= target; j++) {
+            for (let j = 0; j <= target; j++) {
                 if (j >= nums[i]) {
                     nextDp[j] = dp[j] || dp[j - nums[i]];
                 } else {
