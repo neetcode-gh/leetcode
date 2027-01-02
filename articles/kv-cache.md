@@ -164,4 +164,4 @@ full_k, full_v = kv_cache.update(k, v)  # Cache handles history
 
 ## In the GPT Project
 
-Large language models use a KV cache whenever they generate text. Without it, generating 1000 tokens would compute $\sum_{i=1}^{1000} i^2 \approx 334$ million attention scores instead of $\sum_{i=1}^{1000} i \approx 500{,}000$. The price is memory, which the next problem, Grouped Query Attention, reduces.
+Large language models use a KV cache whenever they generate text. Without it, generating 1000 tokens would compute $\sum_{i=1}^{1000} i^2 \approx 334$ million attention scores instead of $\sum_{i=1}^{1000} i \approx 500{,}000$. It would also compute each key and value again at every step, about 500,000 times instead of 1,000. The price is memory, which the next problem, Grouped Query Attention, reduces.
