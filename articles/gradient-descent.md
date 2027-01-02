@@ -61,30 +61,6 @@ Each step multiplies $x$ by $(1 - 2\alpha) = 0.8$, so convergence is geometric.
 - Time: $O(n)$ where $n$ is the number of iterations
 - Space: $O(1)$
 
----
-
-## Common Pitfalls
-
-### Forgetting to Update the Variable
-
-A common mistake is computing the derivative but not actually subtracting it from the current value:
-
-::tabs-start
-```python
-# Wrong: derivative computed but minimizer never changes
-derivative = 2 * minimizer
-# missing: minimizer = minimizer - learning_rate * derivative
-
-# Correct
-derivative = 2 * minimizer
-minimizer = minimizer - learning_rate * derivative
-```
-::tabs-end
-
-
-### Using the Wrong Derivative
-
-For $f(x) = x^2$, the derivative is $2x$, not $x^2$ or $2$. The derivative must be evaluated at the current $x$ each iteration, not precomputed once.
 
 ---
 

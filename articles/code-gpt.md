@@ -158,27 +158,6 @@ Each of the 5 positions gets 100 logits, one for every token that could come nex
 - Time: $O(N \cdot (T^2 \cdot d + T \cdot d^2))$ where $N$ is blocks, $T$ is sequence length, $d$ is model dimension
 - Space: $O(V \cdot d + N \cdot d^2 + T^2)$ for embeddings, transformer parameters, and attention matrices
 
----
-
-## Common Pitfalls
-
-### Forgetting to Add Position Embeddings
-
-Without position embeddings, the model has no way to distinguish "cat sat" from "sat cat." The representations would be identical.
-
-::tabs-start
-```python
-# Wrong: no position information
-embedded = self.word_embeddings(context)
-output = self.transformer_blocks(embedded)
-
-# Correct: add position embeddings
-embedded = self.word_embeddings(context)
-positions = torch.arange(context.shape[1], device=context.device)
-embedded = embedded + self.position_embeddings(positions)
-output = self.transformer_blocks(embedded)
-```
-::tabs-end
 
 ---
 

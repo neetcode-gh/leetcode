@@ -65,39 +65,6 @@ The first two columns have a high frequency and change quickly from one position
 - Time: $O(\text{seq\_len} \times d\_\text{model})$ for computing all sine/cosine values
 - Space: $O(\text{seq\_len} \times d\_\text{model})$ for the encoding matrix
 
----
-
-## Common Pitfalls
-
-### Applying Sine to All Columns
-
-Sine goes on even indices only. Odd indices use cosine. Using the same function everywhere loses half the positional information.
-
-::tabs-start
-```python
-# Wrong: sine everywhere
-PE[:, :] = np.sin(position / div_term_full)
-
-# Correct: sine on even, cosine on odd
-PE[:, 0::2] = np.sin(position / div_term)
-PE[:, 1::2] = np.cos(position / div_term[:num_odd_cols])
-```
-::tabs-end
-
-
-### Wrong Divisor Formula
-
-The exponent is $2i/d$, where $i$ counts pairs of columns. `np.arange(0, d_model, 2)` gives $0, 2, 4, \ldots$, which is already $2i$. Multiplying by 2 again makes the frequencies drop too fast.
-
-::tabs-start
-```python
-# Wrong: doubles 2i a second time
-div_term = 10000 ** (2 * np.arange(0, d_model, 2) / d_model)
-
-# Correct: arange already gives 2i
-div_term = 10000 ** (np.arange(0, d_model, 2) / d_model)
-```
-::tabs-end
 
 ---
 

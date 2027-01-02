@@ -73,23 +73,6 @@ The negative $z$ means the input is "misaligned" with the weight direction. Sigm
 - Time: $O(d)$ where $d$ is the number of input features (for the dot product)
 - Space: $O(1)$ since we only store scalar values
 
----
-
-## Common Pitfalls
-
-### Forgetting the Bias
-
-The bias shifts the decision boundary. Without it, the neuron can only represent functions that pass through the origin.
-
-::tabs-start
-```python
-# Wrong: missing bias
-z = np.dot(x, w)
-
-# Correct: include bias
-z = np.dot(x, w) + b
-```
-::tabs-end
 
 ---
 

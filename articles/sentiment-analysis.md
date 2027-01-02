@@ -70,39 +70,6 @@ For `x = [[3, 1, 4]]` (1 sentence, 3 tokens) and `vocabulary_size = 10`:
 - Time: $O(T \cdot d + d)$ where $T$ is sequence length and $d = 16$ is embedding dimension
 - Space: $O(V \cdot d + d)$ for the embedding matrix and linear weights
 
----
-
-## Common Pitfalls
-
-### Averaging Over the Wrong Dimension
-
-`dim=0` averages across the batch (wrong: collapses different sentences together). `dim=1` averages across the sequence (correct: collapses words within each sentence).
-
-::tabs-start
-```python
-# Wrong: averages across batch, mixing different sentences
-averaged = torch.mean(embeddings, dim=0)
-
-# Correct: averages across sequence within each sentence
-averaged = torch.mean(embeddings, dim=1)
-```
-::tabs-end
-
-
-### Forgetting to Handle Padding
-
-If input sequences are padded with 0s, the padding tokens have their own embedding vectors that get included in the average. For this problem the test cases handle this, but in production you would mask padding before averaging.
-
-::tabs-start
-```python
-# Simple (works for this problem)
-averaged = torch.mean(embeddings, dim=1)
-
-# Production: mask padding before averaging
-mask = (x != 0).unsqueeze(-1).float()
-averaged = (embeddings * mask).sum(dim=1) / mask.sum(dim=1)
-```
-::tabs-end
 
 ---
 

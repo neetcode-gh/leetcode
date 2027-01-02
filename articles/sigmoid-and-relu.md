@@ -69,39 +69,6 @@ Notice that sigmoid compresses everything into $(0,1)$, while ReLU is identity f
 - Time: $O(n)$ where $n$ is the number of elements in the input array
 - Space: $O(n)$ for the output array
 
----
-
-## Common Pitfalls
-
-### Using np.max Instead of np.maximum for ReLU
-
-`np.max` returns the single largest element of an array. `np.maximum` compares element-wise.
-
-::tabs-start
-```python
-# Wrong: returns a single scalar
-result = np.max(0, z)
-
-# Correct: element-wise comparison with 0
-result = np.maximum(0, z)
-```
-::tabs-end
-
-
-### Numerical Overflow in Sigmoid
-
-For very large negative $z$ values, $e^{-z}$ overflows. A common fix is to use a conditional formula, but NumPy handles this gracefully for standard float64 ranges.
-
-::tabs-start
-```python
-# Potentially unstable for extreme values
-result = 1 / (1 + np.exp(-z))
-
-# More robust: use np.clip or the identity sigmoid(-z) = 1 - sigmoid(z)
-z_clipped = np.clip(z, -500, 500)
-result = 1 / (1 + np.exp(-z_clipped))
-```
-::tabs-end
 
 ---
 
