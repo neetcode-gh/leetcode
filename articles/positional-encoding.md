@@ -52,13 +52,13 @@ class Solution:
 
 For `seq_len = 3` and `d_model = 4`:
 
-| | Col 0 (sin, freq=1) | Col 1 (cos, freq=1) | Col 2 (sin, freq=100) | Col 3 (cos, freq=100) |
+| | Col 0 (sin, divide by 1) | Col 1 (cos, divide by 1) | Col 2 (sin, divide by 100) | Col 3 (cos, divide by 100) |
 |---|---|---|---|---|
 | pos=0 | $\sin(0/1) = 0$ | $\cos(0/1) = 1$ | $\sin(0/100) = 0$ | $\cos(0/100) = 1$ |
 | pos=1 | $\sin(1/1) = 0.841$ | $\cos(1/1) = 0.540$ | $\sin(1/100) = 0.010$ | $\cos(1/100) = 1.000$ |
 | pos=2 | $\sin(2/1) = 0.909$ | $\cos(2/1) = -0.416$ | $\sin(2/100) = 0.020$ | $\cos(2/100) = 1.000$ |
 
-Notice: low-frequency columns (0, 1) change rapidly with position, high-frequency columns (2, 3) change slowly. This multi-scale encoding gives each position a unique fingerprint.
+The first two columns have a high frequency and change quickly from one position to the next. The last two have a low frequency and barely move. Together they give each position its own pattern.
 
 ### Time & Space Complexity
 
@@ -87,29 +87,20 @@ PE[:, 1::2] = np.cos(position / div_term[:num_odd_cols])
 
 ### Wrong Divisor Formula
 
-The divisor is $10000^{2i/d}$ where $i$ indexes pairs of dimensions. Using $10000^{i/d}$ (without the factor of 2) produces wrong frequencies.
+The exponent is $2i/d$, where $i$ counts pairs of columns. `np.arange(0, d_model, 2)` gives $0, 2, 4, \ldots$, which is already $2i$. Multiplying by 2 again makes the frequencies drop too fast.
 
 ::tabs-start
 ```python
-# Wrong: missing factor of 2
-div_term = 10000 ** (np.arange(0, d_model, 2) / (d_model * 2))
+# Wrong: doubles 2i a second time
+div_term = 10000 ** (2 * np.arange(0, d_model, 2) / d_model)
 
-# Correct: 2i/d, where arange(0, d_model, 2) already gives 2i
+# Correct: arange already gives 2i
 div_term = 10000 ** (np.arange(0, d_model, 2) / d_model)
 ```
 ::tabs-end
-
 
 ---
 
 ## In the GPT Project
 
 This becomes `model/positional_encoding.py`. The GPT model in this course actually uses **learned** positional embeddings (`nn.Embedding`) rather than sinusoidal ones, but understanding sinusoidal encoding explains the concept. The original "Attention Is All You Need" paper used sinusoidal, while GPT-2 and GPT-3 switched to learned embeddings.
-
----
-
-## Key Takeaways
-
-- Sinusoidal positional encoding injects position information using fixed sine and cosine patterns at geometrically spaced frequencies.
-- Different frequencies capture different position scales: high frequencies distinguish nearby tokens, low frequencies distinguish distant ones.
-- Positional encodings are **added** to word embeddings (not concatenated), so they must have the same dimension as the embedding vectors.

@@ -103,17 +103,8 @@ mean = np.mean(x)  # for a single sample vector
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/normalization.py`. The transformer block uses layer normalization twice: once before multi-head attention and once before the feed-forward network. This Pre-Norm architecture is more stable than the original Post-Norm approach used in "Attention Is All You Need."
-
----
-
-## Key Takeaways
-
-- Layer normalization normalizes across features within each sample, making it independent of batch size and ideal for transformers.
-- The epsilon term is small but essential: it prevents division by zero when all features have the same value.
-- Learned $\gamma$ and $\beta$ parameters give the network the flexibility to undo normalization if needed, making layer norm a strictly more expressive operation than raw normalization.

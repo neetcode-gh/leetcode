@@ -3,16 +3,16 @@
 Before attempting this problem, you should be comfortable with:
 
 - **Self-Attention** - KV-Cache optimizes the attention computation, so you need to understand Q, K, V projections and the scaled dot-product formula
-- **Autoregressive Generation** - The cache only helps during generation (one new token at a time), not during the initial prompt processing
+- **Autoregressive Generation** - The first call processes the whole prompt and fills the cache. Every later call adds one new token
 - **Tensor Concatenation** - The cache grows by concatenating new K, V along the sequence dimension with `torch.cat`
 
 ---
 
 ## Concept
 
-During autoregressive generation, each new token requires attending to all previous tokens. Without caching, this means recomputing K and V for the entire context at every step -- quadratic total work. KV-Cache stores the K and V tensors from previous steps and only computes new K, V for the current token, then concatenates.
+During autoregressive generation, each new token requires attending to all previous tokens. Without caching, this means recomputing K and V for the entire context at every step, so almost all of the work is repeated. KV-Cache stores the K and V tensors from previous steps and only computes new K, V for the current token, then concatenates.
 
-The key insight: K and V for previous tokens do not change between generation steps. Only Q needs to be computed fresh for the new token. The cache turns an $O(N^2)$ total cost (across $N$ generation steps) into $O(N)$ per step.
+The key insight: K and V for previous tokens do not change between generation steps. So each step only computes Q, K and V for the new token. Without a cache, a step compares all $N$ tokens with each other, which takes $O(N^2)$ scores. With a cache, it compares one query with $N$ keys, which takes $O(N)$.
 
 ---
 
@@ -21,6 +21,8 @@ The key insight: K and V for previous tokens do not change between generation st
 ### Intuition
 
 The `KVCache` class stores K and V tensors and grows them by concatenating along the sequence dimension. The `CachedAttention` module projects the new input into Q, K, V, updates the cache with the new K and V, then computes attention using Q (from just the new token) against the full cached K and V (from all tokens so far).
+
+The input can hold several new tokens at once, as it does when the prompt is processed. Those tokens must not see each other's future, so a causal mask is still needed. It is shifted by the number of tokens already in the cache. When there is only one new token, the mask hides nothing.
 
 ### Implementation
 
@@ -68,6 +70,16 @@ class CachedAttention(nn.Module):
 
         # Scaled dot-product attention
         scores = (q @ full_k.transpose(-2, -1)) * (full_k.shape[-1] ** -0.5)
+
+        # Causal mask: new token i sees the cached tokens and the first i + 1 new ones
+        new_len, total_len = q.shape[1], full_k.shape[1]
+        past_len = total_len - new_len
+        mask = torch.triu(
+            torch.ones(new_len, total_len, dtype=torch.bool, device=x.device),
+            diagonal=past_len + 1,
+        )
+        scores = scores.masked_fill(mask, float('-inf'))
+
         weights = torch.softmax(scores, dim=-1)
         output = weights @ full_v
 
@@ -101,6 +113,22 @@ At step 3, the attention computation is:
 
 ## Common Pitfalls
 
+### Leaving Out the Causal Mask
+
+The cache only holds past tokens, so it is easy to think no mask is needed. That is true for one new token, but a prompt with several tokens would let the first one look at the last.
+
+::tabs-start
+```python
+# Wrong: with 2 or more new tokens, earlier ones see later ones
+weights = torch.softmax(scores, dim=-1)
+
+# Correct: hide every key after the query's own position
+mask = torch.triu(torch.ones(new_len, total_len, device=scores.device, dtype=torch.bool), diagonal=past_len + 1)
+weights = torch.softmax(scores.masked_fill(mask, float('-inf')), dim=-1)
+```
+::tabs-end
+
+
 ### Concatenating Along the Wrong Dimension
 
 K and V have shape `(batch, seq_len, model_dim)`. The cache grows along `dim=1` (sequence length). Concatenating along `dim=0` (batch) or `dim=2` (model_dim) would corrupt the tensors.
@@ -132,18 +160,8 @@ full_k, full_v = kv_cache.update(k, v)  # Cache handles history
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
-KV-Cache is the single most important inference optimization. Every production LLM (ChatGPT, Claude, Gemini) uses it. Without it, generating 1000 tokens would require $\sum_{i=1}^{1000} i^2 \approx 333$ million attention operations instead of $\sum_{i=1}^{1000} i \approx 500{,}000$. This module becomes the foundation for further optimizations like Grouped Query Attention and Paged Attention.
-
----
-
-## Key Takeaways
-
-- KV-Cache stores K and V from previous tokens so they don't need to be recomputed. Only the new token's K and V are computed and appended.
-- The cache grows by one entry per generation step via `torch.cat` along the sequence dimension.
-- No causal mask is needed in the cached forward pass: the cache naturally contains only past tokens, enforcing causality by construction.
-- The memory cost is linear in sequence length ($O(N \cdot d)$ per layer), which is why long context windows are expensive. This motivates optimizations like Grouped Query Attention (fewer KV heads = smaller cache).
+Large language models use a KV cache whenever they generate text. Without it, generating 1000 tokens would compute $\sum_{i=1}^{1000} i^2 \approx 334$ million attention scores instead of $\sum_{i=1}^{1000} i \approx 500{,}000$. It would also compute each key and value again at every step, about 500,000 times instead of 1,000. The price is memory, which the next problem, Grouped Query Attention, reduces.

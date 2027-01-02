@@ -147,18 +147,8 @@ for s in activation_stats:
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 These diagnostics are exactly what you would use when debugging a GPT training run. If the loss plateaus, you check activation statistics to see if the signal is dying in deep layers. If the loss explodes to NaN, you check gradient norms to confirm exploding gradients before adding gradient clipping.
-
----
-
-## Key Takeaways
-
-- Activation std should stay in a reasonable range (roughly 0.1 to 10). Outside that range, the network is either dying or exploding.
-- Dead neurons (output always $\leq 0$) are permanent: ReLU's gradient is zero for negative inputs, so the weights never update.
-- Gradient norms tell you whether the learning signal is reaching the early layers. A norm near zero means the network isn't learning; a norm in the thousands means it's unstable.
-- The diagnose function uses a priority order because some failure modes are more severe than others and should be caught first.

@@ -96,12 +96,13 @@ For `xavier_init(fan_in=4, fan_out=3)`:
 | Scale | Multiply by $0.5345$ | Each weight $\sim \mathcal{N}(0, 0.2857)$ |
 | Round | 4 decimal places | `[[0.8237, -0.1568, -1.1646, 0.3038], ...]` |
 
-For `check_activations(5, 64, 64, 'random')` vs `'kaiming'`:
+For `check_activations(5, 64, 64, init_type)`:
 
 | Init type | Layer 1 std | Layer 3 std | Layer 5 std | Trend |
 |---|---|---|---|---|
-| `random` | 3.97 | 166.15 | 4315.23 | Explodes exponentially |
-| `kaiming` | 0.70 | 0.92 | 0.75 | Stays stable (~0.5-1.2) |
+| `random` | 4.06 | 126.32 | 2878.09 | Grows about 5 times per layer |
+| `xavier` | 0.51 | 0.25 | 0.09 | Shrinks, because of ReLU |
+| `kaiming` | 0.72 | 0.70 | 0.50 | Stays about the same |
 
 ### Time & Space Complexity
 
@@ -142,17 +143,8 @@ weights = torch.randn(fan_out, fan_in) * std
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
-This becomes `foundations/weight_init.py`. Every `nn.Linear` layer in your GPT model uses initialization under the hood. PyTorch defaults to Kaiming for linear layers. The GPT-2 paper specifically mentions using scaled initialization ($1/\sqrt{N}$ where $N$ is the number of residual layers) to prevent the residual stream from growing too large in deep transformers.
-
----
-
-## Key Takeaways
-
-- Weight initialization controls whether signals survive through deep networks. Random $\mathcal{N}(0,1)$ weights cause exponential growth or decay of activations.
-- Xavier works for sigmoid/tanh by balancing fan\_in and fan\_out. Kaiming works for ReLU by accounting for the halved variance from zeroing negative values.
-- The `check_activations` experiment makes the theory concrete: with random init, stds grow to thousands in 5 layers. With Kaiming, they stay near 1.0 regardless of depth.
+This becomes `foundations/weight_init.py`. Every `nn.Linear` layer in your GPT model uses initialization under the hood. PyTorch's default for `nn.Linear` is a uniform distribution with a standard deviation of $1/\sqrt{3 \cdot \text{fan\_in}}$, which is smaller than the formula here. To use this one, call `nn.init.kaiming_normal_`. The GPT-2 paper specifically mentions using scaled initialization ($1/\sqrt{N}$ where $N$ is the number of residual layers) to prevent the residual stream from growing too large in deep transformers.

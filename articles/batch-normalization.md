@@ -92,7 +92,7 @@ x = [[1, 2, 3, 4],
 | Update running mean | $0.9 \cdot [0,0,0,0] + 0.1 \cdot [5,6,7,8]$ | $[0.5, 0.6, 0.7, 0.8]$ |
 | Update running var | $0.9 \cdot [1,1,1,1] + 0.1 \cdot [10.667,...]$ | $[1.9667, 1.9667, 1.9667, 1.9667]$ |
 
-With `gamma = [2, 0.5, 1.5]` and `beta = [1, -1, 0.5]`, the affine transform would scale and shift each feature independently.
+With `gamma = [2, 0.5, 1.5, 1]` and `beta = [1, -1, 0.5, 0]`, each feature would be scaled and shifted on its own. Row 3 would become $[3.4495, -0.3876, 2.3371, 1.2247]$.
 
 ### Time & Space Complexity
 
@@ -139,17 +139,8 @@ batch_mean = np.mean(x, axis=0)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/batch_normalization.py`. While modern transformers (GPT, LLaMA) use **layer normalization** rather than batch normalization, understanding batch norm is essential context. Batch norm was the breakthrough that made training deep CNNs practical (ResNets), and the distinction between batch vs layer normalization is a common interview question. The key tradeoff: batch norm depends on batch size and behaves differently at train/eval time, while layer norm is batch-independent and consistent.
-
----
-
-## Key Takeaways
-
-- Batch normalization normalizes across the batch for each feature (axis=0), while layer normalization normalizes across features for each sample (axis=1). The axis flip changes everything about when and where each technique works best.
-- The train/inference split is the hardest part: during training you use live batch statistics and update running estimates. During inference you use those accumulated running estimates because batch statistics from a single sample are meaningless.
-- Running statistics use an exponential moving average controlled by momentum. This smooths over the randomness of individual mini-batches while tracking the distribution as the network learns.

@@ -104,17 +104,8 @@ averaged = (embeddings * mask).sum(dim=1) / mask.sum(dim=1)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/sentiment.py`. While GPT uses attention instead of averaging (so word order matters), this problem demonstrates the core NLP pattern: embed tokens, aggregate into a fixed-size representation, then classify. The GPT approach replaces "average" with "attend," which is strictly more powerful.
-
----
-
-## Key Takeaways
-
-- Averaging word embeddings is the simplest way to create fixed-size sentence representations from variable-length inputs.
-- Bag-of-words models ignore word order but work well when individual words carry strong signals, as in sentiment analysis.
-- The embedding layer learns task-specific representations during training, so "great" and "excellent" develop similar vectors without any manual feature engineering.

@@ -38,7 +38,7 @@ class Solution:
         rms = np.sqrt(np.mean(x ** 2) + eps)
         # Normalize
         x_hat = x / rms
-        # Scale (no shift -- no beta!)
+        # Scale (no shift, so no beta)
         return np.round(gamma * x_hat, 4).tolist()
 ```
 ::tabs-end
@@ -56,11 +56,11 @@ Given `x = [1.0, 2.0, 3.0]`, `gamma = [1.0, 1.0, 1.0]`, `eps = 1e-5`:
 | Normalize | $[1/2.1602, \ 2/2.1602, \ 3/2.1602]$ | $[0.4629, \ 0.9258, \ 1.3887]$ |
 | Scale | Multiply by $\gamma = [1, 1, 1]$ | $[0.4629, \ 0.9258, \ 1.3887]$ |
 
-With `gamma = [2.0, 0.5, 1.0]`, the same normalized values become $[0.9258, 0.4629, 1.3887]$ -- gamma selectively scales each feature.
+With `gamma = [2.0, 0.5, 1.0]`, the same normalized values become $[0.9258, 0.4629, 1.3887]$. Gamma scales each feature separately.
 
 ### Time & Space Complexity
 
-- Time: $O(d)$ where $d$ is the feature dimension -- one pass to compute the mean of squares, one pass to normalize and scale
+- Time: $O(d)$ where $d$ is the feature dimension: one pass to compute the mean of squares, one pass to normalize and scale
 - Space: $O(d)$ for the normalized vector
 
 ---
@@ -97,18 +97,8 @@ rms = np.sqrt(np.mean(x ** 2) + eps)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 RMSNorm is what modern GPT-style models (Llama, Mistral, Gemma) use instead of LayerNorm. It appears as "Pre-RMSNorm" in architecture diagrams, meaning it's applied before each attention and feed-forward sublayer. The original GPT-2 used LayerNorm; the switch to RMSNorm in newer models is a pure simplification that reduces computation with no quality loss.
-
----
-
-## Key Takeaways
-
-- RMSNorm is LayerNorm minus the mean subtraction and minus the beta parameter. It's the simplest normalization used in production LLMs.
-- The RMS (root mean square) measures the magnitude of the vector. Dividing by it ensures all vectors have roughly unit scale, preventing activations from growing or shrinking through layers.
-- Only gamma (scale) is learned, not beta (shift). This halves the number of normalization parameters compared to LayerNorm.
-- The epsilon term prevents division by zero when the input is all zeros. It's added inside the square root, not outside.

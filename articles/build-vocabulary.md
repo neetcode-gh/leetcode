@@ -91,31 +91,22 @@ chars = sorted(set(text))
 ::tabs-end
 
 
-### Building itos Incorrectly
+### Starting the IDs at 1
 
-The `itos` mapping must be the exact inverse of `stoi`. Building it independently can introduce mismatches.
+The NLP Intro problem kept 0 free for padding. There is no padding here, so the IDs start at 0. Starting at 1 would give the last character an ID equal to the vocabulary size, which is outside the embedding table.
 
 ::tabs-start
 ```python
-# Wrong: building independently, might not be exact inverse
-itos = {i: ch for i, ch in enumerate(chars)}
+# Wrong: the last ID is len(chars)
+stoi = {ch: i + 1 for i, ch in enumerate(chars)}
 
-# Correct: derive from stoi to guarantee inverse relationship
-itos = {i: ch for ch, i in stoi.items()}
+# Correct: IDs run from 0 to len(chars) - 1
+stoi = {ch: i for i, ch in enumerate(chars)}
 ```
 ::tabs-end
-
 
 ---
 
 ## In the GPT Project
 
 This becomes `data/vocab.py`. The GPT model in this course uses character-level tokenization, so this vocabulary is what converts raw training text into the integer sequences that the model processes. Production models like GPT-2 use BPE instead, but the concept is the same: a bidirectional mapping between tokens and integers.
-
----
-
-## Key Takeaways
-
-- A character-level vocabulary is the simplest tokenization approach, with vocabulary size equal to the number of unique characters in the training data.
-- The `stoi`/`itos` pair enables lossless round-trip conversion between text and integer sequences, which is a hard requirement for any tokenizer.
-- Sorting the unique characters ensures deterministic ID assignment. Without sorting, the same text could produce different vocabularies across runs.

@@ -91,15 +91,15 @@ After more iterations, the weights converge toward the true relationship $y = 1x
 
 ## Common Pitfalls
 
-### Updating Weights with Stale Predictions
+### Predicting Again After Each Weight
 
-If you recompute predictions inside the inner weight loop, each weight sees a different prediction vector. Compute predictions once per iteration, then update all weights.
+All the gradients of one step must come from the same weights. If you predict again after each update, the second weight is adjusted using the new value of the first. Predict once per iteration, then update all weights.
 
 ::tabs-start
 ```python
 # Wrong: recomputing predictions after each weight update
 for j in range(len(weights)):
-    prediction = self.get_model_prediction(X, weights)  # stale!
+    prediction = self.get_model_prediction(X, weights)  # already uses the new weights
     gradient = self.get_derivative(prediction, Y, N, X, j)
     weights[j] -= gradient * lr
 
@@ -126,17 +126,8 @@ return -2 * np.dot(ground_truth - model_prediction, X[:, j]) / N
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/linear_regression_training.py`. The pattern here (compute gradient per parameter, update each one) is exactly what `optimizer.step()` does under the hood in PyTorch. The difference is that PyTorch automates the gradient computation with autograd.
-
----
-
-## Key Takeaways
-
-- Training computes the partial derivative of the loss with respect to each weight, which is a dot product between the error vector and the feature column.
-- Batch gradient descent uses all samples per update, giving stable gradients but requiring a pass over the full dataset each iteration.
-- The learning rate of 0.01 is small enough to converge but large enough to make progress. Too large and the weights oscillate; too small and training crawls.

@@ -20,7 +20,7 @@ The fix priority reflects real debugging experience: severe death (> 50%) means 
 
 ### Intuition
 
-Forward the input through the model layer by layer. After each ReLU, check which neurons output zero for all samples in the batch -- those are dead. For `suggest_fix`, apply the priority-ordered rules based on the pattern of dead fractions.
+Forward the input through the model layer by layer. After each ReLU, check which neurons output zero for all samples in the batch. Those are dead. For `suggest_fix`, apply the priority-ordered rules based on the pattern of dead fractions.
 
 ### Implementation
 
@@ -102,7 +102,7 @@ class Solution:
 
 ### Checking After Linear Instead of After ReLU
 
-Dead neurons are a ReLU-specific concept. The Linear layer's output can be negative (that's fine -- it hasn't been activated yet). You need to check after the ReLU to see which neurons are stuck at exactly zero.
+Dead neurons are a ReLU-specific concept. The Linear layer's output can be negative (that's fine, because it hasn't been activated yet). You need to check after the ReLU to see which neurons are stuck at exactly zero.
 
 ::tabs-start
 ```python
@@ -141,18 +141,8 @@ increasing = all(
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 GPT uses GELU activation, not ReLU, so the dead neuron problem doesn't apply directly. But the diagnostic technique is universal: inspecting per-layer activation patterns to find silent failures. The same approach works for detecting saturated sigmoids, collapsed layer norms, or any other "the model trains but doesn't learn" scenario.
-
----
-
-## Key Takeaways
-
-- A dead ReLU neuron outputs zero for every sample in the batch. It receives zero gradient and can never recover. This is a permanent failure mode.
-- The severity pattern determines the fix: widespread death needs a new activation function, early-layer death needs re-initialization, and depth-correlated death needs a lower learning rate.
-- Detection requires checking after the ReLU layer, not after the Linear layer. The Linear output being negative is expected; it's the ReLU output being zero for all samples that indicates death.
-- LeakyReLU, PReLU, ELU, and GELU all avoid this problem by having non-zero gradients for negative inputs.

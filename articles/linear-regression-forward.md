@@ -99,17 +99,8 @@ error = np.mean(np.square(model_prediction - ground_truth))
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/linear_regression.py`. The forward pass $\hat{y} = Xw$ is the same operation that happens inside every `nn.Linear` layer in the GPT model. Understanding it at this level makes the transformer's matrix multiplications intuitive.
-
----
-
-## Key Takeaways
-
-- Linear regression computes predictions as a matrix-vector product $\hat{y} = Xw$, which is the same operation as a single neural network layer without an activation function.
-- MSE penalizes errors quadratically, making the model focus on reducing its largest mistakes first.
-- The forward pass is the foundation: you must compute predictions before you can compute loss, and loss is what drives learning.

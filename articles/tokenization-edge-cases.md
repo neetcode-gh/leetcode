@@ -44,6 +44,8 @@ class Solution:
     def fertility_score(self, text: str, vocab: Dict[str, int]) -> float:
         tokens = self._greedy_tokenize(text, vocab)
         words = text.split()
+        if not words:
+            return 0.0
         return round(len(tokens) / len(words), 4)
 
     def _greedy_tokenize(self, text: str, vocab: Dict[str, int]) -> List[str]:
@@ -77,7 +79,7 @@ class Solution:
 | 2250 | `"2250"` | pos 0: longest match is `"225"`, pos 3: longest match is `"0"` | `["225", "0"]` |
 | 2251 | `"2251"` | pos 0: longest match is `"225"`, pos 3: longest match is `"1"` | `["225", "1"]` |
 
-Numbers 2249 and 2250 differ by 1, but their token structures are completely different. This is why LLMs struggle with arithmetic.
+Numbers 2249 and 2250 differ by 1, but their token structures are completely different. This is one reason language models find arithmetic hard.
 
 **Fertility score** for `"the cat sat"` with a vocab that includes `"the"`, `"cat"`, `"sat"`:
 
@@ -94,23 +96,22 @@ Numbers 2249 and 2250 differ by 1, but their token structures are completely dif
 
 ## Common Pitfalls
 
-### Searching Shortest-First Instead of Longest-First
+### Stopping at the First Short Match
 
-The greedy algorithm must try the longest possible match first. Searching from shortest to longest would always match single characters (since individual characters are typically in the vocabulary), producing character-level tokenization.
+The longest match has to win. If you search from short to long and stop at the first match, you almost always get a single character.
 
 ::tabs-start
 ```python
-# Wrong: shortest first
+# Wrong: stops at the shortest match
 for length in range(1, len(text) - i + 1):
-    substr = text[i:i + length]
-    if substr in vocab:
-        best = substr  # Keeps overwriting with longer matches -- inefficient!
+    if text[i:i + length] in vocab:
+        best = text[i:i + length]
+        break
 
-# Correct: longest first, break on first match
+# Correct: longest first, then stop
 for length in range(len(text) - i, 0, -1):
-    substr = text[i:i + length]
-    if substr in vocab:
-        best = substr
+    if text[i:i + length] in vocab:
+        best = text[i:i + length]
         break
 ```
 ::tabs-end
@@ -118,13 +119,14 @@ for length in range(len(text) - i, 0, -1):
 
 ### Forgetting the Single-Character Fallback
 
-If no substring starting at position $i$ is in the vocabulary, you must consume a single character and move on. Without this fallback, the algorithm would loop forever on unknown characters.
+If no substring starting at position $i$ is in the vocabulary, you must consume a single character and move on. Without this fallback, `i` never moves and the loop runs forever.
 
 ::tabs-start
 ```python
-# Wrong: no fallback (infinite loop on unknown chars)
-if best is None:
-    raise ValueError("No match found")
+# Wrong: i stays the same when nothing matches
+if best is not None:
+    tokens.append(best)
+    i += len(best)
 
 # Correct: consume single character
 if best is None:
@@ -133,18 +135,8 @@ if best is None:
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
-This is directly relevant to how GPT processes input. The tokenizer runs before any neural network computation, and its quirks determine what the model "sees." The inconsistent number tokenization explains why GPT struggles with arithmetic (it doesn't see digits consistently), and fertility differences explain why non-English languages are more expensive and get less context window.
-
----
-
-## Key Takeaways
-
-- Greedy left-to-right longest match is simple but creates non-obvious token boundaries. Consecutive numbers can have completely different token structures.
-- Fertility (tokens per word) measures how efficient a language is for a given tokenizer. English averages around 1.3 in GPT-4; some languages are 3-6x higher.
-- The shared `_greedy_tokenize` helper avoids code duplication: all three methods use the same tokenization logic and just differ in what they compute from the result.
-- Real BPE tokenizers use merge-order priority rather than simple longest match, but the edge cases are similar.
+This is directly relevant to how GPT processes input. The tokenizer runs before any neural network computation, and its quirks determine what the model "sees." Uneven number tokens are one reason arithmetic is hard for a language model. Differences in fertility mean that the same text costs more in some languages and fills the context window sooner.

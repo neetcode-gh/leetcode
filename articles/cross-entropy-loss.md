@@ -119,17 +119,8 @@ loss = -np.mean(np.sum(y_true * np.log(y_pred), axis=1))
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/loss.py`. Cross-entropy loss is what the GPT training loop minimizes. At each position, the model predicts a distribution over the vocabulary, and cross-entropy measures how well that distribution matches the actual next token.
-
----
-
-## Key Takeaways
-
-- Cross-entropy loss is the standard for classification because it heavily penalizes confident wrong predictions via the $-\log$ function.
-- Epsilon clipping prevents $\log(0)$ errors. This is such a common need that PyTorch's built-in `cross_entropy` handles it automatically.
-- Binary cross-entropy handles two classes; categorical cross-entropy generalizes to any number of classes using one-hot labels.

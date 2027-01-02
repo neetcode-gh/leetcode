@@ -75,16 +75,22 @@ class SingleHeadAttention(nn.Module):
 
 ### Walkthrough
 
-For a sequence of 3 tokens with `embedding_dim = 4`, `attention_dim = 2`:
+Take the first sequence of the example in the problem: 2 tokens, `embedding_dim = 3` and `attention_dim = 4`. The linear layers turn the tokens into these vectors:
 
-| Step | Operation | Shape |
+| | Query | Key | Value |
+|---|---|---|---|
+| Token 0 | $[-0.22, -0.79, -0.99, -0.17]$ | $[0.94, -0.93, -0.04, 0.53]$ | $[-1.30, -0.40, 0.32, 0.89]$ |
+| Token 1 | $[0.43, -0.72, -0.24, -0.20]$ | $[0.33, -0.22, -0.43, 0.43]$ | $[-0.85, 0.29, -0.15, 1.04]$ |
+
+| Step | Token 0 | Token 1 |
 |---|---|---|
-| Project Q, K, V | Linear: $(B, 3, 4) \to (B, 3, 2)$ | 3 matrices, each $(B, 3, 2)$ |
-| $QK^T$ | $(B, 3, 2) \times (B, 2, 3)$ | $(B, 3, 3)$ raw scores |
-| Scale | Divide by $\sqrt{2} \approx 1.414$ | $(B, 3, 3)$ scaled scores |
-| Mask | Upper triangle $\to -\infty$ | Token 0 sees [0], token 1 sees [0,1], token 2 sees [0,1,2] |
-| Softmax | Each row becomes probabilities | $(B, 3, 3)$ attention weights |
-| Output | Weights $\times$ V | $(B, 3, 2)$ context-aware vectors |
+| Scores $QK^T$ | $[0.476, 0.452]$ | $[0.976, 0.314]$ |
+| Divide by $\sqrt{4} = 2$ | $[0.238, 0.226]$ | $[0.488, 0.157]$ |
+| Mask | $[0.238, -\infty]$ | $[0.488, 0.157]$ |
+| Softmax | $[1, 0]$ | $[0.582, 0.418]$ |
+| Output | $[-1.30, -0.40, 0.32, 0.89]$ | $[-1.11, -0.11, 0.13, 0.95]$ |
+
+Token 0 can only see itself, so its output is its own value vector. Token 1 mixes both: $0.582 \cdot v_0 + 0.418 \cdot v_1$.
 
 ### Time & Space Complexity
 
@@ -129,17 +135,8 @@ scores = nn.functional.softmax(scores, dim=2)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/attention.py`. Self-attention is the core of every transformer block. The GPT model stacks multiple transformer blocks, each containing multi-headed self-attention (which runs several of these single-head attention modules in parallel).
-
----
-
-## Key Takeaways
-
-- Self-attention computes pairwise similarity between all tokens using $QK^T$, then uses these similarities to take a weighted average of value vectors.
-- Scaling by $\sqrt{d_k}$ is not optional. Without it, attention weights become too "sharp" (one token gets all the weight), preventing the model from learning smooth attention patterns.
-- Causal masking ensures autoregressive behavior: token $t$'s output depends only on tokens $0$ through $t$, which is what makes left-to-right text generation possible.

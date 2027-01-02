@@ -141,17 +141,8 @@ best = candidates[0]
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `data/tokenizer.py`. BPE is the standard tokenization algorithm for production language models. GPT-2 uses BPE with 50,257 tokens. In this course, the character-level GPT uses a simpler character vocabulary, but understanding BPE is essential for working with real-world models.
-
----
-
-## Key Takeaways
-
-- BPE learns subword tokens by greedily merging the most frequent adjacent pairs, achieving a vocabulary that compresses common patterns while decomposing rare words into known pieces.
-- Non-overlapping left-to-right merging ensures deterministic, reproducible results.
-- BPE eliminates out-of-vocabulary problems: any input can be encoded as a sequence of subword tokens, even words the model has never seen before.

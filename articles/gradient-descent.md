@@ -91,11 +91,3 @@ For $f(x) = x^2$, the derivative is $2x$, not $x^2$ or $2$. The derivative must 
 ## In the GPT Project
 
 This becomes `foundations/gradient_descent.py`. Every other problem in the course uses gradient descent under the hood. When you train your GPT at the end, `optimizer.step()` is doing exactly this update rule on every weight in the network simultaneously.
-
----
-
-## Key Takeaways
-
-- Gradient descent finds minima by repeatedly stepping opposite to the gradient, scaled by the learning rate.
-- The learning rate is the single most important hyperparameter. Too large causes divergence, too small causes slow convergence.
-- For convex functions like $x^2$, gradient descent converges to the global minimum. Neural network loss surfaces are not convex, but gradient descent still works well in practice.

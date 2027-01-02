@@ -140,17 +140,8 @@ SingleHeadAttention(embedding_dim, attention_dim // num_heads)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/multi_head_attention.py`. The GPT model uses multi-headed attention in every transformer block. GPT-2 Small uses 12 heads with model dimension 768, so each head operates on 64 dimensions.
-
----
-
-## Key Takeaways
-
-- Multi-headed attention runs several attention heads in parallel, each specializing in different relationship patterns, with a learned output projection ($W^O$) that combines their outputs.
-- Each head operates on a $d/h$ dimensional subspace, and concatenation reconstructs the full dimension, making it a drop-in replacement for single-head attention.
-- Using `nn.ModuleList` (not a plain Python list) is essential so PyTorch can track and update each head's parameters during training.

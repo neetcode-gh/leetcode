@@ -51,15 +51,16 @@ class Solution:
 
 ### Walkthrough
 
-Given a 2-layer MLP with input $x = [1, 2]$, $W_1$ (shape $2 \times 3$), $b_1$ (shape $3$), $W_2$ (shape $3 \times 1$), $b_2$ (shape $1$):
+For `x = [1.0, 2.0]`, `weights = [[[0.1, 0.2], [0.3, 0.4]], [[0.5], [0.6]]]` and `biases = [[0.1, 0.1], [0.0]]`:
 
-| Layer | Operation | Example |
+| Step | Computation | Result |
 |---|---|---|
-| 1 (hidden) | $h_1 = x @ W_1 + b_1$ | $[-0.5, 1.2, 0.3]$ |
-| ReLU | $\max(0, h_1)$ | $[0, 1.2, 0.3]$ |
-| 2 (output) | $h_2 = h_1 @ W_2 + b_2$ | $[0.9]$ (no activation) |
+| Hidden neuron 1 | $1 \cdot 0.1 + 2 \cdot 0.3 + 0.1$ | $0.8$ |
+| Hidden neuron 2 | $1 \cdot 0.2 + 2 \cdot 0.4 + 0.1$ | $1.1$ |
+| ReLU | $\max(0, [0.8, 1.1])$ | $[0.8, 1.1]$ |
+| Output | $0.8 \cdot 0.5 + 1.1 \cdot 0.6 + 0$ | $[1.06]$ |
 
-Notice that the negative value $-0.5$ was zeroed by ReLU. This sparsity is a feature: it means only a subset of neurons "fire" for any given input, giving each input its own activation pattern.
+Both hidden values are positive, so ReLU leaves them as they are. With a first bias of $-1$ instead of $0.1$, hidden neuron 1 would be $-0.3$ and ReLU would turn it into $0$.
 
 ### Time & Space Complexity
 
@@ -104,17 +105,8 @@ weights = [np.zeros((2, 3)), np.zeros((3, 1))]  # 3 == 3
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/mlp.py`. The feed-forward network (FFN) inside each transformer block is exactly an MLP with two layers: an up-projection that expands the dimension by 4x, ReLU, then a down-projection back to the original dimension.
-
----
-
-## Key Takeaways
-
-- An MLP chains linear transformations with ReLU activations, creating a network that can approximate any continuous function given enough width and depth.
-- The `@` operator provides clean syntax for matrix multiplication, and the shape rule $(B, d_{\text{in}}) @ (d_{\text{in}}, d_{\text{out}}) = (B, d_{\text{out}})$ governs every layer.
-- Without non-linear activations between layers, the entire network collapses to a single linear transformation regardless of how many layers you stack.

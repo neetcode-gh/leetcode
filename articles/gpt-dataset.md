@@ -55,17 +55,17 @@ class Solution:
 
 ### Walkthrough
 
-For `raw_dataset = "the cat sat on the mat"`, `context_length = 3`, `batch_size = 2`:
+For `raw_dataset = "Hello darkness my old friend"`, `context_length = 3`, `batch_size = 2`:
 
 | Step | Computation | Result |
 |---|---|---|
-| Tokenize | split on whitespace | `["the", "cat", "sat", "on", "the", "mat"]` |
-| Valid range | $[0, 6-3) = [0, 3)$ | Indices 0, 1, or 2 |
-| Sample | 2 random indices | Suppose $[2, 0]$ |
-| Batch 0 (idx=2) | X=`["sat","on","the"]`, Y=`["on","the","mat"]` | Target shifted by 1 |
-| Batch 1 (idx=0) | X=`["the","cat","sat"]`, Y=`["cat","sat","on"]` | Target shifted by 1 |
+| Split | On whitespace | `["Hello", "darkness", "my", "old", "friend"]` |
+| Valid starts | $5 - 3 = 2$ | 0 or 1 |
+| Random starts | `torch.randint` with seed 0 | `[0, 1]` |
+| Row 0 | Words 0 to 2, then 1 to 3 | X = `["Hello", "darkness", "my"]`, Y = `["darkness", "my", "old"]` |
+| Row 1 | Words 1 to 3, then 2 to 4 | X = `["darkness", "my", "old"]`, Y = `["my", "old", "friend"]` |
 
-Each target word is the next word after the corresponding input position.
+Each word in Y comes right after the word in the same place in X.
 
 ### Time & Space Complexity
 
@@ -93,34 +93,8 @@ indices = torch.randint(low=0, high=len(tokenized) - context_length, size=(batch
 ```
 ::tabs-end
 
-
-### Forgetting to Convert Tensor Indices to Python List
-
-`torch.randint` returns a tensor. Using it directly for list slicing works, but `.tolist()` makes the code clearer and avoids potential type issues.
-
-::tabs-start
-```python
-# Works but less clear
-indices = torch.randint(low=0, high=n, size=(batch_size,))
-for idx in indices:
-    X.append(tokenized[idx:idx+context_length])  # idx is a tensor
-
-# Better: explicit conversion
-indices = torch.randint(low=0, high=n, size=(batch_size,)).tolist()
-```
-::tabs-end
-
-
 ---
 
 ## In the GPT Project
 
 This becomes `data/dataset.py`. In the full pipeline, this dataset loader feeds into the vocabulary encoder, which converts the word tokens to integers, which then feed into the GPT model. Having a word-level loader helps verify the data pipeline produces sensible text before encoding.
-
----
-
-## Key Takeaways
-
-- A dataset loader combines tokenization and batch creation, going from raw text to training pairs in one step.
-- Word-level tokenization by splitting on whitespace is the simplest approach, though it cannot handle subword patterns or unseen words like BPE can.
-- Using `torch.manual_seed` ensures reproducible batches. This is critical for debugging and testing, and it is the pattern used in the GPT training loop.

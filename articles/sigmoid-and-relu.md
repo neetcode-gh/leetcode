@@ -103,17 +103,8 @@ result = 1 / (1 + np.exp(-z_clipped))
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/activations.py`. Every hidden layer in the GPT model uses ReLU (specifically inside the feed-forward network of each transformer block), and sigmoid appears in simpler models like the sentiment classifier and digit classifier.
-
----
-
-## Key Takeaways
-
-- Sigmoid maps to $(0,1)$ and is used for binary classification outputs, but vanishing gradients make it a poor choice for hidden layers in deep networks.
-- ReLU is the default hidden-layer activation because its gradient is either 0 or 1, avoiding the vanishing gradient problem for positive inputs.
-- Both are parameter-free and applied element-wise, so they add no learnable parameters to a model.
