@@ -72,38 +72,6 @@ Round-trip: `decode(encode("hello")) = "hello"`.
 - Time: $O(N \log N)$ for building vocabulary (sorting unique characters), $O(N)$ for encoding/decoding where $N$ is text length
 - Space: $O(V)$ for the vocabulary dictionaries where $V$ is the number of unique characters
 
----
-
-## Common Pitfalls
-
-### Not Sorting the Unique Characters
-
-Python sets have no guaranteed iteration order. Without sorting, the same text may produce different vocabularies on different runs.
-
-::tabs-start
-```python
-# Wrong: non-deterministic order
-chars = list(set(text))
-
-# Correct: sorted for reproducibility
-chars = sorted(set(text))
-```
-::tabs-end
-
-
-### Starting the IDs at 1
-
-The NLP Intro problem kept 0 free for padding. There is no padding here, so the IDs start at 0. Starting at 1 would give the last character an ID equal to the vocabulary size, which is outside the embedding table.
-
-::tabs-start
-```python
-# Wrong: the last ID is len(chars)
-stoi = {ch: i + 1 for i, ch in enumerate(chars)}
-
-# Correct: IDs run from 0 to len(chars) - 1
-stoi = {ch: i for i, ch in enumerate(chars)}
-```
-::tabs-end
 
 ---
 

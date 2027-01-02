@@ -109,39 +109,6 @@ For `check_activations(5, 64, 64, init_type)`:
 - Time: $O(\text{fan\_in} \times \text{fan\_out})$ per weight matrix initialization
 - Space: $O(\text{fan\_in} \times \text{fan\_out})$ for the weight matrix
 
----
-
-## Common Pitfalls
-
-### Using Xavier for ReLU Networks
-
-Xavier assumes a symmetric activation (sigmoid/tanh). ReLU kills half the distribution, so Xavier underestimates the needed variance and activations shrink toward zero in deep ReLU networks.
-
-::tabs-start
-```python
-# Wrong for ReLU: Xavier doesn't account for half the values being zeroed
-std = math.sqrt(2.0 / (fan_in + fan_out))
-
-# Correct for ReLU: Kaiming compensates with factor of 2/fan_in
-std = math.sqrt(2.0 / fan_in)
-```
-::tabs-end
-
-
-### Forgetting torch.manual_seed
-
-Without setting the seed before each initialization, results are non-reproducible. The seed must be set immediately before `torch.randn` to get deterministic output.
-
-::tabs-start
-```python
-# Wrong: seed set once at module level, not before each call
-# (subsequent calls get different random values)
-
-# Correct: set seed right before sampling
-torch.manual_seed(0)
-weights = torch.randn(fan_out, fan_in) * std
-```
-::tabs-end
 
 ---
 

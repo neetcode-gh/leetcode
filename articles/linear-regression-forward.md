@@ -66,38 +66,6 @@ MSE $= (0.25 + 2.25 + 0.25) / 3 = 0.91667$
 - Time: $O(N \cdot d)$ for matrix-vector multiplication, $O(N)$ for MSE
 - Space: $O(N)$ for the prediction vector
 
----
-
-## Common Pitfalls
-
-### Using Element-wise Multiply Instead of Matrix Multiply
-
-`X * w` broadcasts and multiplies element-wise, which is not the dot product you want.
-
-::tabs-start
-```python
-# Wrong: element-wise multiplication, wrong shape
-prediction = X * weights
-
-# Correct: matrix-vector multiplication
-prediction = np.matmul(X, weights)
-```
-::tabs-end
-
-
-### Forgetting to Square Before Averaging
-
-Mean absolute error and mean squared error are different loss functions with different gradient properties.
-
-::tabs-start
-```python
-# Wrong: this is MAE, not MSE
-error = np.mean(np.abs(model_prediction - ground_truth))
-
-# Correct: MSE squares the differences
-error = np.mean(np.square(model_prediction - ground_truth))
-```
-::tabs-end
 
 ---
 

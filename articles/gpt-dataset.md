@@ -72,26 +72,6 @@ Each word in Y comes right after the word in the same place in X.
 - Time: $O(N + B \cdot C)$ where $N$ is text length (for splitting), $B$ is batch size, $C$ is context length
 - Space: $O(N + B \cdot C)$ for the tokenized text and batch lists
 
----
-
-## Common Pitfalls
-
-### Using Python's random Instead of torch.randint
-
-The problem uses `torch.manual_seed(0)` for reproducibility. Using `random.randint` instead produces different indices and fails the test cases.
-
-::tabs-start
-```python
-# Wrong: different RNG, non-reproducible
-import random
-random.seed(0)
-indices = [random.randint(0, len(tokenized) - context_length - 1) for _ in range(batch_size)]
-
-# Correct: torch RNG matches expected output
-torch.manual_seed(0)
-indices = torch.randint(low=0, high=len(tokenized) - context_length, size=(batch_size,)).tolist()
-```
-::tabs-end
 
 ---
 

@@ -75,38 +75,6 @@ If one sentence were "I really love this" (length 4), "really" would be added to
 - Time: $O(S \cdot L)$ where $S$ is the number of sentences and $L$ is the average sentence length
 - Space: $O(S \cdot T)$ where $T$ is the maximum sentence length (for the padded tensor)
 
----
-
-## Common Pitfalls
-
-### Starting Vocabulary IDs at 0
-
-If IDs start at 0, the first word gets ID 0, which is the same as padding. The model cannot distinguish between that word and padding positions.
-
-::tabs-start
-```python
-# Wrong: first word gets ID 0 = padding
-word_to_id = {word: idx for idx, word in enumerate(vocabulary)}
-
-# Correct: IDs start at 1, reserving 0 for padding
-word_to_id = {word: idx + 1 for idx, word in enumerate(vocabulary)}
-```
-::tabs-end
-
-
-### Not Sorting the Vocabulary
-
-Without sorting, the vocabulary order depends on Python's set iteration order, which is non-deterministic. Different runs produce different ID assignments.
-
-::tabs-start
-```python
-# Wrong: non-deterministic ordering
-vocabulary = list({word for sentence in combined for word in sentence.split()})
-
-# Correct: sorted for reproducibility
-vocabulary = sorted({word for sentence in combined for word in sentence.split()})
-```
-::tabs-end
 
 ---
 

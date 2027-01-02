@@ -63,39 +63,6 @@ With `gamma = [2.0, 0.5, 1.0]`, the same normalized values become $[0.9258, 0.46
 - Time: $O(d)$ where $d$ is the feature dimension: one pass to compute the mean of squares, one pass to normalize and scale
 - Space: $O(d)$ for the normalized vector
 
----
-
-## Common Pitfalls
-
-### Adding a Beta (Shift) Parameter
-
-RMSNorm does not have a beta parameter. LayerNorm has both gamma and beta; RMSNorm only has gamma. Adding a beta term turns it back into something closer to LayerNorm.
-
-::tabs-start
-```python
-# Wrong: adding beta like LayerNorm
-return np.round(gamma * x_hat + beta, 4).tolist()
-
-# Correct: gamma only, no shift
-return np.round(gamma * x_hat, 4).tolist()
-```
-::tabs-end
-
-
-### Subtracting the Mean First
-
-RMSNorm does not center the data. If you subtract the mean before computing the RMS, you've implemented LayerNorm's normalization step, not RMSNorm's.
-
-::tabs-start
-```python
-# Wrong: centering first (that's LayerNorm)
-x_centered = x - np.mean(x)
-rms = np.sqrt(np.mean(x_centered ** 2) + eps)
-
-# Correct: compute RMS directly from x
-rms = np.sqrt(np.mean(x ** 2) + eps)
-```
-::tabs-end
 
 ---
 

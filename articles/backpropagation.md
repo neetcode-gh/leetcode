@@ -82,39 +82,6 @@ The negative gradients mean: increase $w_0$, increase $w_1$, and increase $b$ to
 - Time: $O(d)$ where $d$ is the number of input features
 - Space: $O(d)$ for the weight gradient vector
 
----
-
-## Common Pitfalls
-
-### Getting the Error Direction Wrong
-
-The error is $\hat{y} - y$, not $y - \hat{y}$. Flipping it negates all gradients, making the model move away from the target.
-
-::tabs-start
-```python
-# Wrong: inverted error
-error = y_true - y_hat
-
-# Correct: prediction minus truth
-error = y_hat - y_true
-```
-::tabs-end
-
-
-### Forgetting the Sigmoid Derivative
-
-The sigmoid derivative is part of the chain. Without it, you are computing the gradient as if the activation were linear, which gives wrong weight updates.
-
-::tabs-start
-```python
-# Wrong: missing sigmoid derivative in the chain
-delta = error  # only the error, no activation derivative
-
-# Correct: error * sigmoid derivative
-sigmoid_deriv = y_hat * (1.0 - y_hat)
-delta = error * sigmoid_deriv
-```
-::tabs-end
 
 ---
 

@@ -138,38 +138,6 @@ The output shape matches the input, so blocks can be stacked arbitrarily deep.
 - Time: $O(T^2 \cdot d + T \cdot d^2)$ where $T$ is sequence length and $d$ is model dimension (attention is $T^2 d$, FFN is $T d^2$ due to 4x expansion)
 - Space: $O(T^2 + T \cdot d)$ for attention matrices and intermediate representations
 
----
-
-## Common Pitfalls
-
-### Post-Norm Instead of Pre-Norm
-
-Applying layer normalization after the sub-layer (Post-Norm) instead of before it (Pre-Norm) is less stable for deep networks.
-
-::tabs-start
-```python
-# Wrong (Post-Norm): less stable for deep networks
-embedded = self.first_norm(embedded + self.attention(embedded))
-
-# Correct (Pre-Norm): normalize before the sub-layer
-embedded = embedded + self.attention(self.first_norm(embedded))
-```
-::tabs-end
-
-
-### Forgetting the Residual Connection
-
-Without the skip path, the block must learn the full transformation, and gradients must pass through every sub-layer. Deep networks become untrainable.
-
-::tabs-start
-```python
-# Wrong: no residual, gradients vanish in deep networks
-embedded = self.attention(self.first_norm(embedded))
-
-# Correct: residual connection preserves gradient flow
-embedded = embedded + self.attention(self.first_norm(embedded))
-```
-::tabs-end
 
 ---
 

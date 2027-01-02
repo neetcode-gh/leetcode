@@ -104,38 +104,6 @@ Given `x = [1.0, 2.0]`, `W1 = [[1, 0], [0, 1]]` (identity), `b1 = [0, 0]`, `W2 =
 - Time: $O(d_1 \cdot d_2 + d_2 \cdot d_3)$ where $d_i$ are layer dimensions (matrix multiplications dominate)
 - Space: $O(d_1 \cdot d_2 + d_2 \cdot d_3)$ for the gradient matrices
 
----
-
-## Common Pitfalls
-
-### Forgetting the ReLU Mask
-
-The ReLU derivative is not 1 everywhere. Where $z_1 \leq 0$, the gradient must be zeroed. Omitting this gives incorrect gradients for any neuron that was in the "dead zone."
-
-::tabs-start
-```python
-# Wrong: gradient flows through regardless of ReLU
-dz1 = da1  # ignores the ReLU mask entirely
-
-# Correct: multiply by the ReLU indicator
-dz1 = da1 * (z1 > 0).astype(float)
-```
-::tabs-end
-
-
-### Wrong Reshape for Outer Product
-
-The weight gradient $dW = \delta^T \cdot x$ requires the error signal as a column vector and the input as a row vector. Forgetting to reshape gives either a scalar (dot product) or an error.
-
-::tabs-start
-```python
-# Wrong: this computes a dot product (scalar), not a matrix
-dW2 = dz2 @ a1
-
-# Correct: outer product via reshape
-dW2 = dz2.reshape(-1, 1) @ a1.reshape(1, -1)
-```
-::tabs-end
 
 ---
 
