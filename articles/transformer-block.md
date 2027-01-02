@@ -171,17 +171,8 @@ embedded = embedded + self.attention(self.first_norm(embedded))
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/transformer.py`. The GPT model stacks $N$ of these blocks in `nn.Sequential`. Each block refines the token representations: attention lets tokens share information, and the FFN processes each token independently. Stacking blocks gives the model progressively deeper understanding of the input.
-
----
-
-## Key Takeaways
-
-- A transformer block combines attention (inter-token communication) with an FFN (per-token computation), connected by residual paths and layer normalization.
-- Residual connections enable deep networks by providing gradient highways that bypass the sub-layers.
-- The 4x expansion in the FFN gives the network additional parameter capacity. In GPT-2, the FFN contains two-thirds of each block's parameters.

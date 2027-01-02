@@ -91,32 +91,8 @@ z = np.dot(x, w) + b
 ```
 ::tabs-end
 
-
-### Using max() vs np.maximum() for Scalar ReLU
-
-For a single scalar, Python's built-in `max` works fine. But if you later vectorize to arrays, you need `np.maximum`.
-
-::tabs-start
-```python
-# Fine for scalars
-result = max(0.0, z)
-
-# Required for arrays (vectorized ReLU)
-result = np.maximum(0, z_array)
-```
-::tabs-end
-
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/neuron.py`. A single neuron is what each element of an `nn.Linear` layer computes. The feed-forward network inside each transformer block has thousands of these neurons operating in parallel via matrix multiplication.
-
----
-
-## Key Takeaways
-
-- A single neuron computes $\sigma(x \cdot w + b)$, and every neural network is built from compositions of this operation.
-- The activation function determines the neuron's output range and non-linearity. Choosing the right activation for the right layer is a key design decision.
-- The dot product $x \cdot w$ measures similarity between the input and the weight vector. Training adjusts $w$ so that this similarity is high for inputs the neuron should activate on.

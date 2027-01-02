@@ -119,17 +119,8 @@ x = self.sigmoid(x)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/digit_classifier.py`. While GPT does not classify images, this problem teaches the PyTorch `nn.Module` pattern (define layers in `__init__`, chain in `forward`) that every subsequent model in the course uses.
-
----
-
-## Key Takeaways
-
-- A two-layer MLP with dropout achieves strong results on MNIST, demonstrating that simple architectures can solve real problems.
-- Dropout regularization prevents overfitting by forcing the network to learn distributed representations rather than relying on individual neurons.
-- The `nn.Module` pattern (layers in `__init__`, computation in `forward`) is the standard PyTorch model structure used in every problem from here onward.

@@ -104,17 +104,8 @@ torch.cat((torch.zeros(2, 3), torch.zeros(2, 3)), dim=1)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/pytorch_basics.py`. Every subsequent problem uses these operations. Reshaping appears when flattening logits for cross-entropy loss. Averaging is used in layer normalization. Concatenation joins multi-head attention outputs. MSE loss trains regression models.
-
----
-
-## Key Takeaways
-
-- PyTorch tensors mirror NumPy arrays in API but add autograd and GPU support, making them the foundation of modern deep learning.
-- `torch.reshape`, `torch.mean`, and `torch.cat` are the three tensor manipulation functions you will use most often.
-- Using built-in functions like `mse_loss` is safer than manual computation because they handle numerical edge cases automatically.

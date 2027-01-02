@@ -103,17 +103,8 @@ probs = np.exp(z - np.max(z)) / np.sum(np.exp(z - np.max(z)))
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
-This becomes `foundations/softmax.py`. Softmax is the final operation in the GPT model's forward pass, converting raw vocabulary logits into a probability distribution over the next token.
-
----
-
-## Key Takeaways
-
-- Softmax converts arbitrary real-valued logits into a proper probability distribution that sums to 1.
-- Subtracting the maximum value before exponentiation prevents numerical overflow without changing the result.
-- The exponential function amplifies differences between logits, making softmax act as a "soft" version of argmax.
+This becomes `foundations/softmax.py`. Your GPT uses softmax twice: inside attention, where it turns scores into weights, and during generation, where it turns the model's logits into probabilities for the next token.

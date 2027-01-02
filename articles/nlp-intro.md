@@ -68,7 +68,7 @@ For `positive = ["I love this"]` and `negative = ["I hate this"]`:
 | Encode sent 2 | "I hate this" | `[1, 2, 4]` |
 | Pad | both length 3, no padding needed | `[[1, 3, 4], [1, 2, 4]]` |
 
-If one sentence were "I really love this" (length 4), the shorter one would become `[1, 2, 4, 0]`.
+If one sentence were "I really love this" (length 4), "really" would be added to the vocabulary and push "this" to ID 5. The sentences would become `[1, 4, 3, 5]` and `[1, 2, 5, 0]`.
 
 ### Time & Space Complexity
 
@@ -108,17 +108,8 @@ vocabulary = sorted({word for sentence in combined for word in sentence.split()}
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `data/nlp_preprocessing.py`. While the GPT model uses character-level or BPE tokenization rather than word-level, the core pipeline is the same: tokenize, build vocabulary, encode, pad. Understanding this word-level version makes the more complex tokenizers straightforward.
-
----
-
-## Key Takeaways
-
-- NLP preprocessing converts variable-length strings into fixed-size numerical tensors that neural networks can process.
-- Vocabulary IDs start at 1 so that 0 serves as a padding token, allowing models to mask and ignore padding positions.
-- Sorting the vocabulary ensures deterministic ID assignment, which is critical for reproducibility and testing.

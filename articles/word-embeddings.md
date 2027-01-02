@@ -105,17 +105,8 @@ result = embeddings[token_ids - 1]
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/embeddings.py`. The GPT model uses `nn.Embedding`, which is PyTorch's version of this lookup table. The model has two embedding layers: one for token IDs and one for position indices. Their outputs are added together before entering the transformer blocks.
-
----
-
-## Key Takeaways
-
-- Embedding lookup is just array indexing, making it $O(1)$ per token. This is far more efficient than the mathematically equivalent one-hot matrix multiply.
-- Embedding vectors are learned parameters that capture semantic relationships. Similar words develop similar vectors during training.
-- The embedding matrix is one of the largest components in language models: GPT-2's is $50{,}257 \times 768 = 38$ million parameters.

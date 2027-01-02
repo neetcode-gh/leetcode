@@ -74,11 +74,11 @@ For `model_dim=8`, `num_heads=4`, `num_kv_heads=2`:
 
 | Step | Operation | Shape |
 |---|---|---|
-| Q projection | `q_proj(x)` then reshape | `(B, 4, T, 2)` -- 4 query heads, head_dim=2 |
-| K projection | `k_proj(x)` then reshape | `(B, 2, T, 2)` -- only 2 KV heads |
-| V projection | `v_proj(x)` then reshape | `(B, 2, T, 2)` -- only 2 KV heads |
-| Expand K | `repeat_interleave(2, dim=1)` | `(B, 4, T, 2)` -- each KV head repeated 2x |
-| Expand V | `repeat_interleave(2, dim=1)` | `(B, 4, T, 2)` -- now matches Q |
+| Q projection | `q_proj(x)` then reshape | `(B, 4, T, 2)`: 4 query heads of size 2 |
+| K projection | `k_proj(x)` then reshape | `(B, 2, T, 2)`: only 2 KV heads |
+| V projection | `v_proj(x)` then reshape | `(B, 2, T, 2)`: only 2 KV heads |
+| Expand K | `repeat_interleave(2, dim=1)` | `(B, 4, T, 2)`: each KV head repeated twice |
+| Expand V | `repeat_interleave(2, dim=1)` | `(B, 4, T, 2)`: now matches Q |
 | Attention | Standard scaled dot-product | `(B, 4, T, 2)` per head |
 | Concat + project | Merge heads, output projection | `(B, T, 8)` |
 
@@ -100,10 +100,10 @@ For `model_dim=8`, `num_heads=4`, `num_kv_heads=2`:
 ::tabs-start
 ```python
 # Wrong: repeat tiles the whole tensor
-k = k.repeat(1, repeats, 1, 1)  # [KV0, KV1, KV0, KV1] -- wrong grouping!
+k = k.repeat(1, repeats, 1, 1)  # [KV0, KV1, KV0, KV1]: wrong groups
 
 # Correct: repeat_interleave repeats each element
-k = k.repeat_interleave(repeats, dim=1)  # [KV0, KV0, KV1, KV1] -- correct groups
+k = k.repeat_interleave(repeats, dim=1)  # [KV0, KV0, KV1, KV1]: correct groups
 ```
 ::tabs-end
 
@@ -139,18 +139,8 @@ k = self.k_proj(x).view(B, T, self.num_kv_heads, self.head_dim)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 GQA is the attention variant used by Llama 2/3, Mistral, and Gemma. In a full GPT implementation, you would combine GQA with KV-Cache from the previous problem: the cache stores only `num_kv_heads` worth of K, V per layer (not `num_heads`), giving a direct memory reduction proportional to the head ratio.
-
----
-
-## Key Takeaways
-
-- GQA shares K and V across groups of query heads, reducing KV-Cache memory by a factor of `num_heads / num_kv_heads` with minimal quality loss.
-- `repeat_interleave` is the key operation: it expands each KV head to serve its assigned group of query heads, making the shapes compatible for standard attention.
-- GQA generalizes both MHA ($g = h$) and MQA ($g = 1$). Most production models use an intermediate value (e.g., Llama 2 70B uses 64 query heads with 8 KV heads).
-- The attention computation after expansion is identical to standard MHA. The savings come entirely from the smaller projection layers and smaller cache.

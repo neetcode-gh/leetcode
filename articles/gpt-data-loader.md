@@ -101,17 +101,8 @@ y = torch.stack([data[i + 1:i + 1 + context_length] for i in ix])
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `data/loader.py`. The training loop calls this data loader every epoch to sample a fresh batch. The GPT model receives `x` as input and its output logits are compared against `y` using cross-entropy loss.
-
----
-
-## Key Takeaways
-
-- The data loader creates input-target pairs by shifting the input window by one position, which is the standard setup for next-token prediction.
-- Random starting positions ensure the model sees diverse training data each iteration, preventing overfitting to a fixed set of windows.
-- Each context window of length $C$ provides $C$ independent training examples, making language model training data-efficient.

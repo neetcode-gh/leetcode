@@ -71,9 +71,11 @@ Given $X = [[1, 2], [3, 4]]$, $y = [5, 11]$, `lr = 0.01`, `epochs = 2`:
 | Epoch | $\hat{y}$ | Error | $dw$ | $db$ | Updated $w$ | Updated $b$ |
 |---|---|---|---|---|---|---|
 | 1 | $[0, 0]$ | $[-5, -11]$ | $[-38, -54]$ | $-16$ | $[0.38, 0.54]$ | $0.16$ |
-| 2 | $[1.62, 3.46]$ | $[-3.38, -7.54]$ | $[-26.54, -33.54]$ | $-10.92$ | $[0.6454, 0.8754]$ | $0.2692$ |
+| 2 | $[1.62, 3.46]$ | $[-3.38, -7.54]$ | $[-26, -36.92]$ | $-10.92$ | $[0.64, 0.9092]$ | $0.2692$ |
 
-The weights move toward the true relationship each epoch.
+The targets follow $y = x_1 + 2x_2$, and the predictions get closer to them each epoch.
+
+Starting from zeros works for this model. A network with hidden layers needs random starting weights, because identical neurons would get identical updates and stay the same.
 
 ### Time & Space Complexity
 
@@ -115,17 +117,8 @@ dw = (2.0 / n) * (X.T @ error)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `foundations/training_loop.py`. The four-step pattern (forward, loss, gradient, update) is identical in every training loop. When you train GPT later, `model(x)` is the forward pass, `F.cross_entropy(logits, y)` is the loss, `loss.backward()` computes gradients, and `optimizer.step()` does the update.
-
----
-
-## Key Takeaways
-
-- The training loop pattern (forward, loss, backward, update) is universal across all gradient-based models, from linear regression to billion-parameter transformers.
-- Vectorized gradient computation using $X^T \cdot \text{error}$ replaces per-weight loops, turning $O(d \cdot N)$ separate dot products into a single matrix multiply.
-- Initializing weights to zeros works for linear regression but causes symmetry problems in deeper networks, where random initialization is needed to break symmetry.

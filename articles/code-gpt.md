@@ -28,7 +28,7 @@ This architecture scales remarkably well. GPT-2 Small uses $d=768$, 12 blocks, 1
 
 ### Intuition
 
-Compose all previously built components: embedding layers, a sequence of transformer blocks, final normalization, and a linear projection to vocabulary logits. The forward pass adds token and position embeddings, processes through all blocks, normalizes, and projects to logits. Note: the model returns raw logits, not probabilities — this matches how GPT models work in practice, since `cross_entropy` and generation each handle softmax separately.
+Compose all previously built components: embedding layers, a sequence of transformer blocks, final normalization, and a linear projection to vocabulary logits. The forward pass adds token and position embeddings, processes through all blocks, normalizes, and projects to logits. The model returns raw logits, not probabilities, because `cross_entropy` and the generation loop each apply softmax themselves.
 
 ### Implementation
 
@@ -140,19 +140,18 @@ class GPT(nn.Module):
 
 ### Walkthrough
 
-For `vocab_size = 100`, `context_length = 8`, `model_dim = 16`, `num_blocks = 2`, `num_heads = 4`, input shape $(1, 5)$:
+For `vocab_size = 100`, `context_length = 8`, `model_dim = 16`, `num_blocks = 2`, `num_heads = 4` and an input of shape $(1, 5)$:
 
-| Step | Operation | Shape |
-|---|---|---|
-| Token embed | Look up 5 IDs in $(100, 16)$ table | $(1, 5, 16)$ |
-| Position embed | Look up positions $[0..4]$ in $(8, 16)$ table | $(1, 5, 16)$ |
-| Add | Token + position embeddings | $(1, 5, 16)$ |
-| Block 1 | Pre-Norm attention (4 heads, size 4) + Pre-Norm FFN ($16 \to 64 \to 16$) | $(1, 5, 16)$ |
-| Block 2 | Same architecture, further refining | $(1, 5, 16)$ |
-| Final LN | LayerNorm across dim 16 | $(1, 5, 16)$ |
-| Vocab proj | Linear $16 \to 100$ | $(1, 5, 100)$ |
+| Step | Operation | Output shape | Parameters |
+|---|---|---|---|
+| Token embedding | Look up 5 IDs in a $(100, 16)$ table | $(1, 5, 16)$ | $1{,}600$ |
+| Position embedding | Look up positions 0 to 4 in an $(8, 16)$ table | $(1, 5, 16)$ | $128$ |
+| Add | Token + position | $(1, 5, 16)$ | |
+| 2 blocks | Attention (4 heads of size 4), then FFN ($16 \to 64 \to 16$) | $(1, 5, 16)$ | $6{,}432$ |
+| Final LayerNorm | Normalize each token | $(1, 5, 16)$ | $32$ |
+| Vocabulary projection | Linear $16 \to 100$ | $(1, 5, 100)$ | $1{,}700$ |
 
-Each of the 5 positions outputs logits over 100 tokens, predicting the next token.
+Each of the 5 positions gets 100 logits, one for every token that could come next. The model has $9{,}892$ parameters, and about two thirds of them are in the blocks.
 
 ### Time & Space Complexity
 
@@ -181,34 +180,8 @@ output = self.transformer_blocks(embedded)
 ```
 ::tabs-end
 
-
-### Using nn.ModuleList Instead of nn.Sequential for Blocks
-
-`nn.Sequential` chains modules automatically in `forward`. `nn.ModuleList` requires you to write the loop yourself. Both register parameters, but Sequential is cleaner here.
-
-::tabs-start
-```python
-# Works but requires manual loop
-self.blocks = nn.ModuleList([TransformerBlock(...) for _ in range(N)])
-# forward: for block in self.blocks: x = block(x)
-
-# Cleaner: Sequential handles the loop
-self.blocks = nn.Sequential(*[TransformerBlock(...) for _ in range(N)])
-# forward: x = self.blocks(x)
-```
-::tabs-end
-
-
 ---
 
 ## In the GPT Project
 
 This becomes `model/gpt.py`. This is the culmination of the entire course: every previous problem (embeddings, attention, layer norm, FFN, transformer block) composes into this single model. The next two problems train it and make it generate text.
-
----
-
-## Key Takeaways
-
-- GPT composes token embeddings, position embeddings, a stack of transformer blocks (each with $W^O$ output projection in multi-head attention), final normalization, and a vocabulary projection into raw logits.
-- Learned position embeddings (rather than sinusoidal) let the model discover its own positional representation during training.
-- The same architecture scales from tiny models (this problem) to GPT-3 (175 billion parameters) by increasing the model dimension, number of blocks, and number of heads.

@@ -2,7 +2,7 @@
 
 Before attempting this problem, you should be comfortable with:
 
-- **GPT Architecture** - The complete model that takes a context of token IDs and outputs probability distributions at each position
+- **GPT Architecture** - The complete model that takes token IDs and returns logits at each position
 - **Autoregressive Generation** - Producing text one token at a time by feeding each prediction back as input, because generation is a loop that alternates between model forward passes and token sampling
 - **Sampling from Distributions** - Using `torch.multinomial` to draw from a probability distribution, which introduces controlled randomness into the output
 
@@ -15,8 +15,8 @@ Text generation with GPT is an autoregressive loop: the model generates one toke
 The generation loop:
 
 1. **Crop** the context to the model's maximum context length (if it has grown too long).
-2. **Forward pass**: Feed the context through the model to get probabilities at every position.
-3. **Extract last position**: Only the final position's distribution matters, since it predicts the next token.
+2. **Forward pass**: Feed the context through the model to get logits at every position.
+3. **Extract last position**: Only the final position predicts the next token. Apply softmax to its logits to get probabilities.
 4. **Sample**: Draw a token from the distribution using `torch.multinomial`.
 5. **Append**: Add the sampled token to the context.
 6. **Decode**: Convert the token ID to a character.
@@ -138,17 +138,8 @@ probs = nn.functional.softmax(last_logits, dim=-1)
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
-This becomes `generate.py`. This is the final problem in the course. After training your GPT model, this generation function is what makes it produce text. You feed in a seed context (even a single character), and the model generates character by character, producing text that mimics the patterns in its training data.
-
----
-
-## Key Takeaways
-
-- Autoregressive generation produces text one token at a time, feeding each prediction back as input to produce the next one.
-- The context window limits the model's "memory" to the most recent $C$ tokens. Older tokens are cropped and forgotten.
-- Sampling from the distribution (rather than taking argmax) produces more diverse and natural text, and forms the basis for more advanced decoding strategies like temperature scaling and top-p sampling.
+This becomes `generate.py`. After training your GPT model, this generation function is what makes it produce text. You feed in a seed context (even a single character), and the model generates character by character, producing text that mimics the patterns in its training data.

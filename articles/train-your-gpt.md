@@ -2,7 +2,7 @@
 
 Before attempting this problem, you should be comfortable with:
 
-- **GPT Architecture** - The complete model that takes token IDs and outputs probability distributions over the vocabulary
+- **GPT Architecture** - The complete model that takes token IDs and returns logits, one score per token in the vocabulary
 - **Cross-Entropy Loss** - The standard loss for next-token prediction, which compares predicted distributions against actual next tokens
 - **PyTorch Training Loop** - The forward-backward-step pattern, because this problem puts it all together for a real language model
 
@@ -119,17 +119,8 @@ loss = F.cross_entropy(logits.view(B * T, C), y.view(B * T))
 ```
 ::tabs-end
 
-
 ---
 
 ## In the GPT Project
 
 This becomes `train.py`. This is where the model actually learns. The training loop takes a randomly initialized GPT model and raw training data, and produces a model that can predict the next character. The loss decreasing over epochs is the signal that the model is learning patterns in the text.
-
----
-
-## Key Takeaways
-
-- Training GPT uses the universal loop: sample batch, forward, loss, backward, step. The only language-model-specific part is the reshape for cross-entropy.
-- Cross-entropy loss treats each position independently: a batch of $B$ sequences of length $T$ yields $B \times T$ classification examples.
-- Setting `torch.manual_seed(epoch)` gives each epoch a different but reproducible batch, balancing randomness with reproducibility.
