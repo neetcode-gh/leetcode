@@ -123,7 +123,7 @@ The cache only holds past tokens, so it is easy to think no mask is needed. That
 weights = torch.softmax(scores, dim=-1)
 
 # Correct: hide every key after the query's own position
-mask = torch.triu(torch.ones(new_len, total_len, dtype=torch.bool), diagonal=past_len + 1)
+mask = torch.triu(torch.ones(new_len, total_len, device=scores.device, dtype=torch.bool), diagonal=past_len + 1)
 weights = torch.softmax(scores.masked_fill(mask, float('-inf')), dim=-1)
 ```
 ::tabs-end
